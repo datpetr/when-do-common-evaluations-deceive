@@ -1,0 +1,107 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=1.6cm left,1.6cm right,1.4cm top,1.4cm bottom]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[expansion=false]{microtype}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage[hidelinks,colorlinks=true,linkcolor={black},urlcolor={blue!80!black},citecolor={black}]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\tabcolsep}{4pt}
+\newcommand\arraystretch{1.0}
+\newlist{tableitemize}{itemize}{1}
+\setlist[tableitemize]{noitemsep, leftmargin=1.1em, topsep=0pt, partopsep=0pt, itemsep=0pt, parsep=0pt}
+\pagestyle{empty}
+\expandafter\protected\expandafter\def\csname verbatim@verbatim@nopar@end\endcsname{%
+}
+\newcommand\nosectionhead{\renewcommand*\section[2]{\par}}
+\expandafter\protected\expandafter\def\csname end verbatim@verbatim@nopar@end\endcsname{%
+}
+\newcolumntype{L}[1]{>{\raggedright\bfseries\arraybackslash}p{#1}}
+\newcolumntype{R}[1]{>{\raggedright\arraybackslash}p{#1}}
+\begin{document}
+\vspace{2pt}
+\begin{center}
+\tabcolsep=0pt
+{\Large \textbf{STAT499: Undergraduate Research} \\[.5em]
+\huge \textbf{Research Proposal Form}
+}
+\end{center}
+\vspace{2pt}
+\par\noindent\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}L{2.6cm}R{14.4cm}}
+NAME/SURNAME: & Petr Datsenko \\
+ID NO: & 2656155 \\
+\end{tabular*}
+
+\vspace{6 pt}
+\begin{longtable}{|>{\raggedright}p{80pt}|p{13cm}|}
+\hline
+\textbf{Research Title} & \textbf{Evaluating the Reliability of Standard Metrics: An Empirical and Simulation Study of Classifiers under Imbalanced Binary Settings}\\
+\hline
+\textbf{Background} & Standard binary classifiers include logistic regression (LR), k-nearest neighbors (KNN), and random forest (RF). Literature shows that accuracy and ROC curves may be misleading under imbalance, and that tuning and scoring on the same data produces optimistic estimates with bias similar to inter-algorithm differences. Irrelevant dimensions reduce contrast in KNN distances, but RF is more robust, while basic cross-validation tests tend to be overconfident.\\
+& Published Kaggle Telco Churn data comparisons often use one split, default settings, and accuracy-focused reporting. Model rankings differ by only 1-2 points. No study measures, for the three models separately, how much reported performance deviates from true performance under controlled conditions.\\
+\hline
+\textbf{Research Problem} & Reported classifier performance is an estimate that can be biased due to finite samples, imbalance, many irrelevant variables, and hyperparameter tuning. The magnitude of this effect, for which model and under what conditions, is unknown.\\
+& The research investigates when and why these classifiers' standard evaluation produces misleading conclusions.\\
+\hline
+\textbf{Research Questions} & \begin{enumerate}
+\item RQ1: How does the gap between reported and true performance vary with sample size, irrelevant variables, class imbalance, and boundary shape for each model?
+\item RQ2: Which metrics (accuracy, ROC-AUC, PR-AUC, F1, Brier) disagree under imbalance and which tracks true performance best?
+\item RQ3: How often does standard evaluation select the wrong model and if PCA or feature selection reduces this?
+\item RQ4: Do simulation patterns hold in real data?
+\end{enumerate}\\
+\hline
+\textbf{Objectives} & \begin{enumerate}
+\item Create a reproducible simulation framework with known true performance.
+\item Measure the bias and variability of reported performance per model/condition.
+\item Find metrics and evaluation designs that detect issues earliest.
+\item Validate findings on the real Telco dataset.
+\item Provide practical guidelines for analysts.
+\end{enumerate}\\
+\hline
+\textbf{Methodology} & Design follows ADEMP framework. Simulated data has 5 informative predictors plus 0, 10, 50, or 200 irrelevant ones. Sample sizes are 200, 1000, or 5000. Positive class rates are 50\%, 25\%, or 5\%. True boundary can be linear or curved. There are 72 conditions, each repeated 100-200 times.\\
+& True performance is calculated on a large independent sample (e.g., 50,000 rows). For real data, the Telco Customer Churn dataset has 7,043 customers, 21 variables, and 26.5\% positive class. About 30\% of the data is kept untouched as a reference. Models are trained on random subsets of the remaining 70\%, sometimes with added noise.\\
+& LR: L2 penalty, tune parameter C. KNN: standardized inputs, tune parameters k and weights. RF: tune depth, number of trees, features per split. All tunings use nested stratified cross-validation. Preprocessing (encoding, scaling, PCA, feature selection) is fitted inside training folds. Software is Python using scikit-learn, NumPy, and pandas with fixed seeds; code will be shared.\\
+& Measures include the difference between reported and true performance for accuracy, ROC-AUC, PR-AUC, F1, and Brier score. Also measures the rate of misidentifying the best model and Monte Carlo standard errors. Analysis uses regression/ANOVA on the performance gap. Model comparisons use a corrected resampled t-test with Holm adjustment.\\
+\hline
+\textbf{Expected Results} & Hypothesis (i): The performance gap is largest for KNN (small k) and RF, smallest for regularized LR. Hypothesis (ii): Under imbalance, accuracy overstates quality while PR-AUC and Brier score expose it. Hypothesis (iii): KNN performance worsens with more irrelevant variables, while RF and regularized LR are robust. Hypothesis (iv): Optimism increases with the number of tuned hyperparameters.\\
+& On Telco-sized data, effects are expected to be small (hundredths of AUC), making many published rankings noise-level. Finding a small or null effect with tight confidence intervals is also meaningful.\\
+\hline
+\textbf{Significance} & The project shifts focus from which model wins to how far reported results can be trusted. It quantifies known warnings per model and condition. It uses a simulated design with known truth, impossible in real-data studies. It provides practical guidance on trustworthy metrics and evaluation setups.\\
+& Code and results will be reproducible. Limitations include using only one real dataset and a simplified simulation, limiting applicability to Telco-like tabular data.\\
+\hline
+\textbf{Timeline} & \begin{center}
+\begin{tabular}{ll}
+Week 2 & Proposal's submission. \\
+Week 3 & Conducting literature review. \\
+Week 4 & Development of the theoretical framework, data generator, and preparation of Telco data. \\
+Week 5 & Methodology finalazation; pipeline testing on a small parameter grid. \\
+Week 6 & Analysis preparation using default models and small grid. \\
+Week 7 & Extended analysis on full simulation grid and tuning. \\
+Week 8 & Further analysis on Telco arm, with PCA/feature selection and statistical tests. \\
+Weeks 9-10 & Findings' interpretation and discussion; draft's submission. \\
+Weeks 11-12 & Revision and refininh; Final report's submission. \\
+Weeks 13-14 & Prepare presentation; deliver final presentation.
+\end{tabular}
+\end{center}\\
+\hline
+\textbf{References} & \begin{thebibliography}{10}
+\vspace{-0.5cm}
+\footnotesize
+\vspace{0.2cm}
+\bibitem{Saito2015}Saito, T., \& Rehmsmeier, M. (2015). The precision--recall plot is more informative than the ROC plot when evaluating binary classifiers on imbalanced datasets. {\em PLoS ONE}, 10(3), e0118432.
+\bibitem{Cawley2010}Cawley, G. C., \& Talbot, N. L. (2010). On over-fitting in model selection and subsequent selection bias in performance evaluation. {\em Journal of Machine Learning Research}, 11(7).
+\bibitem{Varma2006}Varma, S., \& Simon, R. (2006). Bias in error estimation when using cross-validation for model selection. {\em BMC Bioinformatics}, 7(1), 91.
+\bibitem{Beyer1999}Beyer, K., Goldstein, J., Ramakrishnan, R., \& Shaft, U. (1999). When is "nearest neighbor" meaningful? {\em Database theory, ICDT'99}.
+\bibitem{Couronne2018}Couronne, R., Protopopescu, A., \& Audigier, V. (2018). Random forests for small and large data sets in biosciences and areas of application: a comparison. {\em BMC Bioinformatics}, 19, 16–16.
+\bibitem{Dietterich1998}Dietterich, T. G. (1998). Approximate statistical tests for comparing supervised classification learning algorithms. {\em Neural Computation}, 10(7), 1895–1923.
+\bibitem{Nadeau2003}Nadeau, C., \& Bengio, Y. (2003). Inference for the generalization error. {\em Machine Learning}, 52, 239–281.
+\bibitem{Kapoor2023}Kapoor, S., \& Narayanan, A. (2023). Data leakage and the reproducibility crisis in artificial intelligence research. {\em Patterns}, 4(8).
+\bibitem{Morris2019}Morris, B., Salter, E., \& Grigoryan, M. (2019). Using simulation to evaluate a statistical method: a worked example. {\em Statistics in Medicine}, 38(27), 5284–5292.
+\bibitem{Telco}Telco Customer Churn Dataset. Kaggle. https://www.kaggle.com/datasets/b积聚/telecom-customer-churn-data/data (Accessed on Oct. 10, 2026).
+\end{thebibliography}
+\vspace{15 pt}\\
+\end{longtable}\\
+
+\end{document}
