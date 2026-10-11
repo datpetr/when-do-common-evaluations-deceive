@@ -15,53 +15,104 @@
 \textbf{NAME/SURNAME:} Petr DATSENKO \hfill \textbf{ID NO:} 2656155
 
 \hd{Research Title}
-\textbf{When Do Standard Evaluations Mislead? A Simulation and Real-Data Study of Logistic Regression, XGBoost and TabPFN for Imbalanced Binary Classification}
+\textbf{When Do Common Evaluations Deceive? A Simulation and Real-Data 
+Study of Logistic Regression, XGBoost and TabPFN for Imbalanced Binary Classification}
 
 \hd{Background}
-Logistic regression (LR) is the standard linear baseline for binary classification. Gradient-boosted trees, of which XGBoost \cite{chen2016} is the best-known implementation, are widely regarded as the strongest tuned models for tabular data \cite{grinsztajn2022}. TabPFN \cite{hollmann2025} is a recent pretrained transformer that predicts directly from the training table, without tuning. These models differ greatly in how many settings must be chosen: one for regularized LR, several for XGBoost, none for TabPFN. This matters because accuracy and ROC curves can look reassuring under class imbalance \cite{saito2015}; because choosing a model's settings and then scoring it on the same data gives optimistic estimates \cite{varma2006}, and this optimism can be as large as the true performance gap between two classifiers \cite{cawley2010}; and because naive cross-validation tests are over-confident \cite{dietterich1998,nadeau2003}. Published comparisons on the Kaggle Telco Customer Churn data \cite{telco} typically use one split and accuracy-led reporting. To my knowledge, and based on a limited literature search, no study has measured, for these three modern model types, how far reported performance is from true performance across controlled conditions, or how this depends on the amount of tuning.
+Logistic regression (LR) is the standard linear foundation for binary classification. Gradient-boosted trees, 
+suchh as XGBoost \cite{chen2016} is the best-known implementation, are widely treated as the best tuned models 
+for tabular data \cite{grinsztajn2022}. TabPFN \cite{hollmann2025} is a recent implemented pretrained transformer 
+that forecasts straight from the training table, without tuning. These models vary mainly in the amount of availiable 
+settings taht has to be set: one for controlled LR, several for XGBoost, none for TabPFN. This is vital since accuracy 
+and ROC curves can appear overoptimistic under class imbalance \cite{saito2015}; that is primarly because of the choice 
+of a model's settings and then scoring it on the exact data provides optimistic estimates \cite{varma2006}, and this 
+confidence can be signficant relative to the true performance gap between two classifiers \cite{cawley2010}; and since 
+naive cross-validation tests are over-confident \cite{dietterich1998,nadeau2003}. Realized comparisons on the Kaggle Telco 
+Customer Churn data \cite{telco} usually utilize one split and accuracy-led reporting. In my experience, and based on a 
+limited literature search, no study has measured, for these three present-day model types, how far observed performance is 
+from true performance across controlled conditions, or how this depends on the amount of tuning.
 
 \hd{Research Problem}
-The reported performance of a classifier (training score, cross-validation or hold-out) is only an estimate of its true performance. With finite samples, class imbalance, irrelevant variables and hyperparameter tuning, this estimate can be biased and model rankings unreliable. It is unclear how large the effect is, for which model, and under which conditions. The project investigates \emph{when and why standard evaluation of these classifiers gives misleading conclusions}, and whether a tuning-free model is less exposed to it.
+The emperical performance of a classifier (training score, cross-validation or hold-out) is only 
+an approximation of its true performance. With small samples, class imbalance, not related variables 
+and hyperparameter tuning, this estimate can be misleading and model rankings untrustworthy. 
+It is obvious how the size of the effect is, for which model, and under which circumstances. 
+The project investigates \emph{when and why standard assessment of these classifiers gives 
+misleading conclusions}, and whether a tuning-free model is less vulnerable to it.
 
 \hd{Research Questions}
 \begin{enumerate}[label=\textbf{RQ\arabic*.}]
-\item How does the gap between reported and true performance change with sample size, number of irrelevant variables, class imbalance and shape of the true boundary, for each model?
-\item Does the gap grow with the number of tuned hyperparameters (LR: 1, XGBoost: several, TabPFN: none)?
-\item Under imbalance, when do accuracy, ROC-AUC, PR-AUC, F1, the Brier score and calibration error disagree, and which tracks true performance best?
-\item How often does a standard evaluation select the wrong model?
-\item Do the patterns found in simulation reappear in real data?
+\item How does the gap between reported and true performance vary for each model with sample size, number 
+of irrelevant variables, class imbalance and shape of the true boundary?
+\item Does the gap increase with the number of tuned hyperparameters (LR: 1, XGBoost: several, TabPFN: none)?
+\item Under imbalance conditions, when do accuracy, ROC-AUC, PR-AUC, F1, the Brier score
+ and calibration error do not allign, and which of the beforementioned metrics tracks true performance in the reliable way?
+\item How often does selection of a standard evaluation lead to the choice of the wrong model?
+\item Are the patterns found in simulation actual for real data?
 \end{enumerate}
 
 \hd{Objectives}
-(1) Build a reproducible simulation framework in which true performance is known. (2) Quantify the bias and variability of reported performance for each model and condition. (3) Identify the metrics and evaluation set-ups that detect misleading results earliest. (4) Check the findings on the real Telco data. (5) Summarize practical guidelines for analysts.
+(1) Build a replicable simulation framework in which actual performance is known. 
+(2) Assess the bias and variability of observed performance for every model and condition. 
+(3) Determine the metrics and evaluation set-ups that capture deceptive results earliest. 
+(4) Verify the findings on the real Telco data. 
+(5) Summarize relevant guidelines for future research.
 
 \hd{Methodology}
-\textbf{Design (ADEMP \cite{morris2019}).} \emph{Simulated data:} 5 informative predictors plus 0, 10, 50 or 200 irrelevant ones; $n\in\{200,1000,5000\}$; positive rate 50\%, 25\% or 5\%; linear or curved true boundary. This gives 72 conditions with 100 repetitions each; if TabPFN or nested tuning proves too costly, a reduced subset of conditions will be used. True performance of each fitted model is computed on a very large independent sample (e.g.\ 50{,}000 rows) from the same generator. \emph{Real data:} Telco Customer Churn (7{,}043 customers, 21 variables, 26.5\% positive class). About 30\% is kept untouched as a reference; models are trained on random subsamples of different sizes from the remaining 70\%, optionally with added noise columns.
+\textbf{Design (ADEMP \cite{morris2019}).} \emph{Simulated data:} 5 relevent predictors 
+and also 0, 10, 50 or 200 irrelevant ones; $n\in\{200,1000,5000\}$; positive rate 50\%, 25\% or 5\%; 
+linear or curved true boundary. This establiehes 72 conditions with 100 replications each; if TabPFN or 
+futher tuning proves too costly, a smaller subset of conditions will be used. True performance 
+of each fitted model is evaluated on a very vast independent sample (e.g.\ 50{,}000 rows) 
+from the same generator. \emph{Real data:} Telco Customer Churn (7{,}043 customers, 
+21 variables, 26.5\% positive class). About 30\% is held out as a baseline test set, and 
+models are trained on random draws of various sizes from the remaining 70\%, 
+if needed with added noise columns.
 
-\textbf{Methods.} LR (L2 penalty, tune $C$), XGBoost (tune number of trees, learning rate, depth, minimum child weight, subsampling) and TabPFN v2 (default settings). LR and XGBoost are tuned by nested stratified cross-validation with the same search budget. Default-setting CatBoost \cite{prokhorenkova2018} is the planned fallback if TabPFN is impractical. All preprocessing (encoding, scaling, feature selection) is fitted inside the training folds only.
+\textbf{Methods.} LR (L2 penalty, tune $C$), XGBoost (tune number of trees, learning 
+rate, depth, minimum child weight, subsampling) and TabPFN v2 (default settings). 
+LR and XGBoost are tuned by nested stratified cross-validation with the same search 
+budget. All preprocessing (encoding, scaling, feature selection) 
+is fitted inside the training folds only.
 
-\textbf{Performance measures.} Reported minus true value of accuracy, ROC-AUC, PR-AUC, F1, Brier score and expected calibration error; the rate at which the reported winner differs from the true winner; Monte Carlo standard errors.
+\textbf{Performance measures.} Difference between observed and true value of accuracy, ROC-AUC, PR-AUC, 
+F1, Brier score and expected calibration error; the rate at which the observed winner 
+is different from the true winner; Monte Carlo standard errors.
 
-\textbf{Analysis.} Regression/ANOVA of the gap on the design factors; corrected resampled $t$-test \cite{nadeau2003} with Holm adjustment for model comparisons. \textbf{Software.} Python (scikit-learn, xgboost, tabpfn) with fixed seeds; code will be shared.
+\textbf{Analysis.} Regression/ANOVA of the gap on the design factors; corrected resampled 
+$t$-test \cite{nadeau2003} with Holm corrections for model comparisons. \textbf{Software.} 
+Python (scikit-learn, xgboost, tabpfn) with fixed seeds; code will be shared.
 
 \hd{Expected Results}
-Hypotheses, not findings: (i) the gap between reported and true performance is largest for XGBoost, which has the most tuned settings and the most flexibility, and smallest for regularized LR; (ii) TabPFN shows little tuning optimism but can still be misled by leakage or preprocessing errors; (iii) under imbalance, accuracy overstates quality while PR-AUC and the Brier score expose it; (iv) optimism grows with the number of tuned hyperparameters and shrinks with sample size. On Telco-sized data the effects are expected to be small (hundredths of AUC), meaning that many published rankings are within noise. A small or null effect with tight confidence intervals is also an informative result.
+Hypotheses, not findings: (i) the difference between observed and reported performance is significant 
+for XGBoost, which has the most tuned settings and the best flexibility, and smallest 
+for regularized LR; (ii) TabPFN appears to have little tuning overconfidence but can still be misled 
+by information leakage or preprocessing issues; (iii) under imbalance, accuracy may exaggerate predictive 
+performance while PR-AUC and the Brier score expose it; (iv) optimism appears more resonable with the number 
+of tuned hyperparameters and shrinks with sample size. On Telco-sized data the effects are expected 
+to be insignificant (hundredths of AUC), meaning that many published rankings are within noise. 
+A small or null effect with narrow confidence intervals is also an informative result.
 
 \hd{Significance}
-The project shifts the question from ``which model wins?'' to ``how far can reported results be trusted?''. It turns known warnings \cite{kapoor2023,cawley2010} into quantified effects for modern models, uses a design with known truth that real-data studies cannot provide, and ends with practical guidance on which metric and evaluation set-up to trust. Limitations: one real dataset and a simplified simulated world, so conclusions are limited to Telco-like tabular data.
+The project moves from the question ``which model wins?'' to ``how far can reported 
+results be reiable?''. It translates well-known concerns \cite{kapoor2023,cawley2010} into measurable 
+effects for modern models, utilising a design with known truth that real-data studies cannot provide, 
+and ends with practical guidance on which metric and evaluation design is worth to trust. Limitations: 
+one real dataset and a simplified simulated observations, hence conclusions are limited to a scope of 
+the Telco-like tabular data.
 
 \hd{Timeline}
 \begin{tabular}[t]{@{}p{2.3cm}p{14cm}@{}}
 Week 2 & Proposal submission (by 16.10.2026) \\
 Week 3 & Literature review \\
-Week 4 & Theoretical framework; data generator and Telco preparation \\
-Week 5 & Final methodology; pipeline tested on a small subset of conditions \\
-Week 6 & Preliminary analysis (default models, subset of conditions) \\
-Week 7 & Extended analysis (full simulation, tuning) \\
-Week 8 & Further analysis (Telco arm, feature selection, statistical tests) \\
-Weeks 9--10 & Interpretation and discussion; draft submission \\
-Weeks 11--12 & Revision and refinement; final report submission \\
-Weeks 13--14 & Presentation preparation; final presentation \\
+Week 4 & Theoretical framework; data simulation and Telco preparation \\
+Week 5 & Final methodology strategy; test pipeline on a finite subset of conditions \\
+Week 6 & Initial analysis (default models, subset of conditions) \\
+Week 7 & Further analysis (full simulation, tuning) \\
+Week 8 & Consequent analysis (Telco arm, feature selection, statistical tests) \\
+Weeks 9--10 & Interpretation and discussion; submision of draft \\
+Weeks 11--12 & Revision and polishing; final report submission \\
+Weeks 13--14 & Presentation preparation and demonstration \\
 \end{tabular}
 
 \hd{References}
@@ -70,7 +121,6 @@ Weeks 13--14 & Presentation preparation; final presentation \\
 \setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}\setlength{\topsep}{0pt}\setlength{\labelsep}{3pt}
 \bibitem{chen2016} Chen, T., Guestrin, C. (2016). XGBoost: a scalable tree boosting system. \emph{Proc. 22nd ACM SIGKDD Conf.}, pp. 785--794.
 \bibitem{hollmann2025} Hollmann, N., et al. (2025). Accurate predictions on small data with a tabular foundation model. \emph{Nature} 637(8045): 319--326.
-\bibitem{prokhorenkova2018} Prokhorenkova, L., et al. CatBoost: unbiased boosting with categorical features. arXiv:1706.09516.
 \bibitem{grinsztajn2022} Grinsztajn, L., Oyallon, E., Varoquaux, G. (2022). Why do tree-based models still outperform deep learning on typical tabular data? \emph{Advances in Neural Information Processing Systems} 35.
 \bibitem{saito2015} Saito, T., Rehmsmeier, M. (2015). The precision-recall plot is more informative than the ROC plot when evaluating binary classifiers on imbalanced datasets. \emph{PLOS ONE} 10(3): e0118432.
 \bibitem{cawley2010} Cawley, G.C., Talbot, N.L.C. (2010). On over-fitting in model selection and subsequent selection bias in performance evaluation. \emph{JMLR} 11: 2079--2107.
