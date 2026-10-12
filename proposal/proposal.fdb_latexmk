@@ -1,5 +1,5 @@
 # Fdb version 4
-["pdflatex"] 1791742467.81281 "proposal.tex" "proposal.pdf" "proposal" 1791742468.12183 0
+["pdflatex"] 1791790453.02001 "proposal.tex" "proposal.pdf" "proposal" 1791790453.30993 0
   "/home/master/.TinyTeX/texmf-dist/fonts/tfm/public/cm/cmbx10.tfm" 1136768653 1328 c834bbb027764024c09d3d2bf908b5f0 ""
   "/home/master/.TinyTeX/texmf-dist/fonts/tfm/public/cm/cmbx12.tfm" 1136768653 1324 c910af8c371558dc20f2d7822f66fe64 ""
   "/home/master/.TinyTeX/texmf-dist/fonts/tfm/public/cm/cmmi6.tfm" 1136768653 1512 f21f83efb36853c0b70002322c1ab3ad ""
@@ -67,9 +67,9 @@
   "/home/master/.TinyTeX/texmf-var/fonts/map/pdftex/updmap/pdftex.map" 1763715604 92919 c2d825e6139f2ec30b14ad30002cec0e ""
   "/home/master/.TinyTeX/texmf-var/web2c/pdftex/pdflatex.fmt" 1763609511 2235673 d78f698fa61d11e64610e0cdf416ba44 ""
   "/home/master/.TinyTeX/texmf.cnf" 1763649236.33777 671 9d8a5d7401688c3e30aaf37eed8cba0f ""
-  "proposal.aux" 1791742468.07477 716 2b44eae0eaf52c3597dcef83b4d029e9 "pdflatex"
-  "proposal.out" 1791742468.04258 0 d41d8cd98f00b204e9800998ecf8427e "pdflatex"
-  "proposal.tex" 1791742443.5275 9930 f4d22fb37b3952192558a4fc99f9e85f ""
+  "proposal.aux" 1791790453.27137 716 2b44eae0eaf52c3597dcef83b4d029e9 "pdflatex"
+  "proposal.out" 1791790453.23715 0 d41d8cd98f00b204e9800998ecf8427e "pdflatex"
+  "proposal.tex" 1791742654.68582 9930 e964f304b4fd01f230a322e32eff2f33 ""
   (generated)
   "proposal.aux"
   "proposal.log"
