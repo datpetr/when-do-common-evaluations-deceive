@@ -61,7 +61,7 @@ error do not allign, and which and when of the beforementioned metrics tracks tr
 
 \hd{Methodology}
 \textbf{Design (ADEMP \cite{morris2019}).} \emph{Simulated data:} 5 relevent predictors 
-and also 0, 10, 50 or 200 irrelevant ones; $n\in\{200,1000,5000\}$; positive rate 50\%, 25\% or 5\%; 
+and also 0, 10, 50 or 200 irrelevant ones; \\$n\in\{200,1000,5000\}$; positive rate 50\%, 25\% or 5\%; 
 linear or curved true boundary. This establiehes 72 conditions with 100 replications each; if TabPFN or 
 futher tuning proves too costly, a smaller subset of conditions will be used. True performance 
 of each fitted model is evaluated on a very vast independent sample (e.g.\ 50{,}000 rows) 
@@ -83,7 +83,7 @@ is different from the true winner; Monte Carlo standard errors.
 \textbf{Analysis.} Regression/ANOVA of the gap on the design factors; corrected resampled 
 $t$-test \cite{nadeau2003} with Holm corrections for model comparisons. \textbf{Software.} 
 Python (scikit-learn, xgboost, tabpfn) with fixed seeds; code will be shared.
-
+\newpage
 \hd{Expected Results}
 Hypotheses, not findings: (i) the difference between observed and reported performance is significant 
 for XGBoost, which has the most tuned settings and the best flexibility, and smallest 
