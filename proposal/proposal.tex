@@ -19,24 +19,25 @@
 Study of Logistic Regression, XGBoost and TabPFN for Imbalanced Binary Classification}
 
 \hd{Background}
-Logistic regression (LR) is the standard linear foundation for binary classification. Gradient-boosted trees, 
-suchh as XGBoost \cite{chen2016} is the best-known implementation, are widely treated as the best tuned models 
-for tabular data \cite{grinsztajn2022}. TabPFN \cite{hollmann2025} is a recent implemented pretrained transformer 
-that forecasts straight from the training table, without tuning. These models vary mainly in the amount of availiable 
-settings taht has to be set: one for controlled LR, several for XGBoost, none for TabPFN. This is vital since accuracy 
-and ROC curves can appear overoptimistic under class imbalance \cite{saito2015}; that is primarly because of the choice 
-of a model's settings and then scoring it on the exact data provides optimistic estimates \cite{varma2006}, and this 
-confidence can be signficant relative to the true performance gap between two classifiers \cite{cawley2010}; and since 
-naive cross-validation tests are over-confident \cite{dietterich1998,nadeau2003}. Realized comparisons on the Kaggle Telco 
-Customer Churn data \cite{telco} usually utilize one split and accuracy-led reporting. In my experience, and based on a 
-limited literature search, no study has measured, for these three present-day model types, how far observed performance is 
-from true performance across controlled conditions, or how this depends on the amount of tuning.
+Logistic regression (LR) is often used as alinear basic method for binary classification. Gradient-boosted trees, 
+for example, XGBoost \cite{chen2016} is the widely used and known application, are usually treated as the best ready models 
+for predicting the labels \cite{grinsztajn2022}. TabPFN \cite{hollmann2025} is a recent discovery of a pretrained transformer
+that predicts directly from the training table, without a need for tuning. Such models mainly different in terms of 
+the amount of availiable on disposal settings that has to be set: one for controlled LR, several for XGBoost, and none for TabPFN. 
+This is crucial since accuracy and ROC curves can appear very appleaing under class imbalance \cite{saito2015}; that is 
+primarly due to the choice of a model's settings and then metric measurement on the exact data provides optimistic estimates 
+\cite{varma2006}, and this confidence can be signficantly influenced by the choice of evaluation metrics and the specific 
+data used \cite{cawley2010}; and since naive cross-validation tests are over-confident \cite{dietterich1998,nadeau2003}. 
+The comparisons that is shown on the Kaggle Telco Customer Churn data \cite{telco} usually utilize one split and 
+accuracy that leads to misleading reporting. Based on my experience, and a limited literature search, no study has measured, 
+for these three present-day model types, how far observed performance is from true performance across controlled conditions, 
+or how this depends on the amount of tuning.
 
 \hd{Research Problem}
-The emperical performance of a classifier (training score, cross-validation or hold-out) is only 
+The derived performance of a classifier (training score, cross-validation or hold-out) is only 
 an approximation of its true performance. With small samples, class imbalance, not related variables 
-and hyperparameter tuning, this estimate can be misleading and model rankings untrustworthy. 
-It is obvious how the size of the effect is, for which model, and under which circumstances. 
+and hyperparameter tuning, this estimate might be misleading and model rankings on a various benchmarks can be untrustworthy. 
+It is not obvious what is the size of the effect is, for which model, and under which circumstances. 
 The project investigates \emph{when and why standard assessment of these classifiers gives 
 misleading conclusions}, and whether a tuning-free model is less vulnerable to it.
 
@@ -45,8 +46,8 @@ misleading conclusions}, and whether a tuning-free model is less vulnerable to i
 \item How does the gap between reported and true performance vary for each model with sample size, number 
 of irrelevant variables, class imbalance and shape of the true boundary?
 \item Does the gap increase with the number of tuned hyperparameters (LR: 1, XGBoost: several, TabPFN: none)?
-\item Under imbalance conditions, when do accuracy, ROC-AUC, PR-AUC, F1, the Brier score
- and calibration error do not allign, and which of the beforementioned metrics tracks true performance in the reliable way?
+\item Under imbalance conditions, when do accuracy, ROC-AUC, PR-AUC, F1, the Brier score and calibration 
+error do not allign, and which and when of the beforementioned metrics tracks true performance in the reliable way?
 \item How often does selection of a standard evaluation lead to the choice of the wrong model?
 \item Are the patterns found in simulation actual for real data?
 \end{enumerate}

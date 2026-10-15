@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025) (preloaded format=pdflatex 2025.11.20)  12 OCT 2026 10:34
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025) (preloaded format=pdflatex 2025.11.20)  15 OCT 2026 13:21
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -271,20 +271,20 @@ Package hyperref Info: Link coloring ON on input line 11.
 \openout3 = `proposal.out'.
 
 LaTeX Font Info:    External font `cmex10' loaded for size
-(Font)              <7> on input line 63.
+(Font)              <7> on input line 64.
 LaTeX Font Info:    External font `cmex10' loaded for size
-(Font)              <5> on input line 63.
+(Font)              <5> on input line 64.
  [1
 
 {/home/master/.TinyTeX/texmf-var/fonts/map/pdftex/updmap/pdftex.map}]
-Underfull \hbox (badness 1348) in paragraph at lines 130--131
+Underfull \hbox (badness 1348) in paragraph at lines 131--132
 []\OT1/cmr/m/n/8 Kapoor, S., Narayanan, A. (2023). Leak-age and the re-pro-ducibil-ity cri-sis in machine-learning-based sci-ence. \OT1/cmr/m/it/8 Pat-terns\OT1/cmr/m/n/8 .
  []
 
 LaTeX Font Info:    External font `cmex10' loaded for size
-(Font)              <8> on input line 132.
+(Font)              <8> on input line 133.
 LaTeX Font Info:    External font `cmex10' loaded for size
-(Font)              <6> on input line 132.
+(Font)              <6> on input line 133.
 [2] (./proposal.aux)
  ***********
 LaTeX2e <2025-11-01>
@@ -294,15 +294,15 @@ Package rerunfilecheck Info: File `proposal.out' has not changed.
 (rerunfilecheck)             Checksum: D41D8CD98F00B204E9800998ECF8427E;0.
  ) 
 Here is how much of TeX's memory you used:
- 10617 strings out of 469519
- 168720 string characters out of 5469814
+ 10618 strings out of 469519
+ 168730 string characters out of 5469814
  638040 words of memory out of 5000000
- 39174 multiletter control sequences out of 15000+600000
+ 39175 multiletter control sequences out of 15000+600000
  631622 words of font info for 53 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
  75i,8n,79p,1005b,450s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </home/master/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></home/master/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb></home/master/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></home/master/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></home/master/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></home/master/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr9.pfb></home/master/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></home/master/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmti10.pfb></home/master/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmti8.pfb></home/master/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt8.pfb>
-Output written on proposal.pdf (2 pages, 157458 bytes).
+Output written on proposal.pdf (2 pages, 157603 bytes).
 PDF statistics:
  102 PDF objects out of 1000 (max. 8388607)
  77 compressed objects within 1 object stream
