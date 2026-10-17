@@ -80,3 +80,35 @@ Real Telco has no known truth, so true performance is replaced by performance on
 - [ ] `TotalCharges` blanks: drop or set to 0
 - [ ] Collapse "No internet/phone service" levels or keep
 - [ ] Tell the supervisor about the 19-predictor change
+
+## 7. Preprocessing decisions (final)
+
+Follows the STAT 411 lecture workflow. Code: `src/1_preprocessing/preprocessing.ipynb` (full walk-through with outputs), `telco.py` (loader), `*_check.py` (evidence).
+
+**Order.** Clean (deterministic, learns nothing) -> split 70/30 stratified -> fit every data-dependent step on the training part only (inside each CV fold in the study).
+
+### Cleaning (Telco)
+- drop `customerID`; `TotalCharges` text -> numeric, 11 blanks (tenure 0) set to 0
+- collapse "No internet service" / "No phone service" to "No"; `SeniorCitizen` 0/1 -> No/Yes; target -> 1/0
+- no NaN, no duplicates, no IQR outliers. 40 identical rows appear after dropping the ID; kept (different customers).
+
+### Continuous variables
+- Rule: transform only variables with |skew| > 0.5 (only `TotalCharges`, skew 0.98). On the training data Tukey's ladder gives skew 0.98 (none), 0.31 (sqrt), **0.00 (cube root)**, -0.83 (log1p), so the cube root is used.
+- Then z-score all three (`tenure`, `MonthlyCharges`, `TotalCharges`).
+- Spikes (tenure 1 and 72, no-internet plans near $20, TotalCharges = 0) are real customers and are kept. Clipping at the 5th-95th percentiles was worse (AUC -0.0025, log loss +0.0041); rank-to-normal gave no gain (`spike_check.py`, paired repeated CV, LR).
+- Cube root + z-score vs plain z-score: AUC 0.8464 vs 0.8441 (same folds).
+
+### Categorical variables
+- 13 Yes/No columns -> one 0/1 column each.
+- `InternetService`, `PaymentMethod`, `Contract` -> dummy encoding (N-1 columns). Reference levels: DSL, Bank transfer (automatic), Month-to-month.
+- `Contract` is ordered but not ordinal-coded: churn rates 42.5% / 10.5% / 3.1% are not equally spaced.
+- Not used: label encoding (invents an order), frequency/count/target encoding (for high cardinality; max here is 4 levels).
+- Result: 23 numeric columns (3 continuous + 13 binary + 2 + 3 + 2 dummies).
+
+### Per model
+- LR: cube root on `TotalCharges` + z-score on the three continuous columns + the encoded columns.
+- XGBoost, TabPFN: the same encoded columns without the cube root / z-score (monotone transforms and scaling do not affect trees; TabPFN preprocesses internally).
+- Robustness check planned: final LR once with plain z-score (no cube root); optionally LR with binned tenure (lecture slide 79), since it gives LR extra help.
+
+### Not applied
+Binning, feature creation, PCA / feature selection (feature selection is studied separately, week 8).
