@@ -11,13 +11,12 @@ sys.path.append(str(Path(__file__).parents[1] / "1_preprocessing"))
 from telco import load_telco  # noqa: E402
 
 class Generator:
-    """True logit = L2-LR fit on Telco (+ curved terms), intercept shifted to a target positive rate."""
+    """True logit = L2-LR fit on Telco, linear in cube-root TotalCharges (+ curved terms), intercept shifted to a target positive rate."""
 
     def __init__(self, boundary="linear", rate=None, curve=0.5, seed=0):
         self.X, y = load_telco()
         self.cols = list(self.X.columns)
-        self.mu, self.sd = self.X.mean(), self.X.std()
-        Z = (self.X - self.mu) / self.sd
+        Z = self._z(self.X, fit=True)
         lr = LogisticRegression(C=1.0, max_iter=2000).fit(Z, y)
         self.beta, self.b0 = lr.coef_[0], lr.intercept_[0]
         self.boundary, self.curve = boundary, curve
@@ -31,8 +30,15 @@ class Generator:
                 lo, hi = (mid, hi) if expit(eta + mid).mean() < rate else (lo, mid)
             self.shift = (lo + hi) / 2
 
+    def _z(self, X, fit=False):
+        """Truth-scale features: cube-root TotalCharges (as the LR pipeline), then z-score."""
+        X = X[self.cols].assign(TotalCharges=lambda d: np.cbrt(d.TotalCharges))
+        if fit:
+            self.mu, self.sd = X.mean(), X.std()
+        return (X - self.mu) / self.sd
+
     def _eta(self, X):
-        Z = (X[self.cols] - self.mu) / self.sd
+        Z = self._z(X)
         eta = self.b0 + Z.to_numpy() @ self.beta
         if self.boundary == "curved":  # tenure^2 and Contract x MonthlyCharges
             c = self.curve

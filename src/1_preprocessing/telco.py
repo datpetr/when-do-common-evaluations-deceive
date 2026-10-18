@@ -1,14 +1,23 @@
-"""Telco loader shared by preprocessing checks and the simulation generator."""
+"""Telco cleaning shared by the notebook, preprocessing checks and the simulation generator."""
+import numpy as np
 import pandas as pd
 
 RAW = "data/telco_raw.csv"
 
 
+def clean_telco(raw):
+    """Deterministic cleaning (learns nothing). Returns (df with Yes/No labels, y 0/1)."""
+    df = raw.drop(columns="customerID")
+    tc = pd.to_numeric(df.TotalCharges.str.strip().replace("", np.nan))
+    assert (df.loc[tc.isna(), "tenure"] == 0).all()  # blanks are exactly the tenure-0 customers
+    df = df.assign(TotalCharges=tc.fillna(0))        # not billed yet -> 0
+    df = df.replace({"No internet service": "No", "No phone service": "No"})
+    df["SeniorCitizen"] = df.SeniorCitizen.map({0: "No", 1: "Yes"})
+    y = (df.pop("Churn") == "Yes").astype(int)
+    return df, y
+
+
 def load_telco(path=RAW):
-    """Clean Telco. Returns (X, y). X: numerics + 0/1 dummies, all float."""
-    d = pd.read_csv(path).drop(columns="customerID")
-    d["TotalCharges"] = pd.to_numeric(d["TotalCharges"], errors="coerce").fillna(0)  # blanks = tenure 0
-    d = d.replace({"No internet service": "No", "No phone service": "No"})
-    y = (d.pop("Churn") == "Yes").astype(int).to_numpy()
-    X = pd.get_dummies(d, drop_first=True, dtype=float)
-    return X, y
+    """Clean Telco. Returns (X, y). X: raw-scale numerics + 0/1 dummies, all float."""
+    df, y = clean_telco(pd.read_csv(path))
+    return pd.get_dummies(df, drop_first=True, dtype=float), y.to_numpy()

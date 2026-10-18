@@ -106,7 +106,7 @@ Follows the STAT 411 lecture workflow. Code: `src/1_preprocessing/preprocessing.
 - Result: 23 numeric columns (3 continuous + 13 binary + 2 + 3 + 2 dummies).
 
 ### Per model
-- LR: cube root on `TotalCharges` + z-score on the three continuous columns + the encoded columns.
+- LR: cube root on `TotalCharges`, then z-score **every** column (continuous, dummies, noise). Reason: with an L2 penalty, unscaled 0/1 dummies (variance <= 0.25) are penalised harder than unit-variance noise; the truth fit already z-scores all columns. Code: `features.py`, fitted inside each fold.
 - XGBoost, TabPFN: the same encoded columns without the cube root / z-score (monotone transforms and scaling do not affect trees; TabPFN preprocesses internally).
 - Robustness check planned: final LR once with plain z-score (no cube root); optionally LR with binned tenure (lecture slide 79), since it gives LR extra help.
 
