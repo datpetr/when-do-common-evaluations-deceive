@@ -1,8 +1,10 @@
 """Telco cleaning shared by the notebook, preprocessing checks and the simulation generator."""
+from pathlib import Path
+
 import numpy as np
 import pandas as pd
 
-RAW = "data/telco_raw.csv"
+RAW = Path(__file__).parents[2] / "data" / "telco_raw.csv"
 
 
 def clean_telco(raw):

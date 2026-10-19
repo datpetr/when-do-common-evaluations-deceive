@@ -45,10 +45,10 @@ class Generator:
             eta = eta + c * (Z["tenure"] ** 2 - 1) + c * Z["MonthlyCharges"] * Z["Contract_Two year"]
         return np.asarray(eta)
 
-    def draw(self, n, n_noise=0, rng=None):
-        """Returns X (Telco cols + noise cols), y, true p(x)."""
+    def draw(self, n, n_noise=0, rng=None, replace=True):
+        """Returns X (Telco cols + noise cols), y, true p(x). replace=False gives distinct customers (n <= 7043)."""
         rng = rng or self.rng
-        X = self.X.iloc[rng.integers(0, len(self.X), n)].reset_index(drop=True)
+        X = self.X.iloc[rng.choice(len(self.X), n, replace=replace)].reset_index(drop=True)
         p = expit(self._eta(X) + self.shift)
         y = (rng.random(n) < p).astype(int)
         if n_noise:
