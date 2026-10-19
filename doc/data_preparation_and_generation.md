@@ -1,0 +1,90 @@
+# How the Telco data was prepared and how the simulated data is generated
+
+Code: `src/1_preprocessing/telco.py` (cleaning, encoding), `src/1_preprocessing/features.py` (LR scaling), `src/2_simulation/sim.py` (generator).
+
+## 1. Preparing the original Telco data
+
+The raw file is `data/telco_raw.csv` (7,043 customers, 21 columns). Preparation has two parts. The first is deterministic and learns nothing from the data, so it is safe before any split. The second learns from the data, so it is fitted only on training parts.
+
+### 1.1 Cleaning (`clean_telco`)
+
+| Step | What | Why |
+|---|---|---|
+| Drop `customerID` | removed | an identifier carries no signal |
+| `TotalCharges` | text converted to a number | the column was stored as text |
+| 11 blank `TotalCharges` | set to 0 | all 11 are customers with tenure 0, not billed yet (asserted in code) |
+| "No internet service", "No phone service" | merged into "No" | they repeat information already in `InternetService` and `PhoneService` |
+| `SeniorCitizen` | 0/1 changed to No/Yes | makes all binary columns look alike |
+| `Churn` | Yes/No changed to 1/0 | the target, 26.5% positive |
+
+No missing values, no IQR outliers and no duplicate customers remain. 40 identical rows appear after the ID is dropped. They are kept, as they are different customers.
+
+Result: `data/telco_clean.csv` (7,043 rows, labels kept as text).
+
+### 1.2 Encoding (`load_telco`)
+
+- 13 Yes/No columns become one 0/1 column each.
+- `InternetService`, `PaymentMethod` and `Contract` become dummy columns with one level dropped (N-1 columns). Reference levels are DSL, Bank transfer (automatic) and Month-to-month.
+- `Contract` is ordered but not coded as 1, 2, 3, because its churn rates (42.5%, 10.5%, 3.1%) are not equally spaced.
+- Not used: label encoding (invents an order), frequency, count or target encoding (meant for many levels, and the maximum here is 4).
+
+Result: 23 numeric columns (3 continuous, 13 binary, 7 dummies), saved with the target in `data/telco_encoded.csv`. The values are on their original scale.
+
+### 1.3 Scaling (done per model, inside each training fold, not stored in the files)
+
+- **Logistic regression** (`lr_preprocessor`): take the cube root of `TotalCharges`, then z-score every column. The cube root is used because `TotalCharges` is the only variable with |skew| > 0.5 (0.98). On the training data, Tukey's ladder gives skew 0.98 (none), 0.31 (sqrt), 0.00 (cube root) and -0.83 (log1p). Dummies are z-scored too, so that an L2 penalty treats them like unit-variance noise columns.
+- **XGBoost and TabPFN**: the 23 encoded columns as they are. Trees do not care about monotone transforms or scale, and TabPFN preprocesses internally.
+
+Not applied: binning, feature creation, PCA and feature selection.
+
+## 2. Generating simulated data
+
+The method is semi-synthetic (plasmode). Real covariates are kept, and only the outcome is simulated from a rule whose true probabilities are known.
+
+### 2.1 The truth model
+
+1. Take the 23 encoded Telco columns. Replace `TotalCharges` with its cube root, then z-score every column with the Telco mean and standard deviation.
+2. Fit an L2 logistic regression (`C = 1`) on all 7,043 customers. This gives an intercept `b0` and coefficients `β`.
+3. These frozen numbers define the true logit and the true probability of churn:
+
+   `eta(x) = b0 + z(x)·β`, `p(x) = sigmoid(eta(x))`
+
+   From now on `p(x)` is reality. Every model fitted later tries to recover it from noisy labels.
+
+### 2.2 Drawing one dataset (`Generator.draw`)
+
+1. **Covariates.** Draw `n` rows of the Telco matrix X at random with replacement (a bootstrap). This keeps real types, category frequencies, correlations and hard rules (for example TotalCharges ≈ tenure × MonthlyCharges).
+2. **True probability.** Compute `p(x)` for every drawn row, plus the intercept shift from step 4 below.
+3. **Labels.** Draw `y = 1` if a uniform random number is below `p(x)`, else 0.
+4. **Positive rate.** To hit a target rate (50%, 25% or 5%), the intercept is shifted by a constant found by bisection on the Telco pool until the mean of `p(x)` equals the target. Only the intercept moves, so the ranking of customers does not change.
+5. **Noise columns.** Optional independent standard normal columns `noise0, noise1, ...` are appended. They do not enter `eta`, so they are irrelevant by construction.
+
+The curved boundary adds two terms to `eta`, a squared `tenure` and an interaction of `MonthlyCharges` with the two-year contract. Its strength is set by `curve`. The strength of the curved variant is not yet matched to the linear one (open item).
+
+### 2.3 What true performance means
+
+For a fitted model, true performance is computed on a large fresh sample from the same generator, scored against the known `p(x)`. Exact truth is possible in this design too: score on all 7,043 rows, each with its `p(x)` as the label probability. It describes performance on Telco-like data generated by this rule, not on real customers.
+
+## 3. The saved example dataset
+
+`data/sim_linear_n10000_rate25_noise10.csv`
+
+| Item | Value |
+|---|---|
+| Rows, columns | 10,000, 35 |
+| Columns | 23 Telco features (raw scale), `noise0` to `noise9`, `true_p`, `Churn` |
+| Boundary | linear |
+| Target positive rate | 25% (sample rate 0.256, mean `true_p` 0.255) |
+| Seed | 42 |
+| Rows drawn | with replacement from 7,043 customers, so many repeat (5,285 distinct feature rows) |
+
+Check: grouping customers into five bins of `true_p`, the mean `true_p` and the observed churn rate agree (0.017 vs 0.012, 0.063 vs 0.067, 0.173 vs 0.174, 0.361 vs 0.360, 0.663 vs 0.668).
+
+Features are stored on their original scale. Any scaling happens later, inside each training fold. `true_p` and `Churn` must not be used as features.
+
+## 4. Known limits
+
+- In the linear variant the truth is a logistic regression, so LR has a built-in advantage. The curved variant is meant to counter this.
+- Bootstrapping 7,043 rows means training and truth samples share x-points, which understates overfitting. A disjoint-pool run is planned as a sensitivity check.
+- Sampling with replacement creates duplicate customers, which can fall into both a training and a validation fold. Sampling without replacement is under consideration.
+- Conclusions are limited to Telco-like tabular data.
