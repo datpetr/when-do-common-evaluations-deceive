@@ -16,7 +16,7 @@ sys.path.append(str(Path(__file__).parent))
 from features import lr_preprocessor  # noqa: E402
 from sim import Generator  # noqa: E402
 
-N_TRUTH, MIN_POS = 50_000, 10  # n=200 at 5% gives ~10 positives, ~2 per outer fold
+N_TRUTH, MIN_POS = int(os.environ.get("N_TRUTH", 50_000)), 10  # n=200 at 5% gives ~10 positives, ~2 per outer fold
 
 
 def metrics(y, p, w=None, thr=0.5):

@@ -47,7 +47,9 @@ def main():
     ap.add_argument("--models", nargs="*", default=None)
     ap.add_argument("--out", type=Path, default=OUT)
     ap.add_argument("--time", action="store_true")
+    ap.add_argument("--n", type=int, nargs="*", default=GRID["n"])
     a = ap.parse_args()
+    GRID["n"] = a.n
 
     if a.time:
         for b, r, n, k in [("linear", 0.25, 200, 0), ("linear", 0.05, 200, 200), ("curved", 0.25, 5000, 0), ("curved", 0.5, 5000, 200)]:
