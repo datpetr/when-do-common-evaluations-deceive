@@ -1,7 +1,7 @@
-"""Run the 72-condition grid in parallel, appending to a CSV so an interrupted run resumes.
+"""Run the grid defined in config.toml in parallel, appending to a CSV so an interrupted run resumes.
 
     uv run python src/2_simulation/grid.py --time            # one replication at the extreme conditions
-    uv run python src/2_simulation/grid.py --reps 100        # the full grid
+    uv run python src/2_simulation/grid.py                   # the full grid, reps from config.toml
 """
 import os
 
@@ -17,12 +17,13 @@ from pathlib import Path
 
 import pandas as pd
 
-from run import run_one, truth_set
+from run import CFG, run_one, truth_set
 from sim import Generator
 
 OUT = Path(__file__).parents[2] / "data" / "results.csv"
 KEYS = ["boundary", "rate", "n", "n_noise", "seed"]
-GRID = dict(boundary=["linear", "curved"], rate=[0.5, 0.25, 0.05], n=[200, 1000, 5000], n_noise=[0, 10, 50, 200])
+D = CFG.design
+GRID = dict(boundary=D.boundary, rate=D.rate, n=D.n, n_noise=D.n_noise)
 
 
 @lru_cache(maxsize=1)
@@ -40,9 +41,17 @@ def task(boundary, rate, n, n_noise, seed, names):
     return df.assign(boundary=boundary, rate=rate, seconds=time.time() - t)
 
 
+def bar(i, total, t0, width=30):
+    """One-line progress bar with elapsed time and a rough ETA (jobs are replication-major, so their cost is roughly even)."""
+    full = width * i // total
+    el = time.time() - t0
+    print(f"\r[{'#' * full}{'-' * (width - full)}] {i}/{total} {100 * i / total:5.1f}%  elapsed {el / 3600:.1f}h  eta {el / i * (total - i) / 3600:.1f}h",
+          end="\n" if i == total else "", flush=True)
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--reps", type=int, default=100)
+    ap.add_argument("--reps", type=int, default=D.reps)
     ap.add_argument("--workers", type=int, default=os.cpu_count() - 2)
     ap.add_argument("--models", nargs="*", default=None)
     ap.add_argument("--out", type=Path, default=OUT)
@@ -52,7 +61,8 @@ def main():
     GRID["n"] = a.n
 
     if a.time:
-        for b, r, n, k in [("linear", 0.25, 200, 0), ("linear", 0.05, 200, 200), ("curved", 0.25, 5000, 0), ("curved", 0.5, 5000, 200)]:
+        lo, hi, k0, k1 = min(D.n), max(D.n), min(D.n_noise), max(D.n_noise)  # the cheapest and the most expensive corners of the grid
+        for b, r, n, k in [("linear", 0.25, lo, k0), ("linear", 0.05, lo, k1), ("curved", 0.25, hi, k0), ("curved", 0.5, hi, k1)]:
             t = time.time()
             df = task(b, r, n, k, 0, a.models)
             print(f"{b:7s} rate={r:<5} n={n:<5} noise={k:<3} {time.time() - t:6.1f}s  models={None if df is None else sorted(df.model.unique())}", flush=True)
@@ -65,14 +75,14 @@ def main():
             if (b, r, n, k, s) not in done]
     jobs.sort(key=lambda j: (j[4], j[0], j[1], j[3]))  # replication-major, so cache hits and a partial run covers every condition
     print(f"{len(jobs)} replications to run on {a.workers} workers", flush=True)
+    t0 = time.time()
     with ProcessPoolExecutor(a.workers) as ex:
         futs = {ex.submit(task, *j, a.models): j for j in jobs}
         for i, f in enumerate(as_completed(futs), 1):
             df = f.result()
             if df is not None:
                 df.to_csv(a.out, mode="a", header=not a.out.exists(), index=False)
-            if i % 25 == 0:
-                print(f"{i}/{len(jobs)} done", flush=True)
+            bar(i, len(jobs), t0)
 
 
 if __name__ == "__main__":

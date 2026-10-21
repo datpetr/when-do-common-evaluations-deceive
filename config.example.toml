@@ -4,10 +4,11 @@
 [design]
 boundary = ["linear", "curved"]
 rate = [0.5, 0.25, 0.05]          # target positive rate over the Telco pool
-n = [200, 1000]                   # training sample sizes
+n = [200, 500, 1000]              # training sample sizes (distinct customers drawn from the ~4,930-customer training pool)
 n_noise = [0, 10, 50, 200]        # irrelevant N(0,1) columns appended to X
 reps = 80                         # replications per condition, seeds 0..reps-1
-n_truth = 5000                    # rows in the truth sample (scored with soft labels)
+truth_frac = 0.3                  # share of the Telco customers reserved as the truth pool; training samples never touch them
+pool_seed = 0                     # seed of that one-off split, the same for every condition and model
 min_pos = 10                      # skip a replication with fewer positives than this
 curve = 0.5                       # strength of the curved terms in the true logit
 truth_C = 1.0                     # L2 strength of the LR that defines the true logit

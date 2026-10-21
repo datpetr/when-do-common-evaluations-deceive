@@ -15,3 +15,4 @@ Order of the paper. Each bullet is a file under `paper/`; `manage.py paper` join
 - sections/methods/metrics.md
 - sections/results.md
 - sections/discussion.md
+- sections/references.md

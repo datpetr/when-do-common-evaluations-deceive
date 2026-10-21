@@ -16,7 +16,8 @@ class Design:
     n: list[int]
     n_noise: list[int]
     reps: int
-    n_truth: int
+    truth_frac: float
+    pool_seed: int
     min_pos: int
     curve: float
     truth_C: float
