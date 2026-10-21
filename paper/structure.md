@@ -9,6 +9,7 @@ Order of the paper. Each bullet is a file under `paper/`; `manage.py paper` join
 
 - sections/abstract.md
 - sections/introduction.md
+- sections/methods/design.md
 - sections/methods/generator.md
 - sections/methods/estimators.md
 - sections/methods/metrics.md

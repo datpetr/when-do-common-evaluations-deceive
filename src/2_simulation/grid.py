@@ -60,7 +60,7 @@ def main():
 
     done = set()
     if a.out.exists():
-        done = set(map(tuple, pd.read_csv(a.out, usecols=KEYS).drop_duplicates().to_numpy().tolist()))
+        done = set(map(tuple, pd.read_csv(a.out)[KEYS].drop_duplicates().to_numpy().tolist()))
     jobs = [(b, r, n, k, s) for s in range(a.reps) for b, r, n, k in itertools.product(*GRID.values())
             if (b, r, n, k, s) not in done]
     jobs.sort(key=lambda j: (j[4], j[0], j[1], j[3]))  # replication-major, so cache hits and a partial run covers every condition

@@ -36,6 +36,17 @@
 }{% if KOMA class
   \KOMAoptions{parskip=half}}
 \makeatother
+\usepackage{longtable,booktabs,array}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
 \setlength{\emergencystretch}{3em} % prevent overfull lines
 \providecommand{\tightlist}{%
   \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
@@ -71,6 +82,224 @@ TODO
 
 \section{Methods}\label{methods}
 
+\subsection{Design of the simulation
+experiment}\label{design-of-the-simulation-experiment}
+
+\emph{Status (2026-10-21).} Seeds 0--9 are finished for all three
+models. The design below is run with 80 replications (seeds 0--79);
+seeds 10--79 have not been run yet.
+
+\subsubsection{Aim and logic}\label{aim-and-logic}
+
+The study measures the gap between the \emph{observed} performance of a
+classifier (naive cross-validation, nested cross-validation, hold-out)
+and its \emph{true} performance. True performance requires a
+data-generating process whose probabilities are known, so the study uses
+a semi-synthetic design: the covariates are the real Telco customers
+(7,043 rows, 19 predictors) and only the outcome is simulated.
+
+\subsubsection{Data-generating process}\label{data-generating-process}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  A L2-regularised logistic regression is fitted to the full Telco data
+  (\texttt{TotalCharges} cube-rooted, all predictors z-scored). Its
+  linear predictor is the \emph{true logit} \(\eta(x)\).
+\item
+  \textbf{Boundary.} \emph{Linear}: \(\eta(x)\) as fitted.
+  \emph{Curved}:
+  \(\eta(x) + 0.5\,(\text{tenure}_z^2 - 1) + 0.5\,\text{MonthlyCharges}_z \cdot \text{Contract(two year)}_z\).
+\item
+  \textbf{Positive rate.} The intercept is shifted by bisection until
+  the mean of \(p(x)=\operatorname{expit}(\eta(x)+\text{shift})\) over
+  the 7,043 customers equals the target rate.
+\item
+  \textbf{Training data.} For each replication, \(n\) distinct customers
+  are drawn without replacement from the pool, and
+  \(y \sim \text{Bernoulli}(p(x))\). \(k\) independent \(N(0,1)\)
+  columns are appended as irrelevant variables. The seed fixes the
+  sample, the labels and the noise columns.
+\item
+  \textbf{Replications with fewer than 10 positives are skipped} (this
+  mostly affects \(n=200\) at 5\% positives).
+\end{enumerate}
+
+\subsubsection{Factors}\label{factors}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+Factor & Levels \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Sample size \(n\) & 200, 1000 \\
+Irrelevant variables \(k\) & 0, 10, 50, 200 \\
+Positive rate & 50\%, 25\%, 5\% \\
+True boundary & linear, curved \\
+\end{longtable}
+}
+
+This gives 2 × 3 × 2 × 4 = 48 conditions, each replicated 80 times
+(seeds 0--79). Every model sees the same training data, the same
+hold-out split and the same truth sample in a given replication.
+
+\subsubsection{Models}\label{models}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Model
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Tuning
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Selection criterion
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Logistic regression (L2, standardised inputs) & grid over
+\(C \in \{0.001, 0.01, 0.1, 1, 10\}\), 3-fold stratified CV & ROC-AUC \\
+XGBoost & random search, 8 draws from \texttt{max\_depth} \{2,3,4,6\},
+\texttt{learning\_rate} \{0.03,0.1,0.3\}, \texttt{n\_estimators}
+\{100,300\}, \texttt{subsample} \{0.7,1\}, \texttt{colsample\_bytree}
+\{0.5,1\}; 3-fold stratified CV & ROC-AUC \\
+TabPFN (v9.2.0, default settings) & none & -- \\
+\end{longtable}
+}
+
+All preprocessing for LR is fitted inside the training folds only.
+
+\subsubsection{Observed estimates}\label{observed-estimates}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Naive CV:} the selected configuration is scored by 3-fold CV
+  on the same folds that selected it. TabPFN has nothing to select, so
+  its naive and nested CV coincide.
+\item
+  \textbf{Nested CV:} outer 5-fold stratified CV; the whole tuning step
+  is repeated inside each outer training part.
+\item
+  \textbf{Hold-out:} stratified 70/30 split; the model is tuned and
+  fitted on the 70\% and scored once on the 30\%.
+\end{itemize}
+
+For the CV estimates, the out-of-fold predictions of all \(n\) rows are
+\emph{pooled} and each metric is computed once on them. It is not
+averaged over folds.
+
+\subsubsection{True performance}\label{true-performance}
+
+The final model, fitted on all \(n\) rows, predicts a \emph{truth
+sample} of 5,000 customers drawn (with replacement) from the pool, once
+per condition and shared by all replications and models. Each truth row
+enters twice, as a positive with weight \(p(x)\) and as a negative with
+weight \(1-p(x)\). Every metric is therefore the exact expectation under
+the known \(p(x)\), and no sampled labels are involved.
+
+\subsubsection{Metrics}\label{metrics}
+
+ROC-AUC, PR-AUC (average precision), Brier score, log loss, F1 and
+accuracy. F1 and accuracy use the threshold equal to the training
+prevalence. The quantity analysed is the gap \emph{observed minus true}.
+
+\subsubsection{Known limitations of the
+design}\label{known-limitations-of-the-design}
+
+\begin{itemize}
+\tightlist
+\item
+  The truth sample comes from the same 7,043-customer pool as the
+  training data, so training customers can appear in it.
+\item
+  \(n=5000\) and the planned 50,000-row truth sample were dropped
+  because TabPFN prediction cost grows with the size of the truth sample
+  (about 4 minutes per replication at 50,000 rows).
+\item
+  Expected calibration error, named in the proposal, is not computed;
+  log loss is used instead.
+\end{itemize}
+
+\subsection{Computing environment}\label{computing-environment}
+
+All three models were run on one machine, so that timing and numerical
+behaviour are comparable.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Item
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Value
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Machine & MacBook Pro (Mac17,2) \\
+Chip & Apple M5, 10 CPU cores (4 performance, 6 efficiency), 10-core GPU
+(Metal 4) \\
+Memory & 32 GB unified \\
+Operating system & macOS 26.6.2 \\
+Python & 3.12.13 (environment managed with \texttt{uv}, versions pinned
+in \texttt{uv.lock}) \\
+Libraries & scikit-learn 1.9.1, XGBoost 3.4.1, TabPFN 9.2.0, PyTorch
+2.14.1, NumPy 2.5.4, pandas 3.0.6, SciPy 1.18.1 \\
+\end{longtable}
+}
+
+\textbf{Execution.}
+
+\begin{itemize}
+\tightlist
+\item
+  LR and XGBoost run on the CPU in 8 parallel worker processes, each
+  limited to one thread.
+\item
+  TabPFN runs in one process on the Apple GPU through PyTorch's MPS
+  backend. It does not fall back to the CPU.
+\item
+  The command lines are in \texttt{manage.py} / \texttt{scripts/sim.py},
+  and each replication's wall time is stored in the \texttt{seconds}
+  column of the results files.
+\end{itemize}
+
+\textbf{Cost.} Mean time per replication in this design:
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lll@{}}
+\toprule\noalign{}
+Model & Seconds per replication & Basis \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+LR & 0.4 & one seed, 8 conditions, single process \\
+XGBoost & 12.9 & same \\
+TabPFN & 23.7 & mean of the 424 finished replications \\
+\end{longtable}
+}
+
+Time grows with \(k\) and \(n\); XGBoost at \(n=1000\), \(k=200\) takes
+55 s. Estimated remaining cost of seeds 10--79: LR and XGBoost together
+about 2--3 hours on 8 workers, TabPFN about 20 hours on one worker.
+
+Reproducibility: every random step is seeded. Bit-for-bit
+reproducibility of TabPFN on the GPU has not been verified.
+
 \subsection{Data generator}\label{data-generator}
 
 TODO
@@ -79,7 +308,7 @@ TODO
 
 TODO
 
-\subsection{Metrics}\label{metrics}
+\subsection{Metrics}\label{metrics-1}
 
 TODO
 

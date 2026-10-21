@@ -1,0 +1,28 @@
+# Simulation design: every variable of the experiment lives here. This file is gitignored.
+# The TabPFN API key is NOT stored here, it stays in the TABPFN_TOKEN environment variable.
+
+[design]
+boundary = ["linear", "curved"]
+rate = [0.5, 0.25, 0.05]          # target positive rate over the Telco pool
+n = [200, 1000]                   # training sample sizes
+n_noise = [0, 10, 50, 200]        # irrelevant N(0,1) columns appended to X
+reps = 80                         # replications per condition, seeds 0..reps-1
+n_truth = 5000                    # rows in the truth sample (scored with soft labels)
+min_pos = 10                      # skip a replication with fewer positives than this
+curve = 0.5                       # strength of the curved terms in the true logit
+truth_C = 1.0                     # L2 strength of the LR that defines the true logit
+
+[evaluation]
+cv_folds = 5                      # stratified; tuned models select on these same folds
+holdout_test_size = 0.3           # stratified single split
+
+[lr]
+C = [0.001, 0.01, 0.1, 1, 10]     # grid searched, scoring roc_auc
+
+[xgb]                             # random search, scoring roc_auc
+n_iter = 8
+max_depth = [2, 3, 4, 6]
+learning_rate = [0.03, 0.1, 0.3]
+n_estimators = [100, 300]
+subsample = [0.7, 1.0]
+colsample_bytree = [0.5, 1.0]

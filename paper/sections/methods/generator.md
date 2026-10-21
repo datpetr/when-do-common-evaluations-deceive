@@ -1,5 +1,3 @@
-# Methods
-
 ## Data generator
 
 TODO
