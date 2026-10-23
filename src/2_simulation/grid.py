@@ -52,6 +52,7 @@ def bar(i, total, t0, width=30):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--reps", type=int, default=D.reps)
+    ap.add_argument("--seed-start", type=int, default=0, help="run seeds seed-start..reps-1, to shard a run over sessions")
     ap.add_argument("--workers", type=int, default=os.cpu_count() - 2)
     ap.add_argument("--models", nargs="*", default=None)
     ap.add_argument("--out", type=Path, default=OUT)
@@ -72,7 +73,7 @@ def main():
     done = set()
     if a.out.exists():
         done = set(map(tuple, pd.read_csv(a.out)[KEYS].drop_duplicates().to_numpy().tolist()))
-    jobs = [(b, r, n, k, s) for s in range(a.reps) for b, r, n, k in itertools.product(*GRID.values())
+    jobs = [(b, r, n, k, s) for s in range(a.seed_start, a.reps) for b, r, n, k in itertools.product(*GRID.values())
             if (b, r, n, k, s) not in done]
     jobs.sort(key=lambda j: (j[4], j[0], j[1], j[3]))  # replication-major, so cache hits and a partial run covers every condition
     print(f"{len(jobs)} replications to run on {a.workers} workers", flush=True)
