@@ -62,7 +62,8 @@ def main():
 
     if a.time:
         lo, hi, k0, k1 = min(D.n), max(D.n), min(D.n_noise), max(D.n_noise)  # the cheapest and the most expensive corners of the grid
-        for b, r, n, k in [("linear", 0.25, lo, k0), ("linear", 0.05, lo, k1), ("curved", 0.25, hi, k0), ("curved", 0.5, hi, k1)]:
+        b0, b1 = D.boundary[0], D.boundary[-1]
+        for b, r, n, k in [(b0, 0.25, lo, k0), (b0, 0.05, lo, k1), (b1, 0.25, hi, k0), (b1, 0.5, hi, k1)]:
             t = time.time()
             df = task(b, r, n, k, 0, a.models)
             print(f"{b:7s} rate={r:<5} n={n:<5} noise={k:<3} {time.time() - t:6.1f}s  models={None if df is None else sorted(df.model.unique())}", flush=True)

@@ -1,11 +1,11 @@
-"""Semi-synthetic Telco generator (see doc/simulation_plan.md, section 2)."""
+"""Semi-synthetic Telco generator: real customers as covariates, churn simulated from a hand-written rule (see paper/sections/methods/generator.md)."""
 import sys
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 from scipy.special import expit
-from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import roc_auc_score
 from sklearn.model_selection import train_test_split
 
 sys.path.append(str(Path(__file__).parents[1] / "1_preprocessing"))
@@ -14,45 +14,64 @@ from config import CFG  # noqa: E402
 from telco import load_telco  # noqa: E402
 
 
-class Generator:
-    """True logit = L2-LR fit on Telco, linear in cube-root TotalCharges (+ curved terms), intercept shifted to a target positive rate.
+def bayes_auc(p):
+    """AUC of the true probabilities themselves, the ceiling for any model: every customer is a positive with weight p and a negative with weight 1-p."""
+    return roc_auc_score(np.r_[np.ones(len(p)), np.zeros(len(p))], np.r_[p, p], sample_weight=np.r_[p, 1 - p])
 
+
+class Generator:
+    """p(x) = expit(strength * score(x) + shift), score = hand-written points from five real columns.
+
+    boundary: additive (points just add up) | interaction (additive plus two combined effects) | rules (a small if-then table).
+    shift sets the positive rate over the Telco pool, strength sets how predictable churn is (best possible AUC = ceiling_auc).
     The customers are split once into a training pool (draw() samples from it) and a truth pool (truth() scores on it),
     so true performance is performance on customers the model has never seen."""
 
-    def __init__(self, boundary="linear", rate=None, curve=CFG.design.curve, seed=0):
+    def __init__(self, boundary="additive", rate=None, seed=0):
         self.X, y = load_telco()
-        self.cols = list(self.X.columns)
         self.train_idx, self.truth_idx = train_test_split(
-            np.arange(len(self.X)), test_size=CFG.design.truth_frac, stratify=y, random_state=CFG.design.pool_seed)
-        Z = self._z(self.X, fit=True)
-        lr = LogisticRegression(C=CFG.design.truth_C, max_iter=2000).fit(Z, y)
-        self.beta, self.b0 = lr.coef_[0], lr.intercept_[0]
-        self.boundary, self.curve = boundary, curve
-        self.shift = 0.0
+            np.arange(len(self.X)), test_size=CFG.design.truth_frac, stratify=y, random_state=CFG.design.pool_seed)  # y is used only to stratify the split
+        self.boundary = boundary
+        self.charge_cut = self.X["MonthlyCharges"].median()
         self.rng = np.random.default_rng(seed)
-        if rate is not None:  # bisection on the Telco pool
-            eta = self._eta(self.X)
-            lo, hi = -15.0, 15.0
-            for _ in range(60):
+        self.strength, self.shift = 1.0, 0.0
+        if rate is not None:
+            self._calibrate(rate)
+
+    def _score(self, X):
+        T = CFG.truth
+        m2m = (X["Contract_One year"] + X["Contract_Two year"] == 0).to_numpy()
+        short = (X["tenure"] < T.short_tenure).to_numpy()
+        fiber = (X["InternetService_Fiber optic"] == 1).to_numpy()
+        nosup = (X["TechSupport_Yes"] == 0).to_numpy()
+        high = (X["MonthlyCharges"] > self.charge_cut).to_numpy()
+        if self.boundary == "rules":
+            return np.select([m2m & short, m2m & (fiber | nosup), m2m, fiber & nosup], T.leaf_scores, default=0.0)
+        score = T.w_contract * m2m + T.w_tenure * short + T.w_fiber * fiber + T.w_nosupport * nosup + T.w_charges * high
+        if self.boundary == "interaction":
+            score = score + T.w_interaction * ((m2m & short) + (fiber & high))
+        return score.astype(float)
+
+    def p(self, X):
+        return expit(self.strength * self._score(X) + self.shift)
+
+    def _calibrate(self, rate):
+        """Two nested bisections on the whole Telco pool: the shift fixes the positive rate, the strength fixes the best possible AUC."""
+        s = self._score(self.X)
+
+        def shift_for(strength):
+            lo, hi = -30.0, 30.0
+            for _ in range(50):
                 mid = (lo + hi) / 2
-                lo, hi = (mid, hi) if expit(eta + mid).mean() < rate else (lo, mid)
-            self.shift = (lo + hi) / 2
+                lo, hi = (mid, hi) if expit(strength * s + mid).mean() < rate else (lo, mid)
+            return (lo + hi) / 2
 
-    def _z(self, X, fit=False):
-        """Truth-scale features: cube-root TotalCharges (as the LR pipeline), then z-score."""
-        X = X[self.cols].assign(TotalCharges=lambda d: np.cbrt(d.TotalCharges))
-        if fit:
-            self.mu, self.sd = X.mean(), X.std()
-        return (X - self.mu) / self.sd
-
-    def _eta(self, X):
-        Z = self._z(X)
-        eta = self.b0 + Z.to_numpy() @ self.beta
-        if self.boundary == "curved":  # tenure^2 and Contract x MonthlyCharges
-            c = self.curve
-            eta = eta + c * (Z["tenure"] ** 2 - 1) + c * Z["MonthlyCharges"] * Z["Contract_Two year"]
-        return np.asarray(eta)
+        lo, hi = 0.01, 30.0
+        for _ in range(40):
+            mid = (lo + hi) / 2
+            lo, hi = (mid, hi) if bayes_auc(expit(mid * s + shift_for(mid))) < CFG.truth.ceiling_auc else (lo, mid)
+        self.strength = (lo + hi) / 2
+        self.shift = shift_for(self.strength)
 
     @staticmethod
     def _noise(X, n_noise, rng):
@@ -65,7 +84,7 @@ class Generator:
         """Training sample: X (Telco cols + noise cols), y, true p(x), from the training pool. replace=False gives distinct customers."""
         rng = rng or self.rng
         X = self.X.iloc[rng.choice(self.train_idx, n, replace=replace)].reset_index(drop=True)
-        p = expit(self._eta(X) + self.shift)
+        p = self.p(X)
         y = (rng.random(n) < p).astype(int)
         return self._noise(X, n_noise, rng), y, p
 
@@ -73,13 +92,13 @@ class Generator:
         """Every held-out customer once: X (+ noise cols) and the exact p(x)."""
         rng = rng or np.random.default_rng(10_000)
         X = self.X.iloc[self.truth_idx].reset_index(drop=True)
-        return self._noise(X, n_noise, rng), expit(self._eta(X) + self.shift)
+        return self._noise(X, n_noise, rng), self.p(X)
 
 
-if __name__ == "__main__":  # smoke test: rates and true AUC per boundary
-    from sklearn.metrics import roc_auc_score
-    for b in ["linear", "curved"]:
-        for r in [0.5, 0.25, 0.05]:
+if __name__ == "__main__":  # smoke test: rate, ceiling AUC and the spread of p per boundary and rate
+    for b in CFG.design.boundary:
+        for r in CFG.design.rate:
             g = Generator(b, r)
             X, y, p = g.draw(50_000, n_noise=10, rng=np.random.default_rng(1))
-            print(f"{b:7s} target={r:.2f} pos={y.mean():.3f} cols={X.shape[1]} trueAUC={roc_auc_score(y, p):.3f}")
+            print(f"{b:11s} target={r:.2f} pos={y.mean():.3f} mean_p={p.mean():.3f} cols={X.shape[1]} ceilingAUC={bayes_auc(p):.3f} "
+                  f"strength={g.strength:.2f} shift={g.shift:+.2f} p95={np.quantile(p, .95):.2f}")

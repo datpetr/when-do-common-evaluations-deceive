@@ -78,7 +78,7 @@ def run_one(gen, n, n_noise, seed, truth, names=None):
 
 
 if __name__ == "__main__":  # one cheap condition end to end; checks shape, truth and no leakage into the pipeline
-    gen = Generator("linear", 0.25)
+    gen = Generator(CFG.design.boundary[0], 0.25)
     assert not set(gen.train_idx) & set(gen.truth_idx), "training and truth pools overlap"
     truth = truth_set(gen, 10, 0)
     out = run_one(gen, 500, 10, 0, truth, names=None)
@@ -88,5 +88,5 @@ if __name__ == "__main__":  # one cheap condition end to end; checks shape, trut
     print(wide.round(3).to_string())
     auc = wide.xs("auc", level="metric")
     assert (auc[["true", "naive_cv", "nested_cv", "holdout"]].stack().between(0.5, 1)).all(), "AUC out of range"
-    assert abs(auc.loc["LR", "true"] - 0.85) < 0.06, "LR true AUC should be near the generator's AUC"
+    assert 0.7 < auc.loc["LR", "true"] < CFG.truth.ceiling_auc + 0.01, "LR true AUC should be below, and not far from, the generator's ceiling AUC"
     print("ok")

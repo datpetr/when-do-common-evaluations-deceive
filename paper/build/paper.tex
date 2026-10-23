@@ -85,12 +85,14 @@ TODO
 \subsection{Design of the simulation
 experiment}\label{design-of-the-simulation-experiment}
 
-\emph{Status (2026-10-21).} The design below is fixed. A pilot (5 seeds
-on a subset of conditions) has been run for LR and XGBoost; the full run
-(80 replications per condition, all three models) is the next step.
-Every design value lives in \texttt{config.toml} (a template is tracked
-as \texttt{config.example.toml}) and is read by all programs through one
-loader.
+\emph{Status (2026-10-23).} The design below is fixed, and every design
+value lives in \texttt{config.toml} (a template is tracked as
+\texttt{config.example.toml}), which all programs read through one
+loader. The churn rule was changed after a first complete run (72
+conditions × 80 replications, all three models) that used a logistic
+regression fitted to Telco as the truth. That run is superseded; the new
+rule (see ``Data generator'') has been implemented and tested but not
+yet run in full.
 
 \subsubsection{Aim and logic}\label{aim-and-logic}
 
@@ -121,17 +123,18 @@ customers the model has never seen.
 \def\labelenumi{\arabic{enumi}.}
 \tightlist
 \item
-  A L2-regularised logistic regression is fitted to the full Telco data
-  (\texttt{TotalCharges} cube-rooted, all predictors z-scored). Its
-  linear predictor is the \emph{true logit} \(\eta(x)\).
+  \textbf{True churn probability.} A hand-written points rule built from
+  five real Telco columns gives every customer a probability \(p(x)\).
+  Nothing is fitted to the churn labels; the construction and its
+  justification are in ``Data generator'' below.
 \item
-  \textbf{Boundary.} \emph{Linear}: \(\eta(x)\) as fitted.
-  \emph{Curved}:
-  \(\eta(x) + 0.5\,(\text{tenure}_z^2 - 1) + 0.5\,\text{MonthlyCharges}_z \cdot \text{Contract(two year)}_z\).
+  \textbf{Boundary.} Three versions of the rule: \emph{additive},
+  \emph{interaction} and \emph{rules}.
 \item
-  \textbf{Positive rate.} The intercept is shifted by bisection until
-  the mean of \(p(x)=\operatorname{expit}(\eta(x)+\text{shift})\) over
-  all 7,043 customers equals the target rate.
+  \textbf{Positive rate and difficulty.} Two constants are set by
+  bisection on the whole Telco pool: the shift gives the target mean of
+  \(p(x)\), and the strength gives a best possible AUC of 0.85 in every
+  cell.
 \item
   \textbf{Training data.} For each replication, \(n\) distinct customers
   are drawn without replacement from the training pool, and
@@ -161,11 +164,11 @@ Sample size \(n\) & 200, 500, 1000 (4\%, 10\%, 20\% of the training
 pool) \\
 Irrelevant variables \(k\) & 0, 10, 50, 200 \\
 Positive rate & 50\%, 25\%, 5\% \\
-True boundary & linear, curved \\
+True churn rule & additive, interaction, rules \\
 \end{longtable}
 }
 
-This gives 2 × 3 × 3 × 4 = 72 conditions, each replicated 80 times
+This gives 3 × 3 × 3 × 4 = 108 conditions, each replicated 80 times
 (seeds 0--79). In a given replication every model sees the same training
 data, the same hold-out split and the same truth sample.
 
@@ -287,8 +290,10 @@ design}\label{known-limitations-of-the-design}
   Expected calibration error, named in the proposal, is not computed;
   Brier score and log loss measure probability quality instead.
 \item
-  The proposal's ``5 relevant predictors'' is replaced by all 19 Telco
-  predictors, plus the noise columns.
+  The churn rule uses five relevant ingredients, as in the proposal, but
+  they are taken from real Telco columns, and the other 14 real columns
+  and the noise columns carry no signal. The weights of the rule are our
+  own design values, not estimates (see ``Data generator'').
 \item
   XGBoost tuning uses a small random-search budget (8 draws), which
   limits the amount of selection optimism it can show.
@@ -381,7 +386,172 @@ TabPFN on the GPU has not been verified.
 
 \subsection{Data generator}\label{data-generator}
 
-TODO
+\subsubsection{What is real and what is
+simulated}\label{what-is-real-and-what-is-simulated}
+
+Each generated dataset keeps the \textbf{covariates of real Telco
+customers} (tenure, contract, charges and the other columns) and
+replaces the \textbf{churn label} with a simulated one. The real churn
+labels are never used to build the data. Their only role is to stratify
+the one-off split of the customers into a training pool and a truth pool
+(see ``Design of the simulation experiment''). Because the label is
+simulated from a probability that we define, the true probability of
+churn is known for every customer, and the true performance of any model
+can be computed without error.
+
+\subsubsection{How churn is generated}\label{how-churn-is-generated}
+
+For every customer, the generator performs three steps.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  \textbf{Score.} Five yes/no facts about the customer, taken from real
+  columns, earn points. In the \emph{additive} version:
+
+  {\def\LTcaptype{none} % do not increment counter
+  \begin{longtable}[]{@{}lll@{}}
+  \toprule\noalign{}
+  Fact & Column & Points \\
+  \midrule\noalign{}
+  \endhead
+  \bottomrule\noalign{}
+  \endlastfoot
+  Month-to-month contract & both contract dummies are 0 & 1.0 \\
+  Short tenure & tenure under 12 months & 0.8 \\
+  Fiber optic internet & InternetService\_Fiber optic & 0.5 \\
+  No tech support & TechSupport\_Yes is 0 & 0.4 \\
+  High monthly charges & above the median of the pool & 0.3 \\
+  \end{longtable}
+  }
+
+  The score is the sum of the points.
+\item
+  \textbf{Probability.}
+  \(p(x) = \operatorname{expit}(\text{strength} \cdot \text{score}(x) + \text{shift})\),
+  where \(\operatorname{expit}(t)=1/(1+e^{-t})\) turns any number into a
+  probability between 0 and 1.
+\item
+  \textbf{Label.} Draw \(u\) uniformly between 0 and 1 and set \(y = 1\)
+  if \(u < p(x)\). This is a Bernoulli draw with probability exactly
+  \(p(x)\).
+\end{enumerate}
+
+Two constants are set once per condition, by bisection on the whole
+Telco pool: - the \textbf{shift} makes the mean of \(p(x)\) equal to the
+target positive rate (50\%, 25\% or 5\%); - the \textbf{strength}
+multiplies all the points together, until the best possible AUC (the AUC
+of \(p(x)\) itself, which no model can beat) equals 0.85. The ceiling is
+therefore the same in every cell, so differences between conditions do
+not come from signal strength.
+
+\textbf{Worked example} (additive version, 25\% positives, constants
+rounded: strength 1.89, shift \(-4.48\)). A customer with a
+month-to-month contract, 3 months of tenure, fiber optic, no tech
+support and high charges scores \(1.0+0.8+0.5+0.4+0.3 = 3.0\). Its logit
+is \(1.89 \times 3.0 - 4.48 = 1.19\), so \(p = 0.77\). A customer with a
+two-year contract, 60 months, no fiber, with support and low charges
+scores 0, so \(p = 0.011\). A customer with a month-to-month contract,
+20 months, no fiber, no support and low charges scores 1.4, so
+\(p = 0.14\). Each then gets a coin flip with its own \(p\).
+
+\subsubsection{Three versions of the
+rule}\label{three-versions-of-the-rule}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Version
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Score
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+What it tests
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Additive & the points above, added up & effects that simply add \\
+Interaction & additive, plus 0.8 for (month-to-month and short tenure)
+and 0.8 for (fiber and high charges) & effects that depend on each
+other \\
+Rules & a small if-then table: month-to-month and short tenure 2.0;
+month-to-month and (fiber or no support) 1.0; other month-to-month 0.5;
+not month-to-month but fiber and no support 0.5; everyone else 0 &
+threshold-like, tree-shaped behaviour \\
+\end{longtable}
+}
+
+All other real columns (14 of them) and the noise columns do not enter
+any version.
+
+\subsubsection{Why a hand-written rule, and not a fitted logistic
+regression}\label{why-a-hand-written-rule-and-not-a-fitted-logistic-regression}
+
+An earlier version fitted a logistic regression to the Telco churn
+labels and used it as the truth. We replaced it for three reasons. 1.
+\textbf{It built an advantage into one of the compared models.} When the
+truth is a logistic regression, a logistic regression is the correct
+model, and the comparison with XGBoost and TabPFN is tilted before any
+data is drawn. 2. \textbf{It tied the simulation to the real data.} The
+fitted truth reproduced Telco's own structure, so a later comparison
+with the real Telco data would not be independent. 3. \textbf{A fitted
+formula is not needed for the research question.} The study measures how
+well evaluation methods estimate performance, and that only requires
+that the true probability is known and that the settings cover a
+relevant range of cases. A transparent rule with controlled difficulty
+achieves this, and its weights are explicit design choices, not
+estimates.
+
+No truth is neutral, because every model family matches some shapes
+better than others. The three versions are therefore designed so that no
+model family is the exact match for all of them, and results are
+reported by version.
+
+\subsubsection{Checks performed}\label{checks-performed}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Positive rate:} in samples of 50,000 draws the observed rate
+  is within 0.003 of the target in all nine combinations of rule and
+  rate, and the mean of \(p(x)\) is within 0.002.
+\item
+  \textbf{Difficulty:} the best possible AUC is 0.849--0.850 in all nine
+  combinations.
+\item
+  \textbf{No model is favoured by construction:} in a short test
+  (n=1000, 10 noise columns, 25\% positives, 3 replications) LR reached
+  a true AUC of 0.828--0.836 and XGBoost of 0.839--0.843 under the three
+  rules, against a ceiling of 0.85. LR is not favoured even under the
+  additive rule, because the rule uses cut-offs (tenure under 12 months,
+  charges above the median), which a straight-line model can only
+  approximate.
+\end{itemize}
+
+\subsubsection{Limitations of the
+generator}\label{limitations-of-the-generator}
+
+\begin{itemize}
+\tightlist
+\item
+  The weights and cut-offs are arbitrary design values. They should be
+  varied in a sensitivity check to confirm that conclusions about the
+  gaps do not depend on them.
+\item
+  The rule uses five ingredients and is much simpler than real churn. It
+  supports conclusions about how evaluation behaves under controlled
+  conditions, not about how Telco customers actually churn.
+\item
+  The covariates come from one finite set of 7,043 real customers.
+\item
+  The method is often called plasmode simulation (real covariates,
+  simulated outcome); a proper citation still needs to be added.
+\end{itemize}
 
 \subsection{Estimators of performance}\label{estimators-of-performance}
 

@@ -19,8 +19,20 @@ class Design:
     truth_frac: float
     pool_seed: int
     min_pos: int
-    curve: float
-    truth_C: float
+
+
+@dataclass(frozen=True)
+class Truth:
+    """Hand-written churn rule: five ingredients from real Telco columns, nothing fitted to the churn labels."""
+    ceiling_auc: float
+    short_tenure: int
+    w_contract: float
+    w_tenure: float
+    w_fiber: float
+    w_nosupport: float
+    w_charges: float
+    w_interaction: float
+    leaf_scores: list[float]
 
 
 @dataclass(frozen=True)
@@ -51,6 +63,7 @@ class XGB:
 @dataclass(frozen=True)
 class Config:
     design: Design
+    truth: Truth
     evaluation: Evaluation
     lr: LR
     xgb: XGB

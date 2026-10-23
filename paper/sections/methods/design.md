@@ -2,7 +2,7 @@
 
 ## Design of the simulation experiment
 
-*Status (2026-10-21).* The design below is fixed. A pilot (5 seeds on a subset of conditions) has been run for LR and XGBoost; the full run (80 replications per condition, all three models) is the next step. Every design value lives in `config.toml` (a template is tracked as `config.example.toml`) and is read by all programs through one loader.
+*Status (2026-10-23).* The design below is fixed, and every design value lives in `config.toml` (a template is tracked as `config.example.toml`), which all programs read through one loader. The churn rule was changed after a first complete run (72 conditions × 80 replications, all three models) that used a logistic regression fitted to Telco as the truth. That run is superseded; the new rule (see "Data generator") has been implemented and tested but not yet run in full.
 
 ### Aim and logic
 
@@ -14,9 +14,9 @@ The 7,043 customers are split once, stratified on the original churn label with 
 
 ### Data-generating process
 
-1. A L2-regularised logistic regression is fitted to the full Telco data (`TotalCharges` cube-rooted, all predictors z-scored). Its linear predictor is the *true logit* $\eta(x)$.
-2. **Boundary.** *Linear*: $\eta(x)$ as fitted. *Curved*: $\eta(x) + 0.5\,(\text{tenure}_z^2 - 1) + 0.5\,\text{MonthlyCharges}_z \cdot \text{Contract(two year)}_z$.
-3. **Positive rate.** The intercept is shifted by bisection until the mean of $p(x)=\operatorname{expit}(\eta(x)+\text{shift})$ over all 7,043 customers equals the target rate.
+1. **True churn probability.** A hand-written points rule built from five real Telco columns gives every customer a probability $p(x)$. Nothing is fitted to the churn labels; the construction and its justification are in "Data generator" below.
+2. **Boundary.** Three versions of the rule: *additive*, *interaction* and *rules*.
+3. **Positive rate and difficulty.** Two constants are set by bisection on the whole Telco pool: the shift gives the target mean of $p(x)$, and the strength gives a best possible AUC of 0.85 in every cell.
 4. **Training data.** For each replication, $n$ distinct customers are drawn without replacement from the training pool, and $y \sim \text{Bernoulli}(p(x))$. $k$ independent $N(0,1)$ columns are appended as irrelevant variables. The seed fixes the customers and the labels; the noise columns are drawn afterwards, so the four noise levels of one seed share the same customers and labels.
 5. **Replications with fewer than 10 positives are skipped.** This affects only $n=200$ at 5% positives: the number of positives per sample has mean 10.1 and SD 3.1, so about 45% of draws are skipped and about 55% kept (a simulation of 2,000 draws per cell). The kept samples have a positive rate of about 6.2% instead of 5%.
 
@@ -27,9 +27,9 @@ The 7,043 customers are split once, stratified on the original churn label with 
 | Sample size $n$ | 200, 500, 1000 (4%, 10%, 20% of the training pool) |
 | Irrelevant variables $k$ | 0, 10, 50, 200 |
 | Positive rate | 50%, 25%, 5% |
-| True boundary | linear, curved |
+| True churn rule | additive, interaction, rules |
 
-This gives 2 × 3 × 3 × 4 = 72 conditions, each replicated 80 times (seeds 0–79). In a given replication every model sees the same training data, the same hold-out split and the same truth sample.
+This gives 3 × 3 × 3 × 4 = 108 conditions, each replicated 80 times (seeds 0–79). In a given replication every model sees the same training data, the same hold-out split and the same truth sample.
 
 ### Models
 
@@ -70,7 +70,7 @@ Within a single condition the gap is noisy (about 0.04–0.05 in AUC at small $n
 - The $n=200$, 5%-positive cell has about 55% usable replications (roughly 44 of 80) and an upward-shifted positive rate of about 6.2% (see above).
 - $n=5000$ and the planned 50,000-row truth sample from the proposal were dropped, because the training pool has only 4,930 customers and TabPFN prediction cost grows with the size of the truth sample.
 - Expected calibration error, named in the proposal, is not computed; Brier score and log loss measure probability quality instead.
-- The proposal's "5 relevant predictors" is replaced by all 19 Telco predictors, plus the noise columns.
+- The churn rule uses five relevant ingredients, as in the proposal, but they are taken from real Telco columns, and the other 14 real columns and the noise columns carry no signal. The weights of the rule are our own design values, not estimates (see "Data generator").
 - XGBoost tuning uses a small random-search budget (8 draws), which limits the amount of selection optimism it can show.
 
 ## Computing environment

@@ -2,7 +2,7 @@
 # The TabPFN API key is NOT stored here, it stays in the TABPFN_TOKEN environment variable.
 
 [design]
-boundary = ["linear", "curved"]
+boundary = ["additive", "interaction", "rules"]   # shape of the true churn rule, see [truth]
 rate = [0.5, 0.25, 0.05]          # target positive rate over the Telco pool
 n = [200, 500, 1000]              # training sample sizes (distinct customers drawn from the ~4,930-customer training pool)
 n_noise = [0, 10, 50, 200]        # irrelevant N(0,1) columns appended to X
@@ -10,8 +10,17 @@ reps = 80                         # replications per condition, seeds 0..reps-1
 truth_frac = 0.3                  # share of the Telco customers reserved as the truth pool; training samples never touch them
 pool_seed = 0                     # seed of that one-off split, the same for every condition and model
 min_pos = 10                      # skip a replication with fewer positives than this
-curve = 0.5                       # strength of the curved terms in the true logit
-truth_C = 1.0                     # L2 strength of the LR that defines the true logit
+
+[truth]                           # churn rule: score from five real columns -> probability. All weights are our own choice, nothing is fitted.
+ceiling_auc = 0.85                # all weights are rescaled together until the best possible AUC (that of the true p) equals this
+short_tenure = 12                 # "short tenure" means fewer months than this
+w_contract = 1.0                  # month-to-month contract
+w_tenure = 0.8                    # short tenure
+w_fiber = 0.5                     # fiber optic internet
+w_nosupport = 0.4                 # no tech support
+w_charges = 0.3                   # monthly charges above the median
+w_interaction = 0.8               # "interaction" version only: extra points for (month-to-month AND short tenure) and for (fiber AND high charges)
+leaf_scores = [2.0, 1.0, 0.5, 0.5]  # "rules" version only, see sim.py: m2m+short | m2m+(fiber or no support) | other m2m | fiber+no support (not m2m); everyone else 0
 
 [evaluation]
 cv_folds = 5                      # stratified; tuned models select on these same folds
