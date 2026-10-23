@@ -4,7 +4,7 @@ Code: `src/1_preprocessing/telco.py` (cleaning, encoding), `src/1_preprocessing/
 
 ## 1. Preparing the original Telco data
 
-The raw file is `data/telco_raw.csv` (7,043 customers, 21 columns). Preparation has two parts. The first is deterministic and learns nothing from the data, so it is safe before any split. The second learns from the data, so it is fitted only on training parts.
+The raw file is `data/telco/raw.csv` (7,043 customers, 21 columns). Preparation has two parts. The first is deterministic and learns nothing from the data, so it is safe before any split. The second learns from the data, so it is fitted only on training parts.
 
 ### 1.1 Cleaning (`clean_telco`)
 
@@ -19,7 +19,7 @@ The raw file is `data/telco_raw.csv` (7,043 customers, 21 columns). Preparation 
 
 No missing values, no IQR outliers and no duplicate customers remain. 40 identical rows appear after the ID is dropped. They are kept, as they are different customers.
 
-Result: `data/telco_clean.csv` (7,043 rows, labels kept as text).
+Result: `data/telco/clean.csv` (7,043 rows, labels kept as text).
 
 ### 1.2 Encoding (`load_telco`)
 
@@ -28,7 +28,7 @@ Result: `data/telco_clean.csv` (7,043 rows, labels kept as text).
 - `Contract` is ordered but not coded as 1, 2, 3, because its churn rates (42.5%, 10.5%, 3.1%) are not equally spaced.
 - Not used: label encoding (invents an order), frequency, count or target encoding (meant for many levels, and the maximum here is 4).
 
-Result: 23 numeric columns (3 continuous, 13 binary, 7 dummies), saved with the target in `data/telco_encoded.csv`. The values are on their original scale.
+Result: 23 numeric columns (3 continuous, 13 binary, 7 dummies), saved with the target in `data/telco/encoded.csv`. The values are on their original scale.
 
 ### 1.3 Scaling (done per model, inside each training fold, not stored in the files)
 
@@ -67,7 +67,7 @@ For a fitted model, true performance is computed on a large fresh sample from th
 
 ## 3. The saved example dataset
 
-`data/sim_linear_n10000_rate25_noise10.csv`
+`data/sim/sim_linear_n10000_rate25_noise10.csv`
 
 | Item | Value |
 |---|---|

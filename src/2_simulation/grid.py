@@ -20,7 +20,7 @@ import pandas as pd
 from run import CFG, run_one, truth_set
 from sim import Generator
 
-OUT = Path(__file__).parents[2] / "data" / "results.csv"
+OUT = Path(__file__).parents[2] / "data" / "results" / "results.csv"
 KEYS = ["boundary", "rate", "n", "n_noise", "seed"]
 D = CFG.design
 GRID = dict(boundary=D.boundary, rate=D.rate, n=D.n, n_noise=D.n_noise)

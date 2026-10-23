@@ -4,7 +4,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-RAW = Path(__file__).parents[2] / "data" / "telco_raw.csv"
+RAW = Path(__file__).parents[2] / "data" / "telco" / "raw.csv"
 
 
 def clean_telco(raw):
