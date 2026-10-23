@@ -141,9 +141,10 @@ customers the model has never seen.
   the four noise levels of one seed share the same customers and labels.
 \item
   \textbf{Replications with fewer than 10 positives are skipped.} This
-  mostly affects \(n=200\) at 5\% positives, where about 40\% of
-  replications survive. The kept samples therefore have a positive rate
-  at or above 5\%.
+  affects only \(n=200\) at 5\% positives: the number of positives per
+  sample has mean 10.1 and SD 3.1, so about 45\% of draws are skipped
+  and about 55\% kept (a simulation of 2,000 draws per cell). The kept
+  samples have a positive rate of about 6.2\% instead of 5\%.
 \end{enumerate}
 
 \subsubsection{Factors}\label{factors}
@@ -275,8 +276,9 @@ design}\label{known-limitations-of-the-design}
   ``true'' model is trained on all \(n\). Part of the gap is this
   difference in training size, not only estimator bias.
 \item
-  The \(n=200\), 5\%-positive cell has about 40\% usable replications
-  and an upward-shifted positive rate (see above).
+  The \(n=200\), 5\%-positive cell has about 55\% usable replications
+  (roughly 44 of 80) and an upward-shifted positive rate of about 6.2\%
+  (see above).
 \item
   \(n=5000\) and the planned 50,000-row truth sample from the proposal
   were dropped, because the training pool has only 4,930 customers and
