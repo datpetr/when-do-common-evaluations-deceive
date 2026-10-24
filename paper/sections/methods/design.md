@@ -72,6 +72,7 @@ Within a single condition the gap is noisy (about 0.04–0.05 in AUC at small $n
 - Expected calibration error, named in the proposal, is not computed; Brier score and log loss measure probability quality instead.
 - The churn rule uses five relevant ingredients, as in the proposal, but they are taken from real Telco columns, and the other 14 real columns and the noise columns carry no signal. The weights of the rule are our own design values, not estimates (see "Data generator").
 - XGBoost tuning uses a small random-search budget (8 draws), which limits the amount of selection optimism it can show.
+- The real-data check (RQ5) uses two datasets. The first (Telco) shares its covariates with the simulation: the same 7,043 customers define both the training pool and the truth pool of the simulator. Agreement between the simulation and Telco is therefore partly self-consistency, not external validation. The second, independent dataset is the only genuine external check. Two datasets are not sufficient to generalise the simulation findings to all tabular binary classification problems; the real-data arm is a plausibility check, not the source of the study's conclusions. Generalisability rests on the factorial simulation design, which spans a wide range of $n$, imbalance rates, noise levels and boundary shapes.
 
 ## Computing environment
 

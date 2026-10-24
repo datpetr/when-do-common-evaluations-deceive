@@ -98,9 +98,11 @@ A small or null effect with narrow confidence intervals is also an informative r
 The project moves from the question ``which model wins?'' to ``how far can reported 
 results be reiable?''. It translates well-known concerns \cite{kapoor2023,cawley2010} into measurable 
 effects for modern models, utilising a design with known truth that real-data studies cannot provide, 
-and ends with practical guidance on which metric and evaluation design is worth to trust. Limitations: 
-one real dataset and a simplified simulated observations, hence conclusions are limited to a scope of 
-the Telco-like tabular data.
+and ends with practical guidance on which metric and evaluation design is worth to trust. Limitations:
+the real-data arm uses two datasets and serves as a plausibility check only; the first (Telco) shares its
+covariates with the simulator, so agreement there is partly self-consistency; generalisability rests on
+the factorial simulation design, not on the number of real datasets. Conclusions are limited to
+Telco-like tabular data.
 
 \hd{Timeline}
 \begin{tabular}[t]{@{}p{2.3cm}p{14cm}@{}}
@@ -131,6 +133,10 @@ Weeks 13--14 & Presentation preparation and demonstration \\
 \bibitem{kapoor2023} Kapoor, S., Narayanan, A. (2023). Leakage and the reproducibility crisis in machine-learning-based science. \emph{Patterns}. doi:10.1016/j.patter.2023.100804.
 \bibitem{morris2019} Morris, T.P., White, I.R., Crowther, M.J. (2019). Using simulation studies to evaluate statistical methods. \emph{Statistics in Medicine}. doi:10.1002/sim.8086.
 \bibitem{telco} Telco Customer Churn. Kaggle dataset (uploaded by BlastChar), accessed 10.10.2026, \url{https://www.kaggle.com/datasets/blastchar/telco-customer-churn}.
+\bibitem{wainer2021} Wainer, J., Cawley, G. (2021). Nested cross-validation when selecting classifiers is overzealous for most practical applications. \emph{Expert Systems with Applications}. doi:10.1016/j.eswa.2021.115222.
+\bibitem{raschka2020} Raschka, S. (2020). Model evaluation, model selection, and algorithm selection in machine learning. arXiv:1811.12808v3.
+\bibitem{arlot2010} Arlot, S., Celisse, A. (2010). A survey of cross-validation procedures for model selection. \emph{Statistics Surveys} 4: 40--79. doi:10.1214/09-SS054.
+\bibitem{stolte2025} Stolte, M., et al. (2025). Simulation study to evaluate when plasmode simulation is superior to parametric simulation in comparing classification methods on high-dimensional data. \emph{PLoS ONE} 20(6): e0322887. doi:10.1371/journal.pone.0322887.
 \end{thebibliography}
 \endgroup
 \end{document}
