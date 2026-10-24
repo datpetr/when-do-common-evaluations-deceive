@@ -10,6 +10,7 @@ for v in ("OMP_NUM_THREADS", "MKL_NUM_THREADS", "OPENBLAS_NUM_THREADS"):
 
 import argparse
 import itertools
+import sys
 import time
 from concurrent.futures import ProcessPoolExecutor, as_completed
 from functools import lru_cache
@@ -43,10 +44,13 @@ def task(boundary, rate, n, n_noise, seed, names):
 
 def bar(i, total, t0, width=30):
     """One-line progress bar with elapsed time and a rough ETA (jobs are replication-major, so their cost is roughly even)."""
+    tty = sys.stdout.isatty()
+    if not tty and i % 25 and i != total:
+        return  # a log file or Kaggle's log has no carriage return: one plain line every 25 replications
     full = width * i // total
     el = time.time() - t0
     print(f"\r[{'#' * full}{'-' * (width - full)}] {i}/{total} {100 * i / total:5.1f}%  elapsed {el / 3600:.1f}h  eta {el / i * (total - i) / 3600:.1f}h",
-          end="\n" if i == total else "", flush=True)
+          end="\n" if i == total or not tty else "", flush=True)
 
 
 def main():

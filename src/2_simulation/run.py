@@ -36,7 +36,7 @@ def folds(seed):
 def models(seed):
     lr = GridSearchCV(make_pipeline(lr_preprocessor(), LogisticRegression(max_iter=2000)),
                       {"logisticregression__C": CFG.lr.C}, scoring="roc_auc", cv=folds(seed))
-    xgb = RandomizedSearchCV(XGBClassifier(n_jobs=1, random_state=seed), CFG.xgb.grid(),
+    xgb = RandomizedSearchCV(XGBClassifier(n_jobs=1, random_state=seed, device=os.environ.get("XGB_DEVICE", "cpu")), CFG.xgb.grid(),
                              n_iter=CFG.xgb.n_iter, scoring="roc_auc", cv=folds(seed), random_state=seed)
     out = {"LR": lr, "XGB": xgb}
     if os.environ.get("TABPFN_TOKEN"):  # weights need a one-time license acceptance, see TabPFNLicenseError
