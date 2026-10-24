@@ -60,30 +60,35 @@ error do not allign, and which and when of the beforementioned metrics tracks tr
 (5) Summarize relevant guidelines for future research.
 
 \hd{Methodology}
-\textbf{Design (ADEMP \cite{morris2019}).} \emph{Simulated data:} 5 relevent predictors 
-and also 0, 10, 50 or 200 irrelevant ones; \\$n\in\{200,1000,5000\}$; positive rate 50\%, 25\% or 5\%; 
-linear or curved true boundary. This establiehes 72 conditions with 100 replications each; if TabPFN or 
-futher tuning proves too costly, a smaller subset of conditions will be used. True performance 
-of each fitted model is evaluated on a very vast independent sample (e.g.\ 50{,}000 rows) 
-from the same generator. \emph{Real data:} Telco Customer Churn (7{,}043 customers, 
-21 variables, 26.5\% positive class). About 30\% is held out as a baseline test set, and 
-models are trained on random draws of various sizes from the remaining 70\%, 
-if needed with added noise columns.
+\textbf{Design (ADEMP \cite{morris2019}).} \emph{Simulated data:} The Telco covariates (19 encoded
+predictors; note: the proposal originally stated 5, updated after full pipeline design)
+plus 0, 10, 50 or 200 appended irrelevant $N(0,1)$ columns;
+$n\in\{200,500,1000\}$ distinct customers drawn from a fixed training pool (70\% of Telco);
+positive rate 50\%, 25\% or 5\% (set by bisection on the intercept);
+three boundary shapes (additive, interaction, rules --- a hand-written points rule, not a fitted model).
+This gives $3\times3\times3\times4=108$ conditions with 80 replications each.
+True performance of each fitted model is computed on a fixed held-out truth pool (30\% of Telco,
+2{,}113 customers), where each customer is weighted by their known $p(x)$.
+\emph{Real data:} Telco Customer Churn (7{,}043 customers, 19 encoded predictors, 26.5\% positive class)
+plus one independent imbalanced binary dataset (TBD).
+For each, 30\% is held out as a reference test set; models are trained on random draws of
+$n\in\{200,500,1000\}$ from the remaining 70\%, repeated over replications.
 
-\textbf{Methods.} LR (L2 penalty, tune $C$), XGBoost (tune number of trees, learning 
-rate, depth, minimum child weight, subsampling) and TabPFN v2 (default settings). 
-LR and XGBoost are tuned by nested stratified cross-validation with the same search 
-budget. All preprocessing (encoding, scaling, feature selection) 
-is fitted inside the training folds only.
+\textbf{Methods.} LR (L2 penalty, grid search over $C\in\{0.001,0.01,0.1,1,10\}$),
+XGBoost (random search, 8 draws over max depth, learning rate, number of estimators,
+subsample, column subsample) and TabPFN v9.2.0 (no hyperparameters).
+LR and XGBoost are tuned by 5-fold stratified CV; nested CV repeats the tuning
+inside each outer fold to give an unbiased estimate \cite{varma2006,wainer2021}.
+All preprocessing (encoding, scaling) is fitted inside the training folds only.
 
-\textbf{Performance measures.} Difference between observed and true value of accuracy, ROC-AUC, PR-AUC, 
-F1, Brier score and expected calibration error; the rate at which the observed winner 
-is different from the true winner; Monte Carlo standard errors.
+\textbf{Performance measures.} Difference (observed minus true) for ROC-AUC, PR-AUC,
+Brier score, log loss, F1 and accuracy; the rate at which the observed winner differs from
+the true winner; Monte Carlo standard errors. (Expected calibration error replaced by
+Brier score and log loss, which are proper scoring rules covering both discrimination and calibration.)
 
 \textbf{Analysis.} Regression/ANOVA of the gap on the design factors; corrected resampled 
 $t$-test \cite{nadeau2003} with Holm corrections for model comparisons. \textbf{Software.} 
 Python (scikit-learn, xgboost, tabpfn) with fixed seeds; code will be shared.
-\newpage
 \hd{Expected Results}
 Hypotheses, not findings: (i) the difference between observed and reported performance is significant 
 for XGBoost, which has the most tuned settings and the best flexibility, and smallest 
