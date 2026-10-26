@@ -38,6 +38,71 @@ A map of when and how much common evaluation methods deceive, for three modern m
 
 ---
 
+## Literature review summary
+
+### What we have and what it does for the study
+
+---
+
+**The evaluation problem — why CV deceives**
+
+- **Varma & Simon (2006)** — *BMC Bioinformatics.* The paper that proved nested CV gives a nearly unbiased estimate while plain CV used for both tuning and evaluation is biased upward. Directly motivates our three-estimator comparison.
+- **Cawley & Talbot (2010)** — *JMLR.* Shows that scoring a tuned model on the same folds that selected it inflates reported performance — exactly what our "naive CV" estimator does. One of the two core references for why the problem exists.
+- **Wainer & Cawley (2021)** — *Expert Systems with Applications.* Studies 115 real binary datasets and finds nested CV is often overly conservative — the model it evaluates sees less data than the final model, so it underestimates. Directly explains our preliminary negative AUC gaps.
+- **Raschka (2020)** — *arXiv:1811.12808.* Comprehensive review of CV, hold-out, bootstrap and nested CV — their bias, variance and when each is appropriate. Background reference for our estimators section.
+- **Arlot & Celisse (2010)** — *Statistics Surveys.* Theoretical survey of cross-validation procedures. Foundational reference for the CV methodology section.
+
+**What the literature says about our study:** the bias of naive CV is well established, but existing work compares estimators on real datasets (where true performance is unknown) or in narrow settings. Nobody has measured the gap against exact known truth, across all three estimators, for LR/XGB/TabPFN simultaneously, under controlled imbalance and noise conditions.
+
+---
+
+**Simulation methodology**
+
+- **Morris, White & Crowther (2019)** — *Statistics in Medicine.* Introduces ADEMP — the framework our study follows. Sets the standard for how simulation studies should be designed and reported.
+- **Stolte et al. (2025)** — *PLoS ONE.* Directly compares plasmode simulation (our method) against fully parametric simulation. Finds plasmode is superior when realistic covariate structure matters — justifies our choice of keeping real Telco customers as covariates rather than generating everything synthetically.
+
+**What it says for our study:** plasmode is the right choice when you want realistic data without inventing distributions. Our design follows the established standard.
+
+---
+
+**Evaluation metrics under imbalance**
+
+- **Saito & Rehmsmeier (2015)** — *PLoS ONE.* Proves PR-AUC is more informative than ROC-AUC when positives are rare. Motivates why we include PR-AUC as a primary metric and why we expect it to behave differently from ROC-AUC.
+- **Richardson et al. (2024)** — *PMC.* The counterpoint: argues ROC-AUC is actually robust to class imbalance and PR-AUC is the sensitive one. Together with Saito & Rehmsmeier, frames the open debate our study speaks to — and our preliminary results (PR-AUC optimistic, ROC-AUC pessimistic) contribute an empirical answer.
+
+**What the literature says:** there is an active debate about which metric to trust under imbalance. No study has measured which metric tracks known true performance most reliably across controlled conditions for modern models. That gap is exactly RQ3.
+
+---
+
+**The three models**
+
+- **Chen & Guestrin (2016)** — *KDD.* XGBoost paper. Establishes it as the standard gradient boosting implementation.
+- **Grinsztajn, Oyallon & Varoquaux (2022)** — *NeurIPS.* Shows tree-based models still outperform deep learning on tabular data — justifies why XGBoost belongs in any modern tabular benchmark.
+- **Hollmann et al. (2025)** — *Nature.* TabPFN paper. A pretrained transformer that predicts directly from a training table with no hyperparameter tuning. Establishes it as competitive with tuned XGBoost on small tabular datasets.
+
+**What it says for our study:** these three models represent the current state of the art for small tabular binary classification — a linear model (LR), a tuned tree ensemble (XGB), and a zero-tuning foundation model (TabPFN). The tuning gradient across them is the novel axis.
+
+---
+
+**Reproducibility and leakage**
+
+- **Kapoor & Narayanan (2023)** — *Patterns.* Documents data leakage in at least 294 papers across 17 disciplines, causing severe over-optimism. Motivates the whole study — the problem is not just theoretical, it affects published science at scale.
+
+---
+
+**What the literature does NOT have — our contribution**
+
+None of the papers above combine all of the following:
+1. Exact known truth (not a noisy hold-out proxy)
+2. All three estimators (naive CV, nested CV, hold-out) compared simultaneously
+3. The tuning gradient LR → XGB → TabPFN
+4. All six metrics (ROC-AUC, PR-AUC, Brier, log loss, F1, accuracy) under the same conditions
+5. Controlled factorial design across n, imbalance, noise and boundary shape
+
+That combination is what makes the study novel.
+
+---
+
 ## Q&A sheet
 
 ---
