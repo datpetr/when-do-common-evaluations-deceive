@@ -64,6 +64,7 @@ class XGB:
 class Config:
     design: Design
     truth: Truth
+    sensitivity: dict  # variant name -> overrides of [truth] keys
     evaluation: Evaluation
     lr: LR
     xgb: XGB

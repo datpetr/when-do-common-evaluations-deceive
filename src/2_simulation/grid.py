@@ -2,6 +2,8 @@
 
     uv run python src/2_simulation/grid.py --time            # one replication at the extreme conditions
     uv run python src/2_simulation/grid.py                   # the full grid, reps from config.toml
+    uv run python src/2_simulation/grid.py --variant equal --n 200 1000 --rate 0.05 0.25 --n-noise 0 50 --reps 40 --out ...
+                                                             # sensitivity check: the [sensitivity] variant of the truth rule, on a smaller grid
 """
 import os
 
@@ -9,6 +11,7 @@ for v in ("OMP_NUM_THREADS", "MKL_NUM_THREADS", "OPENBLAS_NUM_THREADS"):
     os.environ.setdefault(v, "1")  # one core per worker, the pool provides the parallelism
 
 import argparse
+import dataclasses
 import itertools
 import sys
 import time
@@ -27,19 +30,25 @@ D = CFG.design
 GRID = dict(boundary=D.boundary, rate=D.rate, n=D.n, n_noise=D.n_noise)
 
 
+def truth_rule(variant):
+    """The [truth] weights, with the overrides of a [sensitivity] variant applied (None = the main design)."""
+    return CFG.truth if variant is None else dataclasses.replace(CFG.truth, **CFG.sensitivity[variant])
+
+
 @lru_cache(maxsize=1)
-def condition(boundary, rate, n_noise):
-    gen = Generator(boundary, rate)
+def condition(boundary, rate, n_noise, variant=None):
+    gen = Generator(boundary, rate, truth=truth_rule(variant))
     return gen, truth_set(gen, n_noise, 0)  # truth sample shared by all replications of a condition
 
 
-def task(boundary, rate, n, n_noise, seed, names):
-    gen, truth = condition(boundary, rate, n_noise)
+def task(boundary, rate, n, n_noise, seed, names, variant=None):
+    gen, truth = condition(boundary, rate, n_noise, variant)
     t = time.time()
     df = run_one(gen, n, n_noise, seed, truth, names)
     if df is None:
         return None
-    return df.assign(boundary=boundary, rate=rate, seconds=time.time() - t)
+    df = df.assign(boundary=boundary, rate=rate, seconds=time.time() - t)
+    return df if variant is None else df.assign(variant=variant)
 
 
 def bar(i, total, t0, width=30):
@@ -62,15 +71,23 @@ def main():
     ap.add_argument("--out", type=Path, default=OUT)
     ap.add_argument("--time", action="store_true")
     ap.add_argument("--n", type=int, nargs="*", default=GRID["n"])
+    ap.add_argument("--rate", type=float, nargs="*", default=GRID["rate"])
+    ap.add_argument("--n-noise", type=int, nargs="*", default=GRID["n_noise"])
+    ap.add_argument("--variant", choices=sorted(CFG.sensitivity), default=None, help="truth-rule variant from [sensitivity]; needs its own --out")
     a = ap.parse_args()
-    GRID["n"] = a.n
+    GRID.update(n=a.n, rate=a.rate, n_noise=a.n_noise)
+    if a.variant and a.out == OUT:
+        ap.error("--variant needs its own --out file")
+    for b in GRID["boundary"]:
+        for r in GRID["rate"]:
+            Generator(b, r, truth=truth_rule(a.variant))  # fail now, not in a worker, if the rule cannot reach the targets
 
     if a.time:
-        lo, hi, k0, k1 = min(D.n), max(D.n), min(D.n_noise), max(D.n_noise)  # the cheapest and the most expensive corners of the grid
-        b0, b1 = D.boundary[0], D.boundary[-1]
-        for b, r, n, k in [(b0, 0.25, lo, k0), (b0, 0.05, lo, k1), (b1, 0.25, hi, k0), (b1, 0.5, hi, k1)]:
+        lo, hi, k0, k1 = min(GRID["n"]), max(GRID["n"]), min(GRID["n_noise"]), max(GRID["n_noise"])  # the cheapest and the most expensive corners of the grid
+        b0, b1, r0, r1 = D.boundary[0], D.boundary[-1], min(GRID["rate"]), max(GRID["rate"])
+        for b, r, n, k in [(b0, r1, lo, k0), (b0, r0, lo, k1), (b1, r1, hi, k0), (b1, r1, hi, k1)]:
             t = time.time()
-            df = task(b, r, n, k, 0, a.models)
+            df = task(b, r, n, k, 0, a.models, a.variant)
             print(f"{b:7s} rate={r:<5} n={n:<5} noise={k:<3} {time.time() - t:6.1f}s  models={None if df is None else sorted(df.model.unique())}", flush=True)
         return
 
@@ -83,7 +100,7 @@ def main():
     print(f"{len(jobs)} replications to run on {a.workers} workers", flush=True)
     t0 = time.time()
     with ProcessPoolExecutor(a.workers) as ex:
-        futs = {ex.submit(task, *j, a.models): j for j in jobs}
+        futs = {ex.submit(task, *j, a.models, a.variant): j for j in jobs}
         for i, f in enumerate(as_completed(futs), 1):
             df = f.result()
             if df is not None:

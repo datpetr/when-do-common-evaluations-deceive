@@ -22,6 +22,11 @@ w_charges = 0.3                   # monthly charges above the median
 w_interaction = 0.8               # "interaction" version only: extra points for (month-to-month AND short tenure) and for (fiber AND high charges)
 leaf_scores = [2.0, 1.0, 0.5, 0.5]  # "rules" version only, see sim.py: m2m+short | m2m+(fiber or no support) | other m2m | fiber+no support (not m2m); everyone else 0
 
+[sensitivity]                     # variants of [truth] for the sensitivity check (grid.py --variant NAME); each overrides some [truth] keys
+equal    = { w_contract = 1.0, w_tenure = 1.0, w_fiber = 1.0, w_nosupport = 1.0, w_charges = 1.0, w_interaction = 1.0, leaf_scores = [1.5, 1.0, 0.5, 0.5] }
+reversed = { w_contract = 0.3, w_tenure = 0.4, w_fiber = 0.5, w_nosupport = 0.8, w_charges = 1.0, leaf_scores = [2.0, 0.5, 0.0, 1.0] }
+sparse   = { w_nosupport = 0.0, w_charges = 0.0, leaf_scores = [2.0, 1.0, 1.0, 0.5] }
+
 [evaluation]
 cv_folds = 5                      # stratified; tuned models select on these same folds
 holdout_test_size = 0.3           # stratified single split

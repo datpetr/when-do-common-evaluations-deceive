@@ -27,7 +27,8 @@ class Generator:
     The customers are split once into a training pool (draw() samples from it) and a truth pool (truth() scores on it),
     so true performance is performance on customers the model has never seen."""
 
-    def __init__(self, boundary="additive", rate=None, seed=0):
+    def __init__(self, boundary="additive", rate=None, seed=0, truth=None):
+        self.T = truth or CFG.truth  # rule weights; the sensitivity check passes a modified copy
         self.X, y = load_telco()
         self.train_idx, self.truth_idx = train_test_split(
             np.arange(len(self.X)), test_size=CFG.design.truth_frac, stratify=y, random_state=CFG.design.pool_seed)  # y is used only to stratify the split
@@ -39,7 +40,7 @@ class Generator:
             self._calibrate(rate)
 
     def _score(self, X):
-        T = CFG.truth
+        T = self.T
         m2m = (X["Contract_One year"] + X["Contract_Two year"] == 0).to_numpy()
         short = (X["tenure"] < T.short_tenure).to_numpy()
         fiber = (X["InternetService_Fiber optic"] == 1).to_numpy()
@@ -72,6 +73,9 @@ class Generator:
             lo, hi = (mid, hi) if bayes_auc(expit(mid * s + shift_for(mid))) < CFG.truth.ceiling_auc else (lo, mid)
         self.strength = (lo + hi) / 2
         self.shift = shift_for(self.strength)
+        q = self.p(self.X)  # a coarse rule (few distinct scores) can make the targets unreachable: fail instead of silently missing them
+        assert abs(q.mean() - rate) < 1e-3 and abs(bayes_auc(q) - CFG.truth.ceiling_auc) < 1e-3, \
+            f"{self.boundary}: cannot reach rate {rate} and ceiling AUC {CFG.truth.ceiling_auc} (got {q.mean():.3f}, {bayes_auc(q):.3f})"
 
     @staticmethod
     def _noise(X, n_noise, rng):
