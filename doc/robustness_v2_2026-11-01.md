@@ -13,7 +13,7 @@ Reproduce with `uv run manage.py analyze current` and `uv run manage.py analyze 
 
 | Finding | Current | `_v2` | Holds? |
 |---|---|---|---|
-| AUC gaps mostly pessimistic (all 9 model × estimator cells negative) | -0.004 to -0.025 | -0.004 to -0.027 | Yes |
+| AUC gaps mostly pessimistic on average over the full grid (all 9 model × estimator cells negative; for XGBoost with naive CV the sign depends on the conditions, see below) | -0.004 to -0.025 | -0.004 to -0.027 | Yes |
 | Share of replications that underestimate AUC | 54-72% | 56-73% | Yes |
 | Selection optimism (naive - nested AUC) | LR +0.014, XGB +0.015 | LR +0.015, XGB +0.017 | Yes |
 | Nested CV picks the wrong best model least often | 23.4% | 23.2% | Yes |
@@ -27,6 +27,7 @@ Reproduce with `uv run manage.py analyze current` and `uv run manage.py analyze 
 
 1. **LR and XGBoost swap places.** Under `_v2`, LR's true AUC is higher (0.805 vs 0.793) and LR is the true best model in 11.7% of replications (2.9% under the current design). This is expected, because the `_v2` truth is itself a logistic regression. The evaluation-gap findings do not depend on it.
 2. **Naive CV vs hold-out for choosing a model.** Which one is worse flips between the designs, so the paper should not rank them against each other. The robust claim is that both are wrong about 34-37% of the time, against about 23% for nested CV.
+3. **The sign for tuned XGBoost with naive CV depends on the conditions.** In the current design its AUC gap is -0.0035 over the full grid, but +0.0014 at n = 200 and +0.0010 at a 5% rate. In `sensitivity_2026-11-03.md` it is positive (+0.002 to +0.007) on the small-n, low-rate subset in all four designs. The same breakdown has not been checked for `_v2`, so the "all 9 cells negative" row above refers to the full-grid averages only.
 
 ### Sentence for the paper
 
