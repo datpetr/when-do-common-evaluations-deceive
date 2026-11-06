@@ -1,0 +1,78 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.2cm,top=2cm,bottom=2cm]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs,tabularx}
+\usepackage[colorlinks=true,linkcolor=black,urlcolor=blue,citecolor=black]{hyperref}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\pagestyle{empty}
+\newcommand{\hd}[1]{\vspace{6pt}{\large\textbf{#1}}\par\vspace{-2pt}}
+\begin{document}
+{\Large\textbf{STAT499 Progress Report}}\par
+\textbf{When Do Common Evaluations Deceive? A Simulation and Real-Data Study of Logistic Regression, XGBoost and TabPFN for Imbalanced Binary Classification}\par
+Petr Datsenko (ID 2656155) \hfill Submitted 9 November 2026\par
+\hrule
+
+\hd{1. Literature Survey}
+\textbf{Setting.} Logistic regression (LR) is the standard linear baseline for binary classification. Gradient-boosted trees such as XGBoost \cite{chen2016} are usually regarded as the strongest models for tabular data \cite{grinsztajn2022}. TabPFN \cite{hollmann2025} is a pretrained transformer that predicts directly from the training table and needs no tuning. The three models differ mainly in how many settings the analyst must choose: one for regularised LR, several for XGBoost, none for TabPFN. This matters for evaluation, because every chosen setting is a place where an estimate of performance can become optimistic.
+
+\textbf{Optimism from model selection.} Scoring a model on the same folds that selected its hyperparameters gives a biased estimate. Varma and Simon \cite{varma2006} showed that the bias of cross-validation (CV) used for model selection can be large, and Cawley and Talbot \cite{cawley2010} described it as over-fitting in model selection. Nested CV, where the whole tuning step is repeated inside each outer training part, is the recommended remedy \cite{varma2006,raschka2020}. Wainer and Cawley \cite{wainer2021} qualify this on 115 binary datasets: nested CV is often overly conservative, and cheaper flat CV usually selects an algorithm of similar quality when the algorithms have few hyperparameters. Arlot and Celisse \cite{arlot2010} survey the bias and variance of CV procedures. For this study the key point is that CV trains on only a fraction of the data, which makes it pessimistic, while selection makes it optimistic; the two effects work in opposite directions.
+
+\textbf{Variability and model comparison.} Dietterich \cite{dietterich1998} and Nadeau and Bengio \cite{nadeau2003} showed that naive tests on CV results are over-confident, because folds overlap and estimates are correlated, and proposed corrected variance estimates. Kapoor and Narayanan \cite{kapoor2023} document how leakage, for example preprocessing fitted before the split, produces unreliable results in machine-learning-based science. This motivates fitting all preprocessing inside the training folds, as done here.
+
+\textbf{Imbalance and metrics.} Under class imbalance, accuracy and ROC curves can look favourable while the minority class is poorly predicted; Saito and Rehmsmeier \cite{saito2015} argue that the precision--recall plot is more informative than the ROC plot in this case. Threshold-based metrics (accuracy, F1) are also very noisy with few positives. Brier score and log loss measure the quality of predicted probabilities and need no threshold.
+
+\textbf{Simulation methodology.} Exact true performance is available only when the data-generating process is known. Morris et al.\ \cite{morris2019} give the ADEMP framework for planning and reporting simulation studies. Stolte et al.\ \cite{stolte2025} compare plasmode simulation (real covariates, simulated outcome) with fully parametric simulation for comparing classifiers, and find plasmode superior when realistic covariate structure matters. This study follows both.
+
+\textbf{Gap addressed.} The studies above examine estimators on real datasets, where true performance is unknown, or in narrow settings. To my knowledge, and after a limited search, none has measured the distance between observed and exact true performance for LR, XGBoost and TabPFN together, across several estimators (CV, nested CV, hold-out) and controlled conditions (sample size, irrelevant variables, imbalance, boundary shape).
+
+\textbf{Research questions.} RQ1: how the gap (observed minus true) depends on $n$, irrelevant variables, imbalance and boundary shape. RQ2: whether it grows with the number of tuned hyperparameters. RQ3: which metric tracks true performance under imbalance. RQ4: how often evaluation picks the wrong model. RQ5: whether the simulation patterns appear on real data.
+
+{\small
+\begin{thebibliography}{99}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+\bibitem{arlot2010} Arlot, S., Celisse, A. (2010). A survey of cross-validation procedures for model selection. \emph{Statistics Surveys} 4: 40--79.
+\bibitem{cawley2010} Cawley, G.C., Talbot, N.L.C. (2010). On over-fitting in model selection and subsequent selection bias in performance evaluation. \emph{JMLR} 11: 2079--2107.
+\bibitem{chen2016} Chen, T., Guestrin, C. (2016). XGBoost: a scalable tree boosting system. \emph{Proc. 22nd ACM SIGKDD}, 785--794.
+\bibitem{dietterich1998} Dietterich, T.G. (1998). Approximate statistical tests for comparing supervised classification learning algorithms. \emph{Neural Computation} 10: 1895--1923.
+\bibitem{grinsztajn2022} Grinsztajn, L., Oyallon, E., Varoquaux, G. (2022). Why do tree-based models still outperform deep learning on typical tabular data? \emph{NeurIPS} 35.
+\bibitem{hollmann2025} Hollmann, N., et al. (2025). Accurate predictions on small data with a tabular foundation model. \emph{Nature} 637: 319--326.
+\bibitem{kapoor2023} Kapoor, S., Narayanan, A. (2023). Leakage and the reproducibility crisis in machine-learning-based science. \emph{Patterns}, doi:10.1016/j.patter.2023.100804.
+\bibitem{morris2019} Morris, T.P., White, I.R., Crowther, M.J. (2019). Using simulation studies to evaluate statistical methods. \emph{Statistics in Medicine}, doi:10.1002/sim.8086.
+\bibitem{nadeau2003} Nadeau, C., Bengio, Y. (2003). Inference for the generalization error. \emph{Machine Learning} 52: 239--281.
+\bibitem{raschka2020} Raschka, S. (2020). Model evaluation, model selection, and algorithm selection in machine learning. arXiv:1811.12808.
+\bibitem{saito2015} Saito, T., Rehmsmeier, M. (2015). The precision-recall plot is more informative than the ROC plot when evaluating binary classifiers on imbalanced datasets. \emph{PLOS ONE} 10(3): e0118432.
+\bibitem{stolte2025} Stolte, M., et al. (2025). Simulation study to evaluate when plasmode simulation is superior to parametric simulation in comparing classification methods on high-dimensional data. \emph{PLOS ONE} 20(6): e0322887.
+\bibitem{varma2006} Varma, S., Simon, R. (2006). Bias in error estimation when using cross-validation for model selection. \emph{BMC Bioinformatics} 7: 91.
+\bibitem{wainer2021} Wainer, J., Cawley, G. (2021). Nested cross-validation when selecting classifiers is overzealous for most practical applications. \emph{Expert Systems with Applications}, doi:10.1016/j.eswa.2021.115222.
+\end{thebibliography}}
+
+\newpage
+\hd{2. Data Description}
+\textbf{Overview.} The study uses real and simulated data. The simulated data are semi-synthetic (plasmode): the covariates are real, the outcome is simulated. Real data serve only the plausibility check in RQ5, because on real data the true performance is unknown and a hold-out score is just another noisy estimate.
+
+\medskip
+\noindent\begin{tabularx}{\linewidth}{@{}lXX@{}}
+\toprule
+ & Telco (simulation arm, real check) & Taiwan credit default (real check)\\
+\midrule
+Source & Kaggle Telco Customer Churn (real) & Taiwan credit-card default, 2005 (real)\\
+Size & 7,043 customers; 19 predictors (23 columns after encoding) & 30,000 clients; 23 predictors\\
+Target & Churn, 26.5\% positive & Default next month\\
+Role & Real covariates; churn label replaced by a simulated one & Independent external check (RQ5); data prepared\\
+\bottomrule
+\end{tabularx}
+
+\medskip
+\textbf{Real data.} Telco (7,043 customers, 21 raw columns) was cleaned as follows: customerID dropped; TotalCharges converted from text to numeric (11 blanks, all customers with tenure 0, set to 0); the levels ``No internet service'' and ``No phone service'' merged into ``No''; SeniorCitizen recoded Yes/No; Churn coded 1/0. No missing values or outliers remain. Encoding gives 23 numeric columns (3 continuous, 13 binary, 7 dummies). For LR only, TotalCharges is cube-root transformed (skew 0.98 to 0.00) and all columns are z-scored, always inside the training folds; XGBoost and TabPFN use the encoded columns as they are. The Taiwan credit-default data have been obtained and prepared as the independent second dataset, because Telco shares its covariates with the simulator and is only a semi-independent check.
+
+\textbf{Simulated data.} The 7,043 Telco customers are split once, stratified, into a training pool (70\%, 4,930) and a truth pool (30\%, 2,113). In each replication, $n$ distinct customers are drawn without replacement from the training pool, and their label is drawn as $y\sim\mathrm{Bernoulli}(p(x))$, where $p(x)$ is a known probability from a hand-written points rule on five real columns (month-to-month contract, tenure under 12 months, fibre optic, no tech support, high monthly charges). A fitted LR was deliberately not used as the truth, because it would favour LR. Three versions of the rule are used: additive, interaction and rules (an if-then table). Two constants are set by bisection for every condition: a shift giving the target positive rate, and a strength making the best possible AUC equal to 0.85 in every cell, so differences between conditions do not come from signal strength. Irrelevant variables are independent $N(0,1)$ columns. Replications with fewer than 10 positives are skipped; this affects only $n=200$ at 5\% positives.
+
+\textbf{Design.} Factors: $n\in\{200,500,1000\}$; irrelevant variables $k\in\{0,10,50,200\}$; positive rate $\in\{50\%,25\%,5\%\}$; rule $\in\{$additive, interaction, rules$\}$. This gives $3\times4\times3\times3=108$ conditions with 80 replications each (seeds 0--79), i.e.\ 8,220 usable replications per model. Observed performance is computed by 5-fold CV, nested CV and a 70/30 hold-out on the $n$ training rows. True performance is the exact expectation of each metric under $p(x)$ over the truth pool, for the model fitted on all $n$ rows. Metrics: ROC-AUC, PR-AUC, Brier score, log loss (primary); F1 and accuracy (secondary). The result files hold 394,560 rows for LR and XGBoost and 197,280 for TabPFN, with no duplicates or missing values.
+
+\textbf{Status and preliminary observations.} The simulation is complete for all three models. Mean true AUC is 0.832 for TabPFN, 0.806 for XGBoost and 0.803 for LR. Observed AUC is on average below true AUC (gaps mostly 1--3 AUC points), because CV models train on 80\% of the data, while tuning on the scoring folds adds about $+0.015$ AUC of optimism for LR and XGBoost. PR-AUC is optimistic at low positive rates and small $n$. The observed best of the three models differs from the true best in 36.9\% of replications with naive CV and 23.4\% with nested CV. The real-data runs (RQ5) are still to be done.
+
+\textbf{Limitations.} Customers come from one finite pool, so between-replication variability is somewhat understated at $n=1000$. $n=5000$ and the 50,000-row truth sample from the proposal were dropped because the pool has only 4,930 customers. Expected calibration error is not computed. The $n=200$, 5\% cell is a selected sample (positive rate about 6.2\%). Conclusions are limited to Telco-like tabular data.
+\end{document}
