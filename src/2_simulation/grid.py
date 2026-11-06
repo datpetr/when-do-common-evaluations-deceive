@@ -41,10 +41,10 @@ def condition(boundary, rate, n_noise, variant=None):
     return gen, truth_set(gen, n_noise, 0)  # truth sample shared by all replications of a condition
 
 
-def task(boundary, rate, n, n_noise, seed, names, variant=None):
+def task(boundary, rate, n, n_noise, seed, names, variant=None, same_size=False):
     gen, truth = condition(boundary, rate, n_noise, variant)
     t = time.time()
-    df = run_one(gen, n, n_noise, seed, truth, names)
+    df = run_one(gen, n, n_noise, seed, truth, names, same_size)
     if df is None:
         return None
     df = df.assign(boundary=boundary, rate=rate, seconds=time.time() - t)
@@ -74,10 +74,11 @@ def main():
     ap.add_argument("--rate", type=float, nargs="*", default=GRID["rate"])
     ap.add_argument("--n-noise", type=int, nargs="*", default=GRID["n_noise"])
     ap.add_argument("--variant", choices=sorted(CFG.sensitivity), default=None, help="truth-rule variant from [sensitivity]; needs its own --out")
+    ap.add_argument("--same-size", action="store_true", help="also score the models the estimators trained (fold models, hold-out model) on the truth pool; needs its own --out")
     a = ap.parse_args()
     GRID.update(n=a.n, rate=a.rate, n_noise=a.n_noise)
-    if a.variant and a.out == OUT:
-        ap.error("--variant needs its own --out file")
+    if (a.variant or a.same_size) and a.out == OUT:
+        ap.error("--variant and --same-size need their own --out file")
     for b in GRID["boundary"]:
         for r in GRID["rate"]:
             Generator(b, r, truth=truth_rule(a.variant))  # fail now, not in a worker, if the rule cannot reach the targets
@@ -100,7 +101,7 @@ def main():
     print(f"{len(jobs)} replications to run on {a.workers} workers", flush=True)
     t0 = time.time()
     with ProcessPoolExecutor(a.workers) as ex:
-        futs = {ex.submit(task, *j, a.models, a.variant): j for j in jobs}
+        futs = {ex.submit(task, *j, a.models, a.variant, a.same_size): j for j in jobs}
         for i, f in enumerate(as_completed(futs), 1):
             df = f.result()
             if df is not None:

@@ -5,6 +5,7 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+from sklearn.base import clone
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import accuracy_score, average_precision_score, brier_score_loss, f1_score, log_loss, roc_auc_score
 from sklearn.model_selection import GridSearchCV, RandomizedSearchCV, StratifiedKFold, cross_val_predict, train_test_split
@@ -51,8 +52,23 @@ def truth_set(gen, n_noise, seed):
     return X, np.r_[np.ones(len(p)), np.zeros(len(p))], np.r_[p, 1 - p]
 
 
-def run_one(gen, n, n_noise, seed, truth, names=None):
-    """Returns one row per (model, estimator, metric) with the value; None if too few positives."""
+def cv_with_truth(est, X, y, Xt, seed):
+    oof, on_truth = np.zeros(len(y)), []
+    for tr, te in folds(seed).split(X, y):
+        m = clone(est).fit(X.iloc[tr], y[tr])
+        oof[te] = m.predict_proba(X.iloc[te])[:, 1]
+        on_truth.append(m.predict_proba(Xt)[:, 1])
+    return oof, on_truth
+
+
+def mean_true(on_truth, truth, thr):
+    _, yt, wt = truth
+    ms = [metrics(yt, np.r_[p, p], wt, thr) for p in on_truth]
+    return {k: float(np.mean([m[k] for m in ms])) for k in ms[0]}
+
+
+def run_one(gen, n, n_noise, seed, truth, names=None, same_size=False):
+    """Returns one row per (model, estimator, metric) with the value; None if too few positives. same_size also scores the models each estimator trained."""
     rng = np.random.default_rng(seed)
     X, y, _ = gen.draw(n, n_noise, rng=rng, replace=False)
     if y.sum() < MIN_POS:
@@ -68,11 +84,22 @@ def run_one(gen, n, n_noise, seed, truth, names=None):
         pt = est.predict_proba(Xt)[:, 1]
         res = {"true": metrics(yt, np.r_[pt, pt], wt, thr)}
         tuned = hasattr(est, "best_estimator_")
-        # naive CV = the selected config scored on the very folds that selected it; untuned models have no selection, so it is plain CV
-        res["naive_cv"] = metrics(y, cross_val_predict(est.best_estimator_ if tuned else est, X, y, cv=folds(seed), method="predict_proba")[:, 1], thr=thr)
-        # nested CV = the whole tuning step repeated inside every outer training part; identical to naive CV when nothing is tuned
-        res["nested_cv"] = metrics(y, cross_val_predict(est, X, y, cv=folds(seed), method="predict_proba")[:, 1], thr=thr) if tuned else res["naive_cv"]
-        res["holdout"] = metrics(yb, est.fit(Xa, ya).predict_proba(Xb)[:, 1], thr=thr)
+        if same_size:
+            oof, on_truth = cv_with_truth(est.best_estimator_ if tuned else est, X, y, Xt, seed)
+            res["naive_cv"], res["true_naive_folds"] = metrics(y, oof, thr=thr), mean_true(on_truth, truth, thr)
+            if tuned:
+                oof, on_truth = cv_with_truth(est, X, y, Xt, seed)
+                res["nested_cv"], res["true_nested_folds"] = metrics(y, oof, thr=thr), mean_true(on_truth, truth, thr)
+            else:
+                res["nested_cv"], res["true_nested_folds"] = res["naive_cv"], res["true_naive_folds"]
+            hold = est.fit(Xa, ya)
+            res["holdout"], res["true_holdout_model"] = metrics(yb, hold.predict_proba(Xb)[:, 1], thr=thr), mean_true([hold.predict_proba(Xt)[:, 1]], truth, thr)
+        else:
+            # naive CV = the selected config scored on the very folds that selected it; untuned models have no selection, so it is plain CV
+            res["naive_cv"] = metrics(y, cross_val_predict(est.best_estimator_ if tuned else est, X, y, cv=folds(seed), method="predict_proba")[:, 1], thr=thr)
+            # nested CV = the whole tuning step repeated inside every outer training part; identical to naive CV when nothing is tuned
+            res["nested_cv"] = metrics(y, cross_val_predict(est, X, y, cv=folds(seed), method="predict_proba")[:, 1], thr=thr) if tuned else res["naive_cv"]
+            res["holdout"] = metrics(yb, est.fit(Xa, ya).predict_proba(Xb)[:, 1], thr=thr)
         rows += [{"model": name, "estimator": e, "metric": m, "value": v} for e, d in res.items() for m, v in d.items()]
     return pd.DataFrame(rows).assign(n=n, n_noise=n_noise, seed=seed)
 
