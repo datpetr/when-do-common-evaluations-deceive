@@ -1,6 +1,6 @@
 # What the research paper needs
 
-Status: 2026-11-03. A tick means it exists in `paper/`, in `doc/` or in the results; an empty box means it is still open.
+Status: 2026-11-06. A tick means it exists in `paper/`, in `doc/` or in the results; an empty box means it is still open.
 
 ## Methods (generator and design)
 - [x] How the data is generated, step by step (`paper/sections/methods/generator.md`)
@@ -17,6 +17,8 @@ Status: 2026-11-03. A tick means it exists in `paper/`, in `doc/` or in the resu
 - [x] Full run of the current design: 108 conditions × 80 replications, for LR, XGBoost and TabPFN (`doc/results_review_2026-10-25.md`)
 - [x] Table of mean gaps (observed minus true) by model, estimator and metric, with standard errors
 - [x] Regression of the AUC gap on model, n, noise columns, rate and rule (AUC only)
+- [x] Spread of the estimation error: SD of the gap and share of estimates that miss by more than 0.05 (`doc/spread_2026-11-06.md`, reproduce with `uv run manage.py spread current`). A single estimate misses by far more than the average bias: 31% to 51% of the n = 200 AUC estimates are off by more than 0.05.
+- [ ] Put the spread table in the Results text, and report it for the sensitivity variants and for `_v2`
 - [ ] Same regression for PR-AUC, Brier score and log loss
 - [ ] Paired contrasts with standard errors: nested CV against CV tuned on its own folds (done as selection optimism), CV against hold-out, model against model
 - [ ] How often the estimator picks the wrong model (RQ4), reported separately for each rule
@@ -35,14 +37,18 @@ Status: 2026-11-03. A tick means it exists in `paper/`, in `doc/` or in the resu
 ## Other
 - [ ] Update the proposal-level documents (`doc/simulation_plan.md`, `doc/data_preparation_and_generation.md`) to the new generator
 - [ ] Rotate the TabPFN key (it was shared in a chat)
+- [x] Results manifest with file hashes, coverage, header check, config and environment (`data/results/MANIFEST.md`, regenerate with `uv run manage.py manifest`)
+- [x] The machine of every result file is recorded in `data/results/provenance.csv` (all 13 files: MacBook Pro M5, 32 GB, as stated by the author on 2026-11-06) and shown in `MANIFEST.md`. Edit `provenance.csv` if this ever changes, then rerun `uv run manage.py manifest`.
 
 ## Known issues and TODO (found in the review of 2026-11-03)
 
 1. **Damaged CSV headers.** The three `data/results/sensitivity_*_tabpfn.csv` files had lost the first four column names (`model,estimator,metric,value`). They were repaired by hand on 2026-11-03; the cause is unknown.
    - [ ] Find the cause (how the files were copied or merged between machines, or an interrupted append).
-   - [ ] Add a column check on load in `scripts/analyze.py`, so a damaged header fails loudly.
+   - [x] A header check now exists in `scripts/manifest.py`, which reports a damaged header.
+   - [ ] Make `scripts/analyze.py` fail loudly on a damaged header as well, when it loads the files.
 2. **Analysis code outside the repository.** The tables of `sensitivity_2026-11-03.md` came from an ad-hoc script that is not in `scripts/`.
-   - [ ] Add a `sensitivity` mode to `scripts/analyze.py`, so the tables can be reproduced with `uv run manage.py analyze ...`.
+   - [x] The spread tables are now reproducible (`uv run manage.py spread current`), and the manifest too.
+   - [ ] Add a `sensitivity` mode to `scripts/analyze.py`, so the tables of `sensitivity_2026-11-03.md` can be reproduced with `uv run manage.py analyze ...`.
 3. **The sign of the AUC gap depends on the conditions.** Tuned XGBoost with naive CV is slightly pessimistic over the full grid (-0.0035) but slightly optimistic at n = 200, at a 5% rate and on the small-n, low-rate subset (+0.002 to +0.007).
    - [ ] Check the same breakdown for the archived `_v2` results.
    - [ ] Report AUC gaps by condition (n, rate), not only as grid averages, in the paper.
