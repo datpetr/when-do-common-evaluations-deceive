@@ -1,0 +1,113 @@
+% Pandoc template: two-column preprint layout (title block between rules, narrow abstract, running header).
+% Metadata used: title, running-title, running-right, author-block, affiliation-block, abstract, keywords.
+\documentclass[10pt,letterpaper,twocolumn]{article}
+\usepackage[left=0.75in,right=0.75in,top=0.95in,bottom=0.9in,headsep=0.25in,columnsep=0.22in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\usepackage{amsmath,amssymb}
+\usepackage{newtxtext,newtxmath}
+\usepackage[scaled=0.92]{helvet}
+\renewcommand{\familydefault}{\rmdefault}
+\usepackage{microtype}
+\usepackage{ragged2e}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage{xurl}
+\usepackage[labelfont=bf,labelsep=colon,font=small,justification=justified,singlelinecheck=false,skip=4pt]{caption}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,urlcolor=blue!60!black,citecolor=blue!60!black]{hyperref}
+
+\graphicspath{{$graphicspath$}}
+\newcommand{\sref}[1]{Section~\ref{#1}}
+\newcommand{\tref}[1]{Table~\ref{#1}}
+\newcommand{\fref}[1]{Figure~\ref{#1}}
+
+\setlist{nosep,leftmargin=1.4em,itemsep=2pt}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{3em}
+\setlength{\columnsep}{0.22in}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.08}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\def\fps@figure{tbp}
+\def\fps@table{tbp}
+\setcounter{secnumdepth}{3}
+\setcounter{topnumber}{3}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\textfraction}{0.1}
+\renewcommand{\floatpagefraction}{0.8}
+
+% headings: bold sans-serif, section titles in capitals
+\titleformat{\section}{\normalfont\sffamily\bfseries\large}{\thesection}{0.6em}{\MakeUppercase}
+\titleformat{\subsection}{\normalfont\sffamily\bfseries\normalsize}{\thesubsection}{0.6em}{}
+\titleformat{\subsubsection}{\normalfont\sffamily\bfseries\small}{\thesubsubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{1.6ex plus .4ex minus .2ex}{1ex plus .1ex}
+\titlespacing*{\subsection}{0pt}{1.4ex plus .3ex minus .2ex}{0.8ex plus .1ex}
+\titlespacing*{\subsubsection}{0pt}{1.2ex plus .2ex}{0.6ex}
+
+% running header and footer
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\itshape\small $if(running-title)$$running-title$$else$$title$$endif$}
+\fancyhead[R]{\itshape\small $running-right$}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0pt}}
+
+% pandoc helper for figures
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{%
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi}
+\makeatother
+
+$for(header-includes)$
+$header-includes$
+$endfor$
+
+\begin{document}
+\twocolumn[{%
+\centering
+\rule{\textwidth}{4pt}\\[12pt]
+{\LARGE\bfseries $title$$if(subtitle)$\\[5pt]\Large $subtitle$$endif$\par}
+\vspace{8pt}
+\rule{\textwidth}{0.5pt}\\[14pt]
+$if(author-block)${\large\bfseries $author-block$\par}\vspace{4pt}$endif$
+$if(affiliation-block)${\small $affiliation-block$\par}$endif$
+\vspace{14pt}
+$if(abstract)$
+{\large\bfseries Abstract\par}
+\vspace{4pt}
+\begin{list}{}{\setlength{\leftmargin}{0.55in}\setlength{\rightmargin}{0.55in}\setlength{\topsep}{0pt}}
+\item[]\small\justifying\setlength{\parindent}{0pt}
+$abstract$
+$if(keywords)$
+
+\vspace{6pt}
+\noindent{\bfseries Keywords:} $for(keywords)$$keywords$$sep$; $endfor$
+$endif$
+\end{list}
+$endif$
+\vspace{8pt}
+}]
+\thispagestyle{plain}
+
+$body$
+
+\end{document}

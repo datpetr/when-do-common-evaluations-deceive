@@ -1,18 +1,23 @@
 ---
-title: "When Do Common Evaluations Deceive? A Simulation and Real-Data Study of Logistic Regression, XGBoost and TabPFN for Imbalanced Binary Classification"
-author: Petr Datsenko
+title: 'When Do Common Evaluations Deceive?'
+subtitle: 'A Simulation Study of Performance Estimation for Logistic Regression, XGBoost and TabPFN on Imbalanced Binary Data'
+running-title: 'When Do Common Evaluations Deceive?'
+running-right: 'STAT499 research project · November 2026 – draft'
+author-block: 'Petr Datsenko\textsuperscript{1}'
+affiliation-block: '\textsuperscript{1}Middle East Technical University'
+keywords: ['performance estimation', 'cross-validation', 'nested cross-validation', 'hold-out', 'imbalanced classification', 'simulation study']
 ---
 
 # Paper structure
 
-Order of the paper. Each bullet is a file under `paper/`; `manage.py paper` joins them top to bottom.
+Order of the paper. Each bullet is a file under `paper/`; `manage.py paper` joins them top to bottom. The abstract goes into the title block.
 
 - sections/abstract.md
 - sections/introduction.md
-- sections/methods/design.md
-- sections/methods/generator.md
-- sections/methods/estimators.md
-- sections/methods/metrics.md
+- sections/background.md
+- sections/methods.md
 - sections/results.md
 - sections/discussion.md
+- sections/validity.md
+- sections/conclusion.md
 - sections/references.md

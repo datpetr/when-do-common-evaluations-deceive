@@ -1,3 +1,0 @@
-## Estimators of performance
-
-TODO

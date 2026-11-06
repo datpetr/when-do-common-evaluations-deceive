@@ -3,15 +3,15 @@
 Status: 2026-11-06. A tick means it exists in `paper/`, in `doc/` or in the results; an empty box means it is still open.
 
 ## Methods (generator and design)
-- [x] How the data is generated, step by step (`paper/sections/methods/generator.md`)
+- [x] How the data is generated, step by step (`paper/sections/methods.md`, Sections 3.1-3.2)
 - [x] Why a hand-written rule and not a fitted logistic regression
-- [x] Design of the experiment, factors and levels (`paper/sections/methods/design.md`)
+- [x] Design of the experiment, factors and levels (`paper/sections/methods.md`, Sections 3.3-3.8)
 - [x] Computing environment
 - [x] Sensitivity check on the weights of the rule: three variants, 24 conditions, seeds 0-39 (`doc/sensitivity_2026-11-03.md`)
 - [x] Robustness check against the archived fitted-LR truth (`doc/robustness_v2_2026-11-01.md`)
-- [ ] Cite plasmode simulation in `generator.md` (the reference Stolte et al., 2025 is already in `references.md`)
+- [x] Plasmode simulation is mentioned and cited (Stolte et al., 2025) in `background.md`
 - [ ] Decide the n=200, 5%-positive cell (about 55% of replications are kept, and the kept rate is about 6.2%)
-- [ ] Move the sensitivity and robustness results into the Methods/Results text of the paper, not only `doc/`
+- [x] Sensitivity and robustness results are in the paper (`results.md`, Section 4.7)
 
 ## Results
 - [x] Full run of the current design: 108 conditions × 80 replications, for LR, XGBoost and TabPFN (`doc/results_review_2026-10-25.md`)
@@ -29,10 +29,16 @@ Status: 2026-11-06. A tick means it exists in `paper/`, in `doc/` or in the resu
 - [ ] Same protocol: 30% reference test set, training draws of 200, 500 and 1000, estimates against the reference score
 - [ ] State clearly that the reference score is itself noisy (standard error about 0.01 in AUC)
 
-## Introduction and discussion
-- [ ] Introduction using the proposal text and the references already listed
-- [ ] Discussion: what the gaps mean in practice, limits of a simulation, what the real data adds
-- [ ] Abstract
+## Paper text (two-column draft, `uv run manage.py paper`)
+- [x] Abstract, introduction (research questions, contributions), background and related work, data and methods, results, discussion, threats to validity, conclusion, data availability, references (`paper/sections/`)
+- [x] Layout and language modelled on the reference paper: two columns, title block, running header, numbered sections, captioned tables, two figures (`uv run manage.py figures`)
+- [ ] Check every number in the paper tables against `doc/results_review_2026-10-25.md`, `doc/spread_2026-11-06.md` and the sensitivity and robustness documents, or generate the paper tables by script, so they cannot drift from the results
+- [ ] Verify the citation of Bates, Hastie and Tibshirani (arXiv:2104.00673; authors and year were added from memory) and the claim attributed to Stolte et al. (2025)
+- [ ] Fill in the repository address and archive DOI in the Data availability section
+- [ ] Decide the running header text, author list and affiliation (currently a single author, METU, "STAT499 research project, November 2026, draft")
+- [ ] Title: the subtitle now says "A Simulation Study" because the real-data check is not part of this version; change it back if the real-data arm is added
+- [ ] Add the real-data check (RQ5) and a section for it; the introduction and the threats to validity currently say it is not part of this version
+- [ ] Figures for the sensitivity and robustness results, and a figure of the true AUC by model
 
 ## Other
 - [ ] Update the proposal-level documents (`doc/simulation_plan.md`, `doc/data_preparation_and_generation.md`) to the new generator

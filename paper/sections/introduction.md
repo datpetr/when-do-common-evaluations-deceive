@@ -1,3 +1,25 @@
-# Introduction
+# Introduction {#sec:intro}
 
-TODO
+Models for binary classification are developed in a competition for the best one. Companies and research groups compare candidate models, and claims that one of them is the best usually rest on a single estimate of its performance, computed from the data at hand. In practical situations, with small samples, imbalanced classes and hyperparameters tuned on the same data, it is rarely examined how reliable such a result is. This paper examines whether the results reported for binary classification can be trusted.
+
+A classifier is evaluated before it is used. The number that is reported, whether the accuracy, the area under the ROC curve (AUC) or another metric, is not the performance of the model on future data but an estimate of it, computed from the data at hand. The most common estimators are a single hold-out split, $k$-fold cross-validation (CV) and, when hyperparameters are tuned, CV in which the same folds select the settings and score the result. How far such an estimate can be from the truth, and under which conditions, matters well beyond the report: it decides which model is deployed and whether a reported improvement is real.
+
+Several features of practical problems make the estimate unreliable. Samples are often small, classes are imbalanced, many candidate variables carry no signal, and models differ in how many settings the analyst must choose: one for regularized logistic regression (LR), several for gradient-boosted trees such as XGBoost (Chen and Guestrin, 2016), and none for TabPFN, a pretrained transformer that predicts directly from the training table (Hollmann et al., 2025). Every chosen setting is a place where an estimate can become optimistic, because scoring a model on the folds that selected its hyperparameters gives a biased estimate (Varma and Simon, 2006; Cawley and Talbot, 2010). Under class imbalance, accuracy and the ROC curve can look favorable while the minority class is poorly predicted (Saito and Rehmsmeier, 2015), and threshold-based metrics are very noisy when positives are few.
+
+These errors are hard to study on real data, because the true performance of a model is unknown there: a hold-out score is only another noisy estimate. They can be measured when the data-generating process is known. In a simulation, the exact performance of a fitted model on new data can be computed from the known probabilities, and the distance between an estimate and that value can be studied directly, for each estimator and each condition. Existing work examines estimators on real datasets, or in narrow settings (\sref{sec:background}). To our knowledge, and after a limited search, none has measured the distance between observed and exact true performance for LR, XGBoost and TabPFN together, across several estimators and controlled conditions.
+
+We study this in a semi-synthetic simulation. The covariates are the 7,043 real customers of the Telco churn data, and the outcome is simulated from a hand-written probability rule, so that the true probability of churn is known for every customer. True performance is computed on customers that the model never saw. We vary the sample size, the number of irrelevant columns, the positive rate and the shape of the rule, evaluate each model with cross-validation, nested CV and a hold-out split, and compare each estimate with the exact true value. We address four research questions:
+
+- **RQ1** How large is the gap between observed and true performance for each model and estimator, and how does it depend on the sample size, the number of irrelevant columns, the positive rate and the shape of the true rule?
+- **RQ2** How much of the gap is due to tuning on the scoring folds, and does it differ between a model with one tuned hyperparameter (LR), several (XGBoost) and none (TabPFN)?
+- **RQ3** How do the gaps differ between metrics, in particular ROC-AUC, PR-AUC and the probability metrics under imbalance?
+- **RQ4** How far is a single estimate typically from the truth, and how often does an estimator pick the wrong model?
+
+We make the following contributions:
+
+1. A simulation design with exactly known true performance: real covariates, hand-written churn rules with a fixed best possible AUC of 0.85, a truth pool disjoint from the training customers, and 8,220 usable replications for each of the three models (\sref{sec:methods}).
+2. A measurement of the gap for three estimators and six metrics, including the part that is due to tuning on the scoring folds: about $+0.015$ AUC for LR and XGBoost and none for TabPFN (Sections \ref{sec:gap} and \ref{sec:decomp}).
+3. Evidence that a single estimate misses by much more than the average bias, that the hold-out is the noisiest estimator, and that naive CV picks the wrong model most often among the estimators compared (Sections \ref{sec:spread} and \ref{sec:choice}).
+4. Robustness checks against three alternative weightings of the rule and against a truth based on a fitted logistic regression (\sref{sec:robust}).
+
+The remainder of the paper is organized as follows. \sref{sec:background} introduces the estimators, the metrics and the related work. \sref{sec:methods} describes the data, the design and the analysis. \sref{sec:results} presents the results, \sref{sec:discussion} discusses their implications, and \sref{sec:validity} examines threats to validity. \sref{sec:conclusion} concludes.

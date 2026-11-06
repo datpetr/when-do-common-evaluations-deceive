@@ -1,0 +1,84 @@
+# Data and methods {#sec:methods}
+
+The experiment simulates churn labels for real customers, fits three models to samples of these customers, estimates the performance of each fitted model in three ways, and compares each estimate with the exact performance of the same model on customers it never saw. \sref{sec:pools} describes the customers, \sref{sec:rule} the rule that generates churn, \sref{sec:design} the design, \sref{sec:models} the models, \sref{sec:estimators} the three estimators, \sref{sec:truth-metrics} the true performance and the metrics, and \sref{sec:analysis} the analysis.
+
+## Customers and pools {#sec:pools}
+
+The covariates are the 7,043 customers of the Kaggle Telco Customer Churn dataset (Telco Customer Churn, n.d.). The data were cleaned once: the customer identifier was dropped, TotalCharges was converted to a number (11 blank values, all for customers with tenure 0, were set to 0), the levels "No internet service" and "No phone service" were merged into "No", and binary columns were coded 0/1. Encoding gives 23 numeric columns from 19 predictors.
+
+The customers are split once, stratified on the original churn label and with a fixed seed, into a *training pool* (70%, 4,930 customers) and a *truth pool* (30%, 2,113 customers). The split is the same for every condition, replication and model. Training samples are drawn only from the training pool, and true performance is computed only on the truth pool, so true performance is always the performance on customers the model has never seen.
+
+## The churn rule {#sec:rule}
+
+Only the covariates of the real data are used; churn is simulated. For every customer a hand-written rule computes a score from five facts about the customer, taken from real columns (\tref{tbl:rule}). Nothing is fitted to the real churn labels, which serve only to stratify the pool split.
+
+| Fact | Column | Points |
+|---|---|---|
+| Month-to-month contract | both contract indicators are 0 | 1.0 |
+| Short tenure | tenure under 12 months | 0.8 |
+| Fiber optic internet | InternetService = Fiber optic | 0.5 |
+| No tech support | TechSupport_Yes = 0 | 0.4 |
+| High monthly charges | above the median | 0.3 |
+
+: Facts and points of the additive churn rule. {#tbl:rule}
+
+The score is passed through the logistic function, $p(x)=\operatorname{expit}(s\cdot\mathrm{score}(x)+b)$, and the label is drawn as $y\sim\text{Bernoulli}(p(x))$. Two constants are set once per condition by bisection on the whole Telco pool: the *shift* $b$ gives the target mean of $p(x)$, which is the positive rate, and the *strength* $s$ multiplies all points until the best possible AUC, the AUC of $p(x)$ itself, which no model can exceed, equals 0.85. The ceiling is therefore the same in every cell, so differences between conditions do not come from signal strength. The code stops with an error if the target rate and the ceiling are not reached within 0.001.
+
+We use three versions of the rule. In the *additive* version the points just add up. The *interaction* version adds 0.8 points for month-to-month contracts with short tenure and 0.8 points for fiber optic with high charges. The *rules* version is a small if-then table with points 2.0 for a month-to-month contract with short tenure, 1.0 for a month-to-month contract with fiber optic or no tech support, 0.5 for any other month-to-month contract, 0.5 for fiber optic without tech support under another contract, and 0 for everyone else. The other 17 of the 23 real columns, and the noise columns introduced below, carry no signal in any version.
+
+An earlier version of the study used a logistic regression fitted to the Telco churn labels as the truth. We replaced it for three reasons. When the truth is a logistic regression, a logistic regression is the correct model and the comparison with XGBoost and TabPFN is tilted before any data are drawn. A fitted truth also ties the simulation to the real data, which weakens any later comparison with them. And a fitted formula is not needed for the research questions: they require only that the true probability is known and that the settings cover a relevant range. The weights of the hand-written rule are design values, not estimates. No truth is neutral between model families, so we use three versions and report the results of the earlier truth separately (\sref{sec:robust}).
+
+## Design {#sec:design}
+
+We vary four factors (\tref{tbl:factors}), which gives $3\times 4\times 3\times 3=108$ conditions, each replicated 80 times (seeds 0 to 79).
+
+| Factor | Levels |
+|---|---|
+| Sample size $n$ | 200, 500, 1000 (4%, 10%, 20% of the training pool) |
+| Irrelevant columns $k$ | 0, 10, 50, 200 |
+| Positive rate | 50%, 25%, 5% |
+| Churn rule | additive, interaction, rules |
+
+: Experimental factors. {#tbl:factors}
+
+In a replication, $n$ distinct customers are drawn without replacement from the training pool, and their labels are drawn from the rule. $k$ independent standard normal columns are then appended as irrelevant variables. The seed fixes the customers and the labels, and the noise columns are drawn afterwards, so the four noise levels of one seed share the same customers and labels. Within a replication every model sees the same training data, the same folds and the same hold-out split.
+
+Replications with fewer than 10 positives are skipped. This affects only $n=200$ at a 5% positive rate: the number of positives per sample there has mean 10.1 and standard deviation 3.1, so about 45% of the draws are skipped, and the kept samples have a positive rate of about 6.2% instead of 5%. After this rule, 8,220 of the 8,640 planned replications remain for each model.
+
+## Models and tuning {#sec:models}
+
+The three models differ in the number of settings that are tuned (\tref{tbl:models}). The inputs of LR are the cube root of TotalCharges and then standardized columns, with all preprocessing fitted inside the training folds only. XGBoost and TabPFN receive the encoded columns without these transforms. All other settings of the models keep their library defaults.
+
+| Model | Tuned settings | Search and selection |
+|---|---|---|
+| Logistic regression (L2 penalty) | penalty strength $C\in\{0.001,0.01,0.1,1,10\}$ | all 5 values; 5-fold stratified CV, ROC-AUC |
+| XGBoost (Chen and Guestrin, 2016) | max_depth $\{2,3,4,6\}$, learning_rate $\{0.03,0.1,0.3\}$, n_estimators $\{100,300\}$, subsample $\{0.7,1\}$, colsample_bytree $\{0.5,1\}$ (96 combinations) | random search, 8 draws; 5-fold stratified CV, ROC-AUC |
+| TabPFN (Hollmann et al., 2025; package version 9.2.0) | none (default settings) | none |
+
+: Models, tuned settings and search. {#tbl:models .wide}
+
+## Estimators of performance {#sec:estimators}
+
+*Observed performance* is what a practitioner would compute from the $n$ training customers. We compare three estimators, all with stratified folds:
+
+- **Naive CV.** The configuration chosen by the 5-fold search is scored by 5-fold CV on the same folds that chose it, which is how CV is usually reported after tuning. For TabPFN, which has nothing to select, it is plain 5-fold CV.
+- **Nested CV.** An outer 5-fold CV, with the whole tuning step (itself 5-fold) repeated inside each outer training part. After tuning, the model of each outer fold is refit on the whole outer training part, that is on 80% of $n$. For TabPFN it equals naive CV.
+- **Hold-out.** A stratified 70/30 split: the model is tuned (5-fold) and fitted on the 70% and scored once on the remaining 30%.
+
+For both CV estimators, the out-of-fold predictions of all $n$ customers are pooled and each metric is computed once on them, instead of averaging over folds. The models in naive and nested CV are thus trained on 80% of $n$, and the hold-out model on 70%.
+
+## True performance and metrics {#sec:truth-metrics}
+
+The *true performance* of a model is that of the final model, fitted on all $n$ training customers with the same tuning, on the customers of the truth pool. Each truth customer enters twice, as a positive with weight $p(x)$ and as a negative with weight $1-p(x)$. Every metric is therefore the exact expectation under the known $p(x)$ over the truth pool, and no sampled labels are involved.
+
+We compute six metrics: ROC-AUC, PR-AUC (average precision), the Brier score, the log loss, F1 and accuracy. F1 and accuracy use the training prevalence as the threshold. ROC-AUC, PR-AUC, the Brier score and the log loss are primary; F1 and accuracy depend on a threshold and are very noisy when positives are few, so they are secondary. The *gap* of an estimate is *observed minus true*. For AUC, PR-AUC, F1 and accuracy a negative gap means that the evaluation is pessimistic; for the Brier score and the log loss, where lower is better, a positive gap means that it is pessimistic.
+
+## Analysis {#sec:analysis}
+
+The gap is computed per replication and averaged with equal weight per replication, with standard errors that treat replications as independent. To see which factors move the AUC gap, we regress it on the model, $\log(n/500)$, the number of noise columns, $\log(\text{rate}/0.25)$ and the rule, with standard errors clustered by seed. To describe the spread of a single estimate we report the standard deviation of the gap and the share of estimates with an absolute gap above 0.05. For model choice, the three models are ranked by AUC under each estimator and by true AUC in every replication, and we report how often the observed best model is not the true best one; ties are broken at random.
+
+Two robustness analyses follow the same procedure. In the *sensitivity check*, three variants of the rule change its weights while keeping the same rates and best possible AUC: *equal* (all points equal to 1), *reversed* (the order of importance reversed) and *sparse* (no tech support and high charges removed). They are run on 24 conditions (three rules, positive rates of 5% and 25%, $n\in\{200,1000\}$, $k\in\{0,50\}$) with seeds 0 to 39. In the *alternative truth*, the churn probability is a logistic regression fitted to the Telco churn labels, in a linear version and in a curved version with a squared tenure term and a contract-by-monthly-charges interaction. It uses the same pools, estimators and 80 seeds, over 72 conditions ($n\in\{200,500,1000\}$, four noise levels, three positive rates, two versions) with 5,464 usable replications per model. The analysis is descriptive, and we report no significance tests.
+
+## Computing environment {#sec:compute}
+
+All runs used the same code and configuration, with package versions pinned: Python 3.12.13, scikit-learn 1.9.1, XGBoost 3.4.1, TabPFN 9.2.0 and PyTorch 2.14.1. The machine was a MacBook Pro with an Apple M5 chip (10 CPU cores, 10-core GPU) and 32 GB of memory. LR and XGBoost ran on the CPU in parallel single-threaded processes. TabPFN ran in one process on the GPU through the PyTorch MPS backend. Every replication was appended to a results file as soon as it finished, and a manifest of the result files, with hashes and provenance, is kept with the data.
