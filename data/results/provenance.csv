@@ -1,5 +1,5 @@
 file,produced_on,note
-results_new_lrxgb.csv,"MacBook Pro M5, 32 GB",stated by the author on 2026-11-06
+results_new_lrxgb.csv,"XGBoost: Lenovo Legion 5 (Ryzen 5 3600H, GTX 1650 Ti); LR rerun reproduces exactly on MacBook Pro M5","stated by the author on 2026-11-07; earlier entry (MacBook) was wrong for XGBoost"
 results_new_tabpfn.csv,"MacBook Pro M5, 32 GB",stated by the author on 2026-11-06
 sensitivity_equal_lrxgb.csv,"MacBook Pro M5, 32 GB",stated by the author on 2026-11-06
 sensitivity_equal_tabpfn.csv,"MacBook Pro M5, 32 GB",stated by the author on 2026-11-06

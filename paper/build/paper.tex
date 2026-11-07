@@ -563,12 +563,18 @@ analysis is descriptive, and we report no significance tests.
 
 All runs used the same code and configuration, with package versions
 pinned: Python 3.12.13, scikit-learn 1.9.1, XGBoost 3.4.1, TabPFN 9.2.0
-and PyTorch 2.14.1. The machine was a MacBook Pro with an Apple M5 chip
-(10 CPU cores, 10-core GPU) and 32 GB of memory. LR and XGBoost ran on
-the CPU in parallel single-threaded processes. TabPFN ran in one process
-on the GPU through the PyTorch MPS backend. Every replication was
-appended to a results file as soon as it finished, and a manifest of the
-result files, with hashes and provenance, is kept with the data.
+and PyTorch 2.14.1. The XGBoost results of the main run were produced on
+a Lenovo Legion 5 laptop (Ryzen 5 3600H, GTX 1650 Ti); all other runs,
+including TabPFN and the same-size check, used a MacBook Pro with an
+Apple M5 chip (10 CPU cores, 10-core GPU) and 32 GB of memory. LR and
+XGBoost ran on the CPU in parallel single-threaded processes. Rerunning
+the same replications on the MacBook reproduced LR and TabPFN exactly,
+whereas XGBoost agreed only on average (mean difference below 0.001
+AUC), so the results of the two machines are statistically but not
+bitwise equivalent. TabPFN ran in one process on the GPU through the
+PyTorch MPS backend. Every replication was appended to a results file as
+soon as it finished, and a manifest of the result files, with hashes and
+provenance, is kept with the data.
 
 \section{Results}\label{sec:results}
 
@@ -991,9 +997,9 @@ seeds (\sref{sec:decomp}), so the split is less precise than the main
 results and does not cover the whole grid. The positive error of the
 small hold-out is unexplained. The XGBoost replications of this check
 agree with the main results only on average, not one by one (differences
-of up to 0.22 AUC in single replications), which suggests that the
-XGBoost part of the main run was produced with a different software
-version or device; the study assumes the statistical behavior is the
+of up to 0.22 AUC in single replications), which is consistent with the
+main XGBoost run having been made on a different machine
+(\sref{sec:compute}); the study assumes the statistical behavior is the
 same, and the mean differences below 0.001 support this. The truth is a
 hand-written rule of five facts whose weights and cut-offs are our own
 design values; it is much simpler than real churn and supports
