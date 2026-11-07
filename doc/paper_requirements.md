@@ -1,6 +1,6 @@
 # What the research paper needs
 
-Status: 2026-11-06. A tick means it exists in `paper/`, in `doc/` or in the results; an empty box means it is still open.
+Status: 2026-11-07. A tick means it exists in `paper/`, in `doc/` or in the results; an empty box means it is still open.
 
 ## Methods (generator and design)
 - [x] How the data is generated, step by step (`paper/sections/methods.md`, Sections 3.1-3.2)
@@ -32,8 +32,8 @@ Status: 2026-11-06. A tick means it exists in `paper/`, in `doc/` or in the resu
 ## Paper text (two-column draft, `uv run manage.py paper`)
 - [x] Abstract, introduction (research questions, contributions), background and related work, data and methods, results, discussion, threats to validity, conclusion, data availability, references (`paper/sections/`)
 - [x] Layout and language modelled on the reference paper: two columns, title block, running header, numbered sections, captioned tables, two figures (`uv run manage.py figures`)
-- [ ] Check every number in the paper tables against `doc/results_review_2026-10-25.md`, `doc/spread_2026-11-06.md` and the sensitivity and robustness documents, or generate the paper tables by script, so they cannot drift from the results
-- [ ] Verify the citation of Bates, Hastie and Tibshirani (arXiv:2104.00673; authors and year were added from memory) and the claim attributed to Stolte et al. (2025)
+- [x] (2026-11-07, checked by hand against regenerated `analyze`/`spread` output and the CSVs; all agree, one 0.1 difference from random tie-breaking in the wrong-choice rate at a 25% rate; scripted generation of the tables still open) Check every number in the paper tables against `doc/results_review_2026-10-25.md`, `doc/spread_2026-11-06.md` and the sensitivity and robustness documents, or generate the paper tables by script, so they cannot drift from the results
+- [x] Citations checked by web search on 2026-11-07: Bates et al. (now JASA 119(546):1434-1445, 2024), Stolte et al., Wainer and Cawley, Kapoor and Narayanan, Hollmann et al., Morris et al., Varma and Simon, Saito and Rehmsmeier, Grinsztajn et al. are correct; not searched: Arlot and Celisse, Cawley and Talbot, Chen and Guestrin, Dietterich, Nadeau and Bengio, Raschka
 - [ ] Fill in the repository address and archive DOI in the Data availability section
 - [ ] Decide the running header text, author list and affiliation (currently a single author, METU, "STAT499 research project, November 2026, draft")
 - [ ] Title: the subtitle now says "A Simulation Study" because the real-data check is not part of this version; change it back if the real-data arm is added
@@ -43,8 +43,17 @@ Status: 2026-11-06. A tick means it exists in `paper/`, in `doc/` or in the resu
 ## Other
 - [ ] Update the proposal-level documents (`doc/simulation_plan.md`, `doc/data_preparation_and_generation.md`) to the new generator
 - [ ] Rotate the TabPFN key (it was shared in a chat)
+- [ ] Push the local commits (nothing after the 2026-11-06 state is pushed)
+- [ ] Give the XGBoost version of the Legion 5 (Ryzen 5 4600H, GTX 1650 Ti), which produced the XGBoost part of `results_new_lrxgb.csv`; add it to Methods 3.8 if it is not 3.4.1
 - [x] Results manifest with file hashes, coverage, header check, config and environment (`data/results/MANIFEST.md`, regenerate with `uv run manage.py manifest`)
-- [x] The machine of every result file is recorded in `data/results/provenance.csv` (all 13 files: MacBook Pro M5, 32 GB, as stated by the author on 2026-11-06) and shown in `MANIFEST.md`. Edit `provenance.csv` if this ever changes, then rerun `uv run manage.py manifest`.
+- [x] The machine of every result file is recorded in `data/results/provenance.csv` (MacBook Pro M5, 32 GB; the XGBoost part of `results_new_lrxgb.csv` came from the Legion 5, corrected 2026-11-07) and shown in `MANIFEST.md`. Edit `provenance.csv` if this ever changes, then rerun `uv run manage.py manifest`.
+
+## Same-size experiment (2026-11-07)
+- [x] Score the models the estimators actually trained on the truth pool (8 conditions, 20 seeds, 434 replications per model); `doc/same_size_2026-11-07.md`, `uv run manage.py decompose`
+- [x] Paper: Section 4.3 table `tbl:split`, discussion, validity, conclusion, abstract
+- [ ] Explain the positive AUC error of the small hold-out (+0.022 at n = 200, about 0 at n = 1000); not explained by the pooled-fold or few-positives hypotheses as stated
+- [ ] Extend the split to the whole grid or to more seeds (TabPFN about 5 h for 24 conditions)
+- [ ] Rerun the main XGBoost grid on the MacBook (optional) to drop the two-machine caveat
 
 ## Known issues and TODO (found in the review of 2026-11-03)
 
@@ -59,7 +68,7 @@ Status: 2026-11-06. A tick means it exists in `paper/`, in `doc/` or in the resu
    - [ ] Check the same breakdown for the archived `_v2` results.
    - [ ] Report AUC gaps by condition (n, rate), not only as grid averages, in the paper.
 4. **Hypotheses not tested yet** (marked "not tested" in `results_review_2026-10-25.md`):
-   - [ ] CV is more pessimistic than the hold-out because pooled out-of-fold predictions mix five fold models (needs per-fold AUCs, which are not stored).
+   - [ ] CV is more pessimistic than the hold-out because pooled out-of-fold predictions mix five fold models (needs per-fold AUCs, which are not stored). Partly answered by the same-size experiment: the size effect is only 0.004 to 0.009 for CV, so the rest is estimator error, cause still untested.
    - [ ] Hold-out PR-AUC is optimistic because average precision on very few positives is biased upwards.
    - [ ] Noise columns deepen the pessimism because the models need more data to ignore them.
 5. **The sensitivity check is small.** 24 of 108 conditions and 40 of 80 seeds: the standard error of a hold-out gap is about 0.002-0.003, so only differences above about 0.005 mean anything. The variants change weights, not the five ingredients (except `sparse`, which drops two).

@@ -6,7 +6,7 @@
 
 S. Arlot and A. Celisse. A survey of cross-validation procedures for model selection. *Statistics Surveys*, 4:40–79, 2010. doi: 10.1214/09-SS054.
 
-S. Bates, T. Hastie, and R. Tibshirani. Cross-validation: what does it estimate and how well does it do it? arXiv:2104.00673, 2021.
+S. Bates, T. Hastie, and R. Tibshirani. Cross-validation: what does it estimate and how well does it do it? *Journal of the American Statistical Association*, 119(546):1434–1445, 2024. doi: 10.1080/01621459.2023.2197686. arXiv:2104.00673.
 
 G. C. Cawley and N. L. C. Talbot. On over-fitting in model selection and subsequent selection bias in performance evaluation. *Journal of Machine Learning Research*, 11:2079–2107, 2010.
 
@@ -18,9 +18,9 @@ L. Grinsztajn, E. Oyallon, and G. Varoquaux. Why do tree-based models still outp
 
 N. Hollmann et al. Accurate predictions on small data with a tabular foundation model. *Nature*, 637(8045):319–326, 2025.
 
-S. Kapoor and A. Narayanan. Leakage and the reproducibility crisis in machine-learning-based science. *Patterns*, 2023. doi: 10.1016/j.patter.2023.100804.
+S. Kapoor and A. Narayanan. Leakage and the reproducibility crisis in machine-learning-based science. *Patterns*, 4(9):100804, 2023. doi: 10.1016/j.patter.2023.100804.
 
-T. P. Morris, I. R. White, and M. J. Crowther. Using simulation studies to evaluate statistical methods. *Statistics in Medicine*, 2019. doi: 10.1002/sim.8086.
+T. P. Morris, I. R. White, and M. J. Crowther. Using simulation studies to evaluate statistical methods. *Statistics in Medicine*, 38(11):2074–2102, 2019. doi: 10.1002/sim.8086.
 
 C. Nadeau and Y. Bengio. Inference for the generalization error. *Machine Learning*, 52(3):239–281, 2003.
 
@@ -36,7 +36,7 @@ Telco Customer Churn. Kaggle dataset uploaded by BlastChar, n.d. URL <https://ww
 
 S. Varma and R. Simon. Bias in error estimation when using cross-validation for model selection. *BMC Bioinformatics*, 7:91, 2006. doi: 10.1186/1471-2105-7-91.
 
-J. Wainer and G. Cawley. Nested cross-validation when selecting classifiers is overzealous for most practical applications. *Expert Systems with Applications*, 2021. doi: 10.1016/j.eswa.2021.115222. arXiv:1809.09446.
+J. Wainer and G. Cawley. Nested cross-validation when selecting classifiers is overzealous for most practical applications. *Expert Systems with Applications*, 182:115222, 2021. doi: 10.1016/j.eswa.2021.115222. arXiv:1809.09446.
 
 ```{=latex}
 \endgroup
