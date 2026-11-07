@@ -45,9 +45,24 @@ The gaps shrink as the sample size grows and as the positive rate rises. For nes
 
 ## Training size and the effect of tuning {#sec:decomp}
 
-The final model is trained on all $n$ customers, whereas the models scored by CV are trained on 80% and the hold-out model on 70% of them, so part of every gap is a training-size effect. Nested CV scores models that were refit on 80% of $n$ after tuning inside the training part, and it carries no selection effect on the scoring part. We therefore read its gap as mostly the training-size effect, and the difference between naive and nested CV as the optimism that comes from tuning on the scoring folds. This reading follows from the construction of the estimators and is not tested directly (\sref{sec:validity}).
+The final model is trained on all $n$ customers, whereas the models scored by CV are trained on 80% and the hold-out model on 70% of them, so every gap mixes a training-size effect with the error of the estimator. To separate the two we reran 8 of the 24 conditions of the sensitivity grid with the main rule ($n\in\{200,1000\}$, rates of 5% and 25%, $k\in\{0,50\}$; seeds 0 to 19, 434 replications per model), and scored the models that each estimator actually trained (the five fold models and the hold-out model) on the truth pool. The *training-size effect* is the true AUC of these models minus that of the final model; the *estimator error* is the observed AUC minus the true AUC of the same models. The observed values and the true values of the final models reproduce the main results exactly for LR and TabPFN; for XGBoost they agree on average (mean difference below 0.001) but not replication by replication (\sref{sec:validity}).
 
-Under this reading, tuning on the scoring folds inflated AUC by $+0.0144$ for LR and $+0.0150$ for XGBoost, and by nothing for TabPFN (\tref{tbl:decomp}). The two effects partly cancel in naive CV, which is why it looks almost unbiased for XGBoost ($-0.0035$) while nested CV looks pessimistic ($-0.0186$). The tuning effect is larger at small $n$ and at low positive rates: for LR it falls from $+0.0230$ at $n=200$ to $+0.0075$ at $n=1000$ and from $+0.0233$ at a 5% rate to $+0.0094$ at 50%, and the pattern for XGBoost is the same ($+0.0225$ to $+0.0081$; $+0.0298$ to $+0.0071$). LR, with one tuned hyperparameter, and XGBoost, with five, show almost the same effect in AUC (RQ2).
+| Model | Estimator | Gap | Training size | Estimator error |
+|---|---|---|---|---|
+| LR | Naive CV | $-0.0101$ | $-0.0043$ | $-0.0058$ |
+| LR | Nested CV | $-0.0261$ | $-0.0050$ | $-0.0211$ |
+| LR | Hold-out | $-0.0008$ | $-0.0089$ | $+0.0081$ |
+| XGBoost | Naive CV | $+0.0050$ | $-0.0068$ | $+0.0117$ |
+| XGBoost | Nested CV | $-0.0119$ | $-0.0089$ | $-0.0031$ |
+| XGBoost | Hold-out | $-0.0019$ | $-0.0140$ | $+0.0121$ |
+| TabPFN | CV | $-0.0113$ | $-0.0046$ | $-0.0067$ |
+| TabPFN | Hold-out | $+0.0016$ | $-0.0075$ | $+0.0092$ |
+
+: Mean AUC gap split into the training-size effect and the estimator error (8 conditions, 434 replications per model). Standard errors are 0.002 to 0.004 for the gap and the error, and 0.0001 to 0.0012 for the size effect. {#tbl:split}
+
+The training-size effect is small, between $-0.004$ and $-0.014$ AUC, and it is larger for the hold-out (70% of $n$) and for XGBoost. It explains only about 40% of the negative gap of naive CV for LR and TabPFN. Most of the pessimism of CV is therefore error of the estimator itself, and our earlier reading of the nested-CV gap as mostly a training-size effect is not supported: for LR the nested-CV error is $-0.021$ against a size effect of $-0.005$. The estimator error of the hold-out is positive ($+0.008$ for LR, $+0.012$ for XGBoost, $+0.009$ for TabPFN) and reaches $+0.022$ at $n=200$ (pooled over models), against $-0.0003$ at $n=1000$. The near-zero total gap of the hold-out is thus a cancellation of a negative size effect and a positive error, not a sign of an accurate estimate. For PR-AUC the hold-out error is about $+0.06$ for all models, which agrees with an upward bias of average precision on few positives. We have no tested explanation for the positive AUC error of the small hold-out.
+
+Tuning on the scoring folds inflated AUC by $+0.0144$ for LR and $+0.0150$ for XGBoost, and by nothing for TabPFN (\tref{tbl:decomp}). The two effects partly cancel in naive CV, which is why it looks almost unbiased for XGBoost ($-0.0035$) while nested CV looks pessimistic ($-0.0186$). The tuning effect is larger at small $n$ and at low positive rates: for LR it falls from $+0.0230$ at $n=200$ to $+0.0075$ at $n=1000$ and from $+0.0233$ at a 5% rate to $+0.0094$ at 50%, and the pattern for XGBoost is the same ($+0.0225$ to $+0.0081$; $+0.0298$ to $+0.0071$). LR, with one tuned hyperparameter, and XGBoost, with five, show almost the same effect in AUC (RQ2).
 
 | Model | Nested-CV gap | Naive $-$ nested, AUC | Naive $-$ nested, PR-AUC |
 |---|---|---|---|
@@ -55,7 +70,7 @@ Under this reading, tuning on the scoring folds inflated AUC by $+0.0144$ for LR
 | XGBoost | $-0.0186$ | $+0.0150$ (0.0002) | $+0.0107$ |
 | TabPFN | $-0.0141$ | 0 | 0 |
 
-: Training-size effect (nested-CV AUC gap) and tuning effect (naive minus nested). TabPFN is not tuned. {#tbl:decomp}
+: Nested-CV gap and tuning effect (naive minus nested) over the full grid. TabPFN is not tuned. {#tbl:decomp}
 
 ## How far a single estimate is from the truth {#sec:spread}
 

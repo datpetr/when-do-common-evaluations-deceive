@@ -1,6 +1,6 @@
 # Fdb version 4
-["pdflatex"] 1793985446.68204 "/Users/master/Documents/private/studying/university/METU/sem_7/STAT499/paper/build/paper.tex" "paper/build/paper.pdf" "paper" 1793985447.26331 0
-  "/Users/master/Documents/private/studying/university/METU/sem_7/STAT499/paper/build/paper.tex" 1793985446.6192 56287 ce568d49c78d91e2c4641484df297a0d ""
+["pdflatex"] 1794029627.66075 "/Users/master/Documents/private/studying/university/METU/sem_7/STAT499/paper/build/paper.tex" "paper/build/paper.pdf" "paper" 1794029628.20964 0
+  "/Users/master/Documents/private/studying/university/METU/sem_7/STAT499/paper/build/paper.tex" 1794029626.95388 59629 4cda45c147b156ff7ce41b0c65027b1d ""
   "/usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/base/8r.enc" 1165713224 4850 80dc9bab7f31fb78a000ccfed0e27cab ""
   "/usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/newtx/ntx-ec-tlf.enc" 1698694482 2914 fdbc4a54b9bc76f4551b5303f2737d33 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/newtx/ntx-ot1-tlf.enc" 1422827479 2083 60e36f8eac802fcaf19eabe2633b406e ""
@@ -163,9 +163,9 @@
   "/usr/local/texlive/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map" 1791652494 5573038 b99aad5e4898a9034e953632f940512b ""
   "/usr/local/texlive/2026/texmf-var/web2c/pdftex/pdflatex.fmt" 1791652413 3636774 d01fed11be9ce42f88d6bf9b275c7bd2 ""
   "/usr/local/texlive/2026/texmf.cnf" 1774209515 577 648cd9f92f9c0eac486f4c71c85cfbbe ""
-  "paper/build/paper.aux" 1793985447.19701 10570 5701823aa78eb4100caf4ea9db8ff1ec "pdflatex"
-  "paper/build/paper.out" 1793985447.19764 4620 7488f827148319cfcf3fc1f2061b32d2 "pdflatex"
-  "paper/build/paper.tex" 1793985446.6192 56287 ce568d49c78d91e2c4641484df297a0d ""
+  "paper/build/paper.aux" 1794029628.13752 11165 a0e7b684966513c0cd33dcb19edb58b2 "pdflatex"
+  "paper/build/paper.out" 1794029628.13812 4620 7488f827148319cfcf3fc1f2061b32d2 "pdflatex"
+  "paper/build/paper.tex" 1794029626.95388 59629 4cda45c147b156ff7ce41b0c65027b1d ""
   "paper/figures/fig_gap.pdf" 1793985143.74258 49925 69df4bb57d82f8dc2466eddc6164c518 ""
   "paper/figures/fig_misses.pdf" 1793985143.81925 31793 9ae861996844e0413f649ef56da03e29 ""
   (generated)
