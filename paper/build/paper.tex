@@ -25,7 +25,7 @@
 \usepackage{titlesec}
 \usepackage[colorlinks=true,linkcolor=blue!60!black,urlcolor=blue!60!black,citecolor=blue!60!black]{hyperref}
 
-\graphicspath{{/Users/master/Documents/private/studying/university/METU/sem_7/STAT499/paper/}}
+\graphicspath{{/home/master/Documents/private/studying/university/METU/sem_7/STAT499/paper/}}
 \newcommand{\sref}[1]{Section~\ref{#1}}
 \newcommand{\tref}[1]{Table~\ref{#1}}
 \newcommand{\fref}[1]{Figure~\ref{#1}}
@@ -674,6 +674,40 @@ Rule: rules (vs additive) & \(+0.0003\) (0.0011) & \(+0.0011\) (0.0012) & \(+0.0
 \(\log(n/500)\) & \(+0.0026\) (0.0020) & \(+0.0097\) (0.0021) & \(+0.0030\) (0.0026) \\
 Irrelevant columns / 100 & \(-0.0027\) (0.0005) & \(-0.0026\) (0.0005) & \(-0.0058\) (0.0008) \\
 \(\log(\mathrm{rate}/0.25)\) & \(+0.0041\) (0.0013) & \(+0.0100\) (0.0013) & \(+0.0026\) (0.0019) \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+The grid averages hide how the gap changes from one condition to the
+next (\tref{tbl:bycond}). The pessimism is concentrated where data are
+scarce and positives are rare: for LR with nested CV the gap is
+\(-0.073\) at \(n=200\) and a 5\% rate, and \(-0.005\) at \(n=1000\) and
+a 50\% rate. At \(n=1000\) all 27 gaps lie between \(-0.001\) and
+\(-0.026\). The sign is not uniform. The one clearly optimistic cell is
+tuned XGBoost with naive CV at \(n=200\) and a 5\% rate (\(+0.025\)),
+where the inflation from tuning on the scoring folds exceeds the
+pessimism of the estimator; the hold-out of LR is also slightly positive
+there (\(+0.003\)). The small positive averages reported above for
+\(n=200\) and for a 5\% rate therefore come mostly from this one cell.
+Standard errors of a cell range from 0.0005 to 0.0063.
+
+\begin{table*}[t]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Mean AUC gap (observed minus true) by sample size and positive rate, for each model and estimator, pooled over the noise columns and the three rules (540 to 960 replications per cell and model). For TabPFN, naive and nested CV coincide. Reproduce with \texttt{uv\ run\ manage.py\ bycond\ current}.}
+\label{tbl:bycond}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+\(n\), rate & LR naive & LR nested & LR hold-out & XGB naive & XGB nested & XGB hold-out & TabPFN CV & TabPFN hold-out \\
+\midrule
+200, 50\% & \(-0.006\) & \(-0.025\) & \(-0.018\) & \(-0.007\) & \(-0.021\) & \(-0.026\) & \(-0.011\) & \(-0.012\) \\
+200, 25\% & \(-0.006\) & \(-0.028\) & \(-0.009\) & \(-0.003\) & \(-0.023\) & \(-0.020\) & \(-0.013\) & \(-0.005\) \\
+200, 5\% & \(-0.039\) & \(-0.073\) & \(+0.003\) & \(+0.025\) & \(-0.017\) & \(-0.004\) & \(-0.031\) & \(-0.005\) \\
+500, 50\% & \(-0.007\) & \(-0.014\) & \(-0.013\) & \(-0.008\) & \(-0.013\) & \(-0.015\) & \(-0.011\) & \(-0.010\) \\
+500, 25\% & \(-0.008\) & \(-0.017\) & \(-0.007\) & \(-0.008\) & \(-0.016\) & \(-0.010\) & \(-0.012\) & \(-0.005\) \\
+500, 5\% & \(-0.026\) & \(-0.052\) & \(-0.027\) & \(-0.005\) & \(-0.038\) & \(-0.032\) & \(-0.030\) & \(-0.021\) \\
+1000, 50\% & \(-0.002\) & \(-0.005\) & \(-0.004\) & \(-0.002\) & \(-0.004\) & \(-0.004\) & \(-0.004\) & \(-0.001\) \\
+1000, 25\% & \(-0.004\) & \(-0.009\) & \(-0.007\) & \(-0.004\) & \(-0.007\) & \(-0.007\) & \(-0.008\) & \(-0.005\) \\
+1000, 5\% & \(-0.008\) & \(-0.022\) & \(-0.012\) & \(-0.007\) & \(-0.026\) & \(-0.019\) & \(-0.015\) & \(-0.008\) \\
 \bottomrule
 \end{tabular}
 \end{table*}

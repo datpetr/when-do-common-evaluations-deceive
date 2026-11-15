@@ -43,6 +43,22 @@ The gaps shrink as the sample size grows and as the positive rate rises. For nes
 
 : Regression of the AUC gap on the factors (OLS, standard errors clustered by seed in parentheses). A positive coefficient means a smaller pessimism. {#tbl:reg .wide}
 
+The grid averages hide how the gap changes from one condition to the next (\tref{tbl:bycond}). The pessimism is concentrated where data are scarce and positives are rare: for LR with nested CV the gap is $-0.073$ at $n=200$ and a 5% rate, and $-0.005$ at $n=1000$ and a 50% rate. At $n=1000$ all 27 gaps lie between $-0.001$ and $-0.026$. The sign is not uniform. The one clearly optimistic cell is tuned XGBoost with naive CV at $n=200$ and a 5% rate ($+0.025$), where the inflation from tuning on the scoring folds exceeds the pessimism of the estimator; the hold-out of LR is also slightly positive there ($+0.003$). The small positive averages reported above for $n=200$ and for a 5% rate therefore come mostly from this one cell. Standard errors of a cell range from 0.0005 to 0.0063.
+
+| $n$, rate | LR naive | LR nested | LR hold-out | XGB naive | XGB nested | XGB hold-out | TabPFN CV | TabPFN hold-out |
+|---|---|---|---|---|---|---|---|---|
+| 200, 50% | $-0.006$ | $-0.025$ | $-0.018$ | $-0.007$ | $-0.021$ | $-0.026$ | $-0.011$ | $-0.012$ |
+| 200, 25% | $-0.006$ | $-0.028$ | $-0.009$ | $-0.003$ | $-0.023$ | $-0.020$ | $-0.013$ | $-0.005$ |
+| 200, 5% | $-0.039$ | $-0.073$ | $+0.003$ | $+0.025$ | $-0.017$ | $-0.004$ | $-0.031$ | $-0.005$ |
+| 500, 50% | $-0.007$ | $-0.014$ | $-0.013$ | $-0.008$ | $-0.013$ | $-0.015$ | $-0.011$ | $-0.010$ |
+| 500, 25% | $-0.008$ | $-0.017$ | $-0.007$ | $-0.008$ | $-0.016$ | $-0.010$ | $-0.012$ | $-0.005$ |
+| 500, 5% | $-0.026$ | $-0.052$ | $-0.027$ | $-0.005$ | $-0.038$ | $-0.032$ | $-0.030$ | $-0.021$ |
+| 1000, 50% | $-0.002$ | $-0.005$ | $-0.004$ | $-0.002$ | $-0.004$ | $-0.004$ | $-0.004$ | $-0.001$ |
+| 1000, 25% | $-0.004$ | $-0.009$ | $-0.007$ | $-0.004$ | $-0.007$ | $-0.007$ | $-0.008$ | $-0.005$ |
+| 1000, 5% | $-0.008$ | $-0.022$ | $-0.012$ | $-0.007$ | $-0.026$ | $-0.019$ | $-0.015$ | $-0.008$ |
+
+: Mean AUC gap (observed minus true) by sample size and positive rate, for each model and estimator, pooled over the noise columns and the three rules (540 to 960 replications per cell and model). For TabPFN, naive and nested CV coincide. Reproduce with `uv run manage.py bycond current`. {#tbl:bycond .wide}
+
 ## Training size and the effect of tuning {#sec:decomp}
 
 The final model is trained on all $n$ customers, whereas the models scored by CV are trained on 80% and the hold-out model on 70% of them, so every gap mixes a training-size effect with the error of the estimator. To separate the two we reran 8 of the 24 conditions of the sensitivity grid with the main rule ($n\in\{200,1000\}$, rates of 5% and 25%, $k\in\{0,50\}$; seeds 0 to 19, 434 replications per model), and scored the models that each estimator actually trained (the five fold models and the hold-out model) on the truth pool. The *training-size effect* is the true AUC of these models minus that of the final model; the *estimator error* is the observed AUC minus the true AUC of the same models. The observed values and the true values of the final models reproduce the main results exactly for LR and TabPFN; for XGBoost they agree on average (mean difference below 0.001) but not replication by replication (\sref{sec:validity}).

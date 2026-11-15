@@ -66,7 +66,7 @@ Status: 2026-11-07. A tick means it exists in `paper/`, in `doc/` or in the resu
    - [ ] Add a `sensitivity` mode to `scripts/analyze.py`, so the tables of `sensitivity_2026-11-03.md` can be reproduced with `uv run manage.py analyze ...`.
 3. **The sign of the AUC gap depends on the conditions.** Tuned XGBoost with naive CV is slightly pessimistic over the full grid (-0.0035) but slightly optimistic at n = 200, at a 5% rate and on the small-n, low-rate subset (+0.002 to +0.007).
    - [ ] Check the same breakdown for the archived `_v2` results.
-   - [ ] Report AUC gaps by condition (n, rate), not only as grid averages, in the paper.
+   - [x] Report AUC gaps by condition (n, rate), not only as grid averages, in the paper (2026-11-15: `results.md` table `tbl:bycond`, `uv run manage.py bycond current`; XGBoost naive CV is +0.025 at n = 200, 5% rate).
 4. **Hypotheses not tested yet** (marked "not tested" in `results_review_2026-10-25.md`):
    - [ ] CV is more pessimistic than the hold-out because pooled out-of-fold predictions mix five fold models (needs per-fold AUCs, which are not stored). Partly answered by the same-size experiment: the size effect is only 0.004 to 0.009 for CV, so the rest is estimator error, cause still untested.
    - [ ] Hold-out PR-AUC is optimistic because average precision on very few positives is biased upwards.
