@@ -1,0 +1,14 @@
+<section id="praucs">
+<p class="eyebrow">RQ3 · METRIC</p>
+<h2>PR-AUC is too optimistic</h2>
+<div class="stage">
+<p class="hint">Hold-out PR-AUC gap at a 5% positive rate</p>
+<div class="cards">
+<div class="fragment stat hi"><p class="n">+0.15</p><p class="t">n = 200</p></div>
+<div class="fragment stat"><p class="n">+0.05</p><p class="t">n = 500</p></div>
+<div class="fragment stat"><p class="n">+0.03</p><p class="t">n = 1000</p></div>
+</div>
+<p class="fragment cap">Rare positives → over-estimate · ROC-AUC: pessimistic</p>
+</div>
+<aside>About 1 minute. This is RQ3. PR-AUC differs from ROC-AUC: its hold-out gap is positive for all three models (+0.026 LR, +0.022 XGBoost, +0.029 TabPFN), concentrated at small n and low positive rates. At a 5% rate the hold-out gap is +0.151 at n = 200, +0.049 at n = 500, +0.032 at n = 1000 (naive CV: +0.068, +0.011, +0.006). Part of the n = 200 value comes from my skipping rule (kept samples have a 6.2 percent rate); at n = 500 and 1000 the prevalence is unbiased and the hold-out is still optimistic. This gives an empirical answer to the Saito and Rehmsmeier 2015 versus Richardson et al. 2024 debate. Brier and log loss behave like ROC-AUC, observed worse than true; F1 and accuracy gaps are below 0.013.</aside>
+</section>

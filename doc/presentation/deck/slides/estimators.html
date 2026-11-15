@@ -1,0 +1,19 @@
+<section id="estimators">
+<p class="eyebrow">METHOD · 3 OF 3</p>
+<h2>3 models × 3 estimators</h2>
+<div class="stage" style="gap:28px;">
+<p class="rowlab">MODELS</p>
+<div class="fragment cards">
+<div class="stat wd ink"><p class="t">Logistic regression</p><p class="n md">1</p><p class="s">tuned setting</p></div>
+<div class="stat wd ink"><p class="t">XGBoost</p><p class="n md">5</p><p class="s">tuned settings</p></div>
+<div class="stat wd ink"><p class="t">TabPFN</p><p class="n md">0</p><p class="s">tuned settings</p></div>
+</div>
+<p class="rowlab" style="margin-top:12px;">ESTIMATORS</p>
+<div class="fragment cards">
+<div class="stat wd blue"><p class="t">Naive CV</p><p class="s">tune and score, same folds</p></div>
+<div class="stat wd blue"><p class="t">Nested CV</p><p class="s">tuning inside each fold</p></div>
+<div class="stat wd blue"><p class="t">Hold-out</p><p class="s">one 70/30 split</p></div>
+</div>
+</div>
+<aside>About 1.5 minutes. The models give a gradient in tuning effort: LR one tuned setting (the L2 penalty C), XGBoost five, TabPFN none (a pretrained transformer for small tabular data, Hollmann et al. 2025). Naive CV tunes and scores on the same five folds, which is how most people report results. Nested CV repeats tuning inside each outer fold; it is the textbook correction. Hold-out trains on 70 percent and scores once on 30. Metrics: ROC-AUC, PR-AUC, Brier, log loss primary; F1 and accuracy secondary. True performance is the final model trained on all n customers and scored on the truth pool.</aside>
+</section>

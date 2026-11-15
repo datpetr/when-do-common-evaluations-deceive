@@ -1,0 +1,34 @@
+<section id="conclusion">
+<p class="eyebrow">SUMMARY</p>
+<h2>Where we stand</h2>
+<div class="stage">
+<div class="cards">
+<div class="fragment colcard">
+<h3>Found</h3>
+<ul>
+<li>Estimates pessimistic</li>
+<li>Tuning adds +0.015</li>
+<li>One estimate: noisy</li>
+<li>Wrong model: 23–37%</li>
+</ul>
+</div>
+<div class="fragment colcard r">
+<h3>Limits</h3>
+<ul>
+<li>Simulated rules only</li>
+<li>One covariate set</li>
+<li>n=200, 5% cell: 55% kept</li>
+</ul>
+</div>
+<div class="fragment colcard k">
+<h3>Your input</h3>
+<ul>
+<li>Add real data?</li>
+<li>Keep n=200, 5% cell?</li>
+<li>Priority order?</li>
+</ul>
+</div>
+</div>
+</div>
+<aside>About 1.5 minutes, then questions. Recap: estimates are on average pessimistic by one to three AUC points, tuning on the scoring folds adds about 0.015, a single estimate from a few hundred customers is often off by more than 0.05, the best model is mis-picked in a quarter to a third of cases, and PR-AUC is optimistic with few positives. Limits: results are conditional on the simulated rules and on Telco covariates; the n = 200 at 5% cell keeps about 55 percent of draws; the XGBoost part of the main results came from a second machine. Next: real-data check on Taiwan credit default, the same regression for PR-AUC, Brier and log loss, figures by condition, and an explanation of the positive hold-out error. Ask which to prioritise. Likely questions: why not a fitted truth, why 80 replications, why these three models.</aside>
+</section>

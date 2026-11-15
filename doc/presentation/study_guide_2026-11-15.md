@@ -1,0 +1,183 @@
+# Study guide for the 16 November 2026 meeting
+
+Everything below is taken from `paper/sections/*.md`, `src/2_simulation/run.py` and `config.example.toml`.
+
+---
+
+## 0. The idea in one paragraph
+
+When you train a classifier on a small sample and report a cross-validation (CV) or hold-out score, that number is only an **estimate** of how good the model is on new customers. On real data you can never check the estimate, because the true performance is unknown. So we build a **simulated world where the truth is known exactly**. We draw small samples from it, estimate the performance the way a practitioner would, and compare each estimate with the exact truth. The difference is the **gap = observed − true**. We study how large the gap is, what drives it, and whether it leads to choosing the wrong model.
+
+---
+
+## 1. How the simulated world is built
+
+### 1.1 Real customers, simulated churn ("plasmode")
+- Covariates X = the 7,043 customers of the Telco churn dataset (19 predictors, 23 numeric columns after encoding).
+- The real churn labels are **not used** (only to stratify the pool split). Churn is simulated.
+- Why: real X gives realistic correlations and data types. Simulated y gives an exactly known probability for every customer.
+
+### 1.2 Two pools
+- One split, stratified, seed 0: **training pool 70% (4,930 customers)** and **truth pool 30% (2,113 customers)**.
+- Training samples are drawn only from the training pool. The truth is computed only on the truth pool.
+- So the true performance is always on customers the model has never seen.
+
+### 1.3 The churn rule (hand-written)
+A score from five real columns:
+
+| Fact | Points |
+|---|---|
+| Month-to-month contract | 1.0 |
+| Tenure under 12 months | 0.8 |
+| Fiber optic internet | 0.5 |
+| No tech support | 0.4 |
+| Monthly charges above the median | 0.3 |
+
+- Probability: `p(x) = expit(s · score(x) + b)`, and the label is `y ~ Bernoulli(p(x))`. Here `expit` is the **logistic (sigmoid) function**, `expit(z) = 1 / (1 + e^(−z))`, not `exp`. It turns any number into a probability between 0 and 1: a high score gives p near 1, a low score gives p near 0.
+- Two constants are set per condition by bisection on the whole Telco pool:
+  - **shift b**: makes the mean of p(x) equal the target positive rate (50%, 25% or 5%);
+  - **strength s**: multiplies all points until the **best possible AUC** (the AUC of p(x) itself) equals **0.85**.
+- Result: the ceiling is 0.85 in every cell, so differences between conditions do not come from different signal strength. The code raises an error if the targets are missed by more than 0.001.
+- **Three versions** of the rule:
+  - *additive*: the points just add;
+  - *interaction*: +0.8 for (month-to-month AND short tenure) and +0.8 for (fiber AND high charges);
+  - *rules*: a small if-then table (2.0 / 1.0 / 0.5 / 0.5 / 0).
+- Why three: no model family is the "correct" model everywhere. Additive is close to LR, rules are tree-like.
+- Why hand-written and not a fitted LR: if the truth were a fitted logistic regression, LR would be the correct model by construction and the comparison would be tilted before any data are drawn. That version is kept as a robustness check ("alternative truth").
+- The other 17 real columns carry no signal. Extra **noise columns** (k independent N(0,1)) are appended: k ∈ {0, 10, 50, 200}.
+
+### 1.4 The design
+- n (training sample size): 200, 500, 1000
+- noise columns k: 0, 10, 50, 200
+- positive rate: 50%, 25%, 5%
+- rule: additive, interaction, rules
+- 3 × 4 × 3 × 3 = **108 conditions**, each repeated **80 times** (seeds 0 to 79). One replication = one fresh random sample of n customers, their labels, and a run of all models and estimators.
+- Replications with fewer than 10 positives are skipped. This only happens at n = 200 and a 5% rate (mean 10.1 positives, SD 3.1), about 45% of draws. The kept samples have a positive rate of about 6.2% instead of 5%. After this rule, **8,220 of 8,640** planned replications remain per model.
+- In one replication all models see the same data, the same folds and the same hold-out split, so model comparisons are paired.
+
+---
+
+## 2. The three models
+
+| Model | Tuned settings | How tuned |
+|---|---|---|
+| Logistic regression (L2) | C ∈ {0.001, 0.01, 0.1, 1, 10} | all 5 values, 5-fold CV, ROC-AUC |
+| XGBoost | max_depth, learning_rate, n_estimators, subsample, colsample_bytree (96 combinations) | random search, 8 draws, 5-fold CV, ROC-AUC |
+| TabPFN | none | none (pretrained transformer, default settings) |
+
+**What the penalty does.** Plain LR picks the weights that best fit the sample. With n = 200 and up to 200 noise columns it overfits. The L2 penalty adds a cost for large weights: it minimizes `log loss + (1/C) · ½ · Σw²`. Small C = strong shrinkage (flat model, can underfit). Large C = nearly plain LR. C is chosen by 5-fold CV AUC. Inputs are standardized (after a cube root of TotalCharges) *inside* the training folds, so there is no leakage.
+
+**Why these models.** The number of tuned settings (1, 5, 0) is a "tuning gradient": do models that are tuned more get more misleading scores? LR = linear, XGBoost = trees, TabPFN = pretrained model with nothing to tune.
+
+---
+
+## 3. The three estimators (what a practitioner would compute)
+
+All use 5 stratified folds. For both CV estimators, the out-of-fold predictions of all n customers are **pooled** and the metric is computed **once**, not averaged per fold.
+
+**Naive CV.** The search picks the best setting using 5-fold CV. Then the chosen model is scored by 5-fold CV on the *same folds*. The reported score is the maximum over the candidates, so it is optimistic ("tuning on the scoring folds"). Models are trained on 80% of n. For TabPFN there is no selection, so it is plain CV.
+
+**Nested CV.** Outer 5 folds. In each outer training part (80% of n) a full inner 5-fold search picks the setting. The model is refit and predicts the held-out outer fold, which never influenced the choice. Pool the 5 outer folds and compute the metric once. Honest about tuning, but each model sees less data. For TabPFN it equals naive CV.
+
+**Hold-out.** One stratified 70/30 split. Tune with 5-fold CV on the 70% and fit there. Score once on the 30%. Honest, but uses only 70% of the data and a small test set, so it is the noisiest.
+
+---
+
+## 4. How the truth is measured
+
+- The **true performance** of a model is that of the **final model**: fit on all n customers with the same tuning, then scored on the truth pool.
+- Each truth customer enters **twice**: as a positive with weight p(x) and as a negative with weight 1 − p(x). Any metric computed with these weights is the **exact expectation** under the known p(x). No sampled labels are involved, so the truth has no noise.
+- **Gap = observed − true.** For AUC, PR-AUC, F1 and accuracy a negative gap means the estimate is *pessimistic*. For Brier score and log loss (lower is better) a positive gap is pessimistic.
+
+---
+
+## 5. The metrics
+
+- **ROC-AUC**: probability that a random churner is ranked above a random non-churner. 0.5 = random, 0.85 = ceiling here. Primary.
+- **PR-AUC (average precision)**: precision vs recall. Very sensitive to how many positives there are. Primary.
+- **Brier score**: mean squared error of predicted probabilities. Primary.
+- **Log loss**: punishes confident wrong probabilities. Primary.
+- **F1, accuracy**: need a threshold (we use the training prevalence) and are noisy with few positives. Secondary.
+
+---
+
+## 6. How the results are analysed
+
+- Mean gap per model and estimator, equal weight per replication, with standard errors.
+- **Regression** of the AUC gap on model, log(n/500), noise columns/100, log(rate/0.25) and rule (OLS, standard errors clustered by seed).
+- **Spread**: SD of the gap, and the share of estimates with |gap| > 0.05.
+- **Model choice**: rank the three models by AUC under each estimator and by true AUC in each replication. Report how often the observed best model is not the truly best one (ties broken at random).
+- **Same-size experiment** (8 conditions, 20 seeds): also score the models that each estimator actually trained (five fold models, the hold-out model) on the truth pool. This separates the *training-size effect* (the evaluated model sees less data than the final model) from the *estimator error*.
+- **Robustness**: (a) alternative truth = logistic regression fitted to the Telco labels (72 conditions); (b) three reweighted rules: equal, reversed, sparse (24 conditions, seeds 0 to 39).
+- Everything is descriptive: no significance tests.
+
+---
+
+## 7. What we found
+
+### 7.1 True performance
+- TabPFN 0.832, XGBoost 0.806, LR 0.803 (ceiling 0.85). TabPFN is the truly best of the three in 90% of replications.
+- TabPFN is flat in the number of noise columns (0.832 → 0.831). LR falls 0.822 → 0.772, XGBoost 0.822 → 0.793.
+
+### 7.2 Bias (mean AUC gap)
+| | Naive CV | Nested CV | Hold-out |
+|---|---|---|---|
+| LR | −0.010 | −0.025 | −0.011 |
+| XGBoost | −0.004 | −0.019 | −0.016 |
+| TabPFN | −0.014 | −0.014 | −0.008 |
+- Always negative on average: estimates are pessimistic by 1 to 3 AUC points. Nested CV is most pessimistic for LR and XGBoost.
+- Gaps shrink with larger n and higher rate. Noise columns deepen them (about twice as much for the hold-out). The rule changes them by at most 0.003.
+
+### 7.3 By condition (new Table 7)
+- LR nested CV: −0.073 at n = 200, 5%; −0.005 at n = 1000, 50%.
+- At n = 1000 all 27 gaps are between −0.001 and −0.026.
+- **XGBoost naive CV is +0.025 at n = 200, 5%**: the one clearly optimistic cell. Tuning inflation exceeds the estimator's pessimism there.
+
+### 7.4 Tuning effect (RQ2)
+- Naive − nested: LR +0.0144, XGBoost +0.0150, TabPFN 0. One tuned setting and five give almost the same inflation.
+- Larger at small n (LR +0.023 at n = 200, +0.0075 at n = 1000) and at low rates.
+- It cancels part of the CV pessimism, so naive CV looks almost unbiased for XGBoost (−0.0035) while nested looks pessimistic (−0.0186).
+
+### 7.5 Training size vs estimator error (same-size experiment)
+- Training-size effect is small: −0.004 to −0.014 AUC. It explains only about 40% of the naive-CV gap for LR and TabPFN.
+- Most of the CV pessimism is **estimator error**. For LR nested CV: error −0.021 against a size effect of −0.005.
+- The hold-out's near-zero gap is a **cancellation** of a negative size effect and a positive error (+0.008 LR, +0.012 XGBoost, +0.009 TabPFN; +0.022 at n = 200). *We have no tested explanation for that positive error.*
+
+### 7.6 Spread of one estimate
+- n = 200: SD of the AUC gap 0.060 (naive), 0.061 (nested), 0.088 (hold-out). Share off by more than 0.05: **31%, 35%, 51%**.
+- n = 500: 14%, 18%, 29%. n = 1000: 5%, 7%, 14%.
+- At a 5% rate and n = 200: 62 to 71% miss by more than 0.05.
+- Hold-out spread is 1.5 to 1.7 times that of naive CV. It is replication noise, not a difference between conditions.
+
+### 7.7 Wrong model choice (RQ4)
+- Best of three is not the true best: **naive CV 36.9%, hold-out 34.1%, nested CV 23.4%**. Always choosing TabPFN would be wrong 9.9%.
+- Nested CV wins because it removes the tuning advantage that naive CV gives LR and XGBoost, which narrows TabPFN's true lead (about 0.03).
+- TabPFN vs LR: 18.5% (naive) vs 8.2% (nested). XGBoost vs LR: about 31 to 34% for every estimator, a coin flip, because their true difference is only about 0.004.
+
+### 7.8 PR-AUC and other metrics (RQ3)
+- PR-AUC hold-out gap is positive for all models (+0.022 to +0.029). At a 5% rate: +0.151 (n = 200), +0.049 (n = 500), +0.032 (n = 1000). Naive CV: +0.068, +0.011, +0.006.
+- Part of the n = 200 value comes from the skipping rule (kept rate 6.2%, and PR-AUC rises with prevalence), but at n = 500 and 1000 the prevalence is unbiased and the hold-out is still optimistic.
+- Brier and log loss behave like ROC-AUC (observed worse than true). F1 and accuracy gaps are below 0.013.
+
+### 7.9 Robustness
+- Fitted-LR truth: same findings (gaps −0.004 to −0.027, tuning +0.015 / +0.017, nested wrong 23.2%, naive 33.8%, hold-out 36.5%). LR becomes truly best in 11.7% instead of 2.9%, as expected.
+- Reweighted rules: TabPFN truly best in 82 to 86%, tuning effect +0.015 to +0.019. Differences below about 0.005 are noise (the check has only 24 conditions and 40 seeds).
+
+---
+
+## 8. Limits to say yourself
+- Results depend on the simulated rules and on one covariate set (Telco).
+- n = 200 at 5%: about 55% of draws kept, kept rate 6.2%. Decision still open.
+- XGBoost part of the main results was run on a second machine (small differences replication by replication).
+- RQ5 (real-data check) is not in this version; Taiwan credit default is prepared.
+- No tested explanation for the positive hold-out error or for the PR-AUC hypothesis.
+- Descriptive analysis only; no significance tests.
+
+## 9. Questions you may get
+- *Why simulation?* The truth is unknown on real data.
+- *Why 80 replications?* One replication swings AUC by about 0.05 at small n.
+- *Why this rule / is it artificial?* Weights are design values, not estimates; three shapes and two robustness checks.
+- *Why these models?* Tuning gradient 1 / 5 / 0; linear, trees, pretrained.
+- *Why 0.05?* A round threshold; could show 0.02 and 0.10 too.
+- *Why is nested CV pessimistic but best at choosing?* The level of an estimate and the ranking of models are different questions. An estimator that is pessimistic by a similar amount for every candidate ranks them better than one that favours tuned models.
+- *Is the +0.015 purely tuning?* Naive − nested also differs in training size (nested models see less data), so it is a mix, mostly tuning.

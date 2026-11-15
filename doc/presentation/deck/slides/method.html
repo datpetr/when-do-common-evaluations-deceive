@@ -1,0 +1,15 @@
+<section id="method">
+<p class="eyebrow">METHOD · 1 OF 3</p>
+<h2>Real customers, simulated churn</h2>
+<div class="stage">
+<div class="cards">
+<div class="fragment stat sm blue"><p class="n md">1</p><p class="t">Real customers</p><p class="s">7,043 Telco</p></div>
+<div class="fragment stat sm blue"><p class="n md">2</p><p class="t">Churn rule</p><p class="s">exact p(x)</p></div>
+<div class="fragment stat sm blue"><p class="n md">3</p><p class="t">Draw and fit</p><p class="s">n customers</p></div>
+<div class="fragment stat sm hi"><p class="n md">4</p><p class="t">Score on truth</p><p class="s">gap = obs − true</p></div>
+</div>
+<img class="fragment" src="/_blob/897c3373769ca57fbf19c144dc7d4166" alt="p of x equals one over one plus e to the minus (s times score of x plus b); y is Bernoulli of p of x" width="1100" height="109" style="width:1100px; height:109px; object-fit:contain;">
+<p class="fragment hint">score = sum of 5 points · s sets AUC 0.85 · b sets the rate</p>
+</div>
+<aside>About 2 minutes. Real Telco customers are the covariates (7,043 customers, 19 predictors), so correlations and data types are realistic; this is plasmode simulation (Stolte et al. 2025). One split: training pool 70 percent, truth pool 30 percent. Churn comes from a hand-written rule of five facts (month-to-month contract, tenure under 12 months, fiber optic, no tech support, high charges) through a logistic function, which gives the exact p(x). Strength is tuned so the best possible AUC is 0.85 in every cell. True performance is the exact expectation under p(x) on the truth pool, no label noise. Why not a fitted LR as truth: LR would be the correct model by construction; kept as a robustness check.</aside>
+</section>
