@@ -53,32 +53,32 @@
 \newlabel{fig:gap}{{1}{5}{Mean AUC gap (observed minus true) by sample size for each model and estimator, pooled over the other factors. Bars are 95\% intervals. TabPFN is not tuned, so its naive and nested CV coincide; the two are drawn side by side}{figure.caption.6}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {4.2}The gap between observed and true AUC}{5}{subsection.4.2}\protected@file@percent }
 \newlabel{sec:gap}{{4.2}{5}{The gap between observed and true AUC}{subsection.4.2}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {6}{\ignorespaces Regression of the AUC gap on the factors (OLS, standard errors clustered by seed in parentheses). A positive coefficient means a smaller pessimism.}}{6}{table.caption.7}\protected@file@percent }
+\newlabel{tbl:reg}{{6}{6}{Regression of the AUC gap on the factors (OLS, standard errors clustered by seed in parentheses). A positive coefficient means a smaller pessimism}{table.caption.7}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {4.3}Training size and the effect of tuning}{6}{subsection.4.3}\protected@file@percent }
 \newlabel{sec:decomp}{{4.3}{6}{Training size and the effect of tuning}{subsection.4.3}{}}
 \@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Share of AUC estimates that are off by more than 0.05, by sample size and positive rate (pooled over models, irrelevant columns and rules).}}{6}{figure.caption.12}\protected@file@percent }
 \newlabel{fig:misses}{{2}{6}{Share of AUC estimates that are off by more than 0.05, by sample size and positive rate (pooled over models, irrelevant columns and rules)}{figure.caption.12}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {4.4}How far a single estimate is from the truth}{6}{subsection.4.4}\protected@file@percent }
 \newlabel{sec:spread}{{4.4}{6}{How far a single estimate is from the truth}{subsection.4.4}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.5}Choosing the wrong model}{6}{subsection.4.5}\protected@file@percent }
-\newlabel{sec:choice}{{4.5}{6}{Choosing the wrong model}{subsection.4.5}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {6}{\ignorespaces Regression of the AUC gap on the factors (OLS, standard errors clustered by seed in parentheses). A positive coefficient means a smaller pessimism.}}{7}{table.caption.7}\protected@file@percent }
-\newlabel{tbl:reg}{{6}{7}{Regression of the AUC gap on the factors (OLS, standard errors clustered by seed in parentheses). A positive coefficient means a smaller pessimism}{table.caption.7}{}}
 \@writefile{lot}{\contentsline {table}{\numberline {7}{\ignorespaces Mean AUC gap (observed minus true) by sample size and positive rate, for each model and estimator, pooled over the noise columns and the three rules (540 to 960 replications per cell and model). For TabPFN, naive and nested CV coincide. Reproduce with \texttt  {uv\ run\ manage.py\ bycond\ current}.}}{7}{table.caption.8}\protected@file@percent }
 \newlabel{tbl:bycond}{{7}{7}{Mean AUC gap (observed minus true) by sample size and positive rate, for each model and estimator, pooled over the noise columns and the three rules (540 to 960 replications per cell and model). For TabPFN, naive and nested CV coincide. Reproduce with \texttt {uv\ run\ manage.py\ bycond\ current}}{table.caption.8}{}}
 \@writefile{lot}{\contentsline {table}{\numberline {8}{\ignorespaces Mean AUC gap split into the training-size effect and the estimator error (8 conditions, 434 replications per model). Standard errors are 0.002 to 0.004 for the gap and the error, and 0.0001 to 0.0012 for the size effect.}}{7}{table.caption.9}\protected@file@percent }
 \newlabel{tbl:split}{{8}{7}{Mean AUC gap split into the training-size effect and the estimator error (8 conditions, 434 replications per model). Standard errors are 0.002 to 0.004 for the gap and the error, and 0.0001 to 0.0012 for the size effect}{table.caption.9}{}}
 \@writefile{lot}{\contentsline {table}{\numberline {9}{\ignorespaces Nested-CV gap and tuning effect (naive minus nested) over the full grid. TabPFN is not tuned.}}{7}{table.caption.10}\protected@file@percent }
 \newlabel{tbl:decomp}{{9}{7}{Nested-CV gap and tuning effect (naive minus nested) over the full grid. TabPFN is not tuned}{table.caption.10}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.6}PR-AUC and the other metrics}{7}{subsection.4.6}\protected@file@percent }
-\newlabel{sec:metrics-res}{{4.6}{7}{PR-AUC and the other metrics}{subsection.4.6}{}}
 \@writefile{lot}{\contentsline {table}{\numberline {10}{\ignorespaces Spread of the AUC gap by sample size and estimator (all models and conditions pooled): mean, standard deviation, and share of estimates with an absolute gap above 0.05.}}{7}{table.caption.11}\protected@file@percent }
 \newlabel{tbl:spread}{{10}{7}{Spread of the AUC gap by sample size and estimator (all models and conditions pooled): mean, standard deviation, and share of estimates with an absolute gap above 0.05}{table.caption.11}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.5}Choosing the wrong model}{7}{subsection.4.5}\protected@file@percent }
+\newlabel{sec:choice}{{4.5}{7}{Choosing the wrong model}{subsection.4.5}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.6}PR-AUC and the other metrics}{7}{subsection.4.6}\protected@file@percent }
+\newlabel{sec:metrics-res}{{4.6}{7}{PR-AUC and the other metrics}{subsection.4.6}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.7}Robustness}{7}{subsection.4.7}\protected@file@percent }
+\newlabel{sec:robust}{{4.7}{7}{Robustness}{subsection.4.7}{}}
 \@writefile{lot}{\contentsline {table}{\numberline {11}{\ignorespaces Percentage of replications in which the estimator picks the wrong model, by AUC.}}{8}{table.caption.13}\protected@file@percent }
 \newlabel{tbl:choice}{{11}{8}{Percentage of replications in which the estimator picks the wrong model, by AUC}{table.caption.13}{}}
 \@writefile{lot}{\contentsline {table}{\numberline {12}{\ignorespaces Mean PR-AUC gap at a 5\% positive rate (all models pooled).}}{8}{table.caption.14}\protected@file@percent }
 \newlabel{tbl:prauc}{{12}{8}{Mean PR-AUC gap at a 5\% positive rate (all models pooled)}{table.caption.14}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.7}Robustness}{8}{subsection.4.7}\protected@file@percent }
-\newlabel{sec:robust}{{4.7}{8}{Robustness}{subsection.4.7}{}}
 \@writefile{toc}{\contentsline {section}{\numberline {5}Discussion}{8}{section.5}\protected@file@percent }
 \newlabel{sec:discussion}{{5}{8}{Discussion}{section.5}{}}
 \@writefile{lot}{\contentsline {table}{\numberline {13}{\ignorespaces Main findings under the main design and under the alternative truth (a logistic regression fitted to the churn labels).}}{9}{table.caption.15}\protected@file@percent }
