@@ -32,39 +32,48 @@ Why not a fitted logistic regression as the truth? Because then logistic regress
 **[1]** There is a tuning gradient. I compare naive and nested cross-validation, and a 70/30 hold-out. Six metrics, with AUC first.
 **[2]** Models: logistic regression has **one** setting to tune, XGBoost has **five**, TabPFN has **none**. Estimators: **naive CV** chooses the setting and scores on the same folds. **Nested CV** chooses the setting inside each fold, so the scoring data never help the choice. **Hold-out** uses one split, 70 percent to train and 30 percent to test. The idea in one line: if the same data choose the setting and give the score, the score is higher than an honest score.
 
-## 8. Estimates are below the true value (1.5 min)
+## 8. TabPFN is the truly best model (1 min)
+**[1]** Before the gaps, let me show how good the models really are. TabPFN is the best, and it is flat when I add noise columns. Logistic regression falls from 0.82 to 0.77.
+**[2]** This is the true AUC of the final models, measured on the truth pool. The bars start at 0.5, which is random guessing. TabPFN reaches **0.832**, XGBoost **0.806**, logistic regression **0.803**. The dashed bar is the ceiling, the best possible AUC of 0.85. And TabPFN is the truly best of the three in about **90 percent** of the runs. XGBoost is best in 7 percent, logistic regression in 3 percent.
+
+## 9. Estimates are below the true value (1.5 min)
 Now the results, RQ1.
-**[1]** All gaps are **negative**. The estimates are one to three AUC points **below** the truth. And TabPFN is truly best, with true AUC **0.832**.
+**[1]** All gaps are **negative**. The estimates are one to three AUC points **below** the truth.
 **[2]** The table is the average gap, observed minus true. All nine numbers are negative, from minus 0.004 to minus 0.025. But these are averages. The next slide shows the conditions.
 
-## 9. The gap depends on the condition (1 min)
+## 10. The gap depends on the condition (1 min)
 **[1]** The worst cases are small samples with 5 percent churners. For logistic regression with nested CV the gap is **minus 0.073**. For XGBoost with naive CV it is **plus 0.025**.
 **[2]** Here are six conditions. Most cells are small. The red cell is the furthest below the truth. The blue cell is the only one above the truth. So the sign of the error is not always the same.
 
-## 10. One estimate can miss by a lot (1.5 min)
+## 11. One estimate can miss by a lot (1.5 min)
 **[1]** The spread is much larger than the average bias. At n equal 200, **31 to 51 percent** of estimates are more than 0.05 AUC away from the true AUC. The hold-out is the noisiest.
 **[2]** Naive CV: **31 percent**. Nested CV: **35 percent**. Hold-out: **51 percent**, because it tests on few customers. With 1,000 customers it is much better: 5, 7 and 14 percent. And with 5 percent churners at n equal 200, 62 to 71 percent of estimates miss by more than 0.05. So one single estimate can be far from the truth.
 
-## 11. Tuning adds about +0.015 AUC (1.5 min)
+## 12. Tuning adds about +0.015 AUC (1.5 min)
 This is RQ2.
 **[1]** Naive CV scores **higher** than nested CV, by about **0.015** AUC. Naive CV tunes and scores on the same folds. Nested CV does not. One setting or five settings give the same increase. TabPFN has none, because there is nothing to tune.
 **[2]** The chart is naive minus nested. Logistic regression **0.0144**. XGBoost **0.0150**. TabPFN **zero**. The increase is larger when the data are small.
 
-## 12. PR-AUC is above the true value (1 min)
+## 13. PR-AUC is above the true value (1 min)
 This is RQ3.
 **[1]** With rare positives, PR-AUC is **above** the true value. It is worst at a 5 percent rate and small n. ROC-AUC is below the truth.
 **[2]** This is the hold-out PR-AUC minus the true PR-AUC, with 5 percent churners. **0.15** at n equal 200. **0.05** at 500. **0.03** at 1,000. Part of the 0.15 comes from my skipping rule.
 
-## 13. Picking the wrong model (1.5 min)
+## 14. Picking the wrong model (1.5 min)
 This is RQ4. In each run, an estimator picks the best of the three models. I compare this pick with the truly best model.
 **[1]** Each estimator picks the best of three models. A pick is wrong if it is not the truly best model. Nested CV is wrong the **least**.
-**[2]** Naive CV is wrong **36.9 percent** of the time. Hold-out: **34.1 percent**. Nested CV: **23.4 percent**. The dashed box is only a baseline, not an estimator: if I ignore the estimates and always choose TabPFN, I am wrong only **9.9 percent**, because TabPFN is truly best in about 90 percent of runs. Nested CV wins because it does not give a bonus to tuned models. And XGBoost against logistic regression is almost a coin flip.
+**[2]** Naive CV is wrong **36.9 percent** of the time. Hold-out: **34.1 percent**. Nested CV: **23.4 percent**. Nested CV wins because it does not give a bonus to tuned models. Below, you can see the truly best model: TabPFN in **90 percent** of the runs, XGBoost in 7 and logistic regression in 3. That is why always choosing TabPFN is wrong only 9.9 percent. XGBoost against logistic regression is almost a coin flip.
 
-## 14. Same story under other truths (45 s)
+## 15. Close models are hard to tell apart (1 min)
+Same question, but for two models at a time.
+**[1]** XGBoost against logistic regression is a **coin flip**. Their true gap is only **0.004** AUC. And naive CV is **worse** than nested CV.
+**[2]** The bars show how often nested CV picks the wrong one of the two models. TabPFN against logistic regression: only **8.2 percent**. TabPFN against XGBoost: **17.8**. XGBoost against logistic regression: **31.4**, a coin flip. Naive CV is worse in the first two pairs, 18.5 and 26.3 percent. The true difference is small compared with the noise of one estimate. Nested CV helps most when one model is tuned and the other is not.
+
+## 16. Same story under other truths (45 s)
 **[1]** I repeated the study with a fitted logistic regression as the truth, and with three different weightings of the rule. The conclusions are the **same**. Differences below 0.005 are noise.
 **[2]** The fitted logistic regression truth: 72 conditions. The three reweighted rules: 24 conditions. In both, nested CV is wrong about 23 percent, naive CV 34 to 37 percent, and tuning adds about 0.015.
 
-## 15. Where we stand (1.5 min)
+## 17. Where we stand (1.5 min)
 **[1]** What I found: estimates are **below** the truth on average, tuning raises the score by **0.015** compared with nested CV, one estimate is **noisy**, and the wrong model is chosen in **23 to 37 percent** of cases.
 **[2]** The limits: simulated rules only, one data set, and the n equal 200, 5 percent cell keeps only 55 percent of samples. And now I need your input. First: should I add the real-data check? Second: should I keep the 200, 5 percent cell? Third: what should I do first? Thank you. I am happy to take questions.
 

@@ -1,6 +1,6 @@
 # Cheat sheet: 16 November 2026 (English)
 
-Deck: https://claude.ai/artifact/Qdrczf8DYDb7buQ7PrjCCc · 15 slides, about 15 minutes. Every slide has exactly 2 clicks (→ or space): 1 = text on the left, 2 = chart or table on the right. If short on time, skip slides 4, 6, 9, 12 and 14.
+Deck: https://claude.ai/artifact/Qdrczf8DYDb7buQ7PrjCCc · 17 slides, about 15 minutes. Every slide has exactly 2 clicks (→ or space): 1 = text on the left, 2 = chart or table on the right. If short on time, skip slides 4, 6, 10, 13, 15 and 17.
 
 ## The 4 ideas to remember if you forget everything else
 1. **A reported score is only an estimate.** On real data the truth is unknown. In our simulation the truth is exact, so we can measure the gap = observed − true.
@@ -25,14 +25,16 @@ Deck: https://claude.ai/artifact/Qdrczf8DYDb7buQ7PrjCCc · 15 slides, about 15 m
 | 5 | Real customers, simulated churn | Keep real customers, simulate churn from a hand-written rule, so p(x) is exact. A fitted LR as truth would favour LR. Best possible AUC = 0.85 everywhere. | 70% training pool, 30% truth pool |
 | 6 | 108 conditions × 80 runs | Four factors: n, noise columns, positive rate, rule shape. Same data for all models in a run. | 3×4×3×3 = 108 · 80 reps · 8,220 usable per model |
 | 7 | 3 models × 3 estimators | Tuning gradient: LR 1 setting, XGBoost 5, TabPFN 0. Naive CV, nested CV, hold-out. True score = final model on the truth pool with exact p(x). | |
-| 8 | Estimates are below the true value | On average observed AUC is below the truth by 1–3 points. TabPFN is truly best. | gaps −0.004 to −0.025 · TabPFN 0.832, XGBoost 0.806, LR 0.803 |
-| 9 | Gap depends on the condition | Worst at small n and 5% rate. The sign flips: XGBoost naive is above the true value in one cell. | LR nested −0.073 · XGBoost naive +0.025 (n=200, 5%) |
-| 10 | One estimate can miss by a lot | The average bias is small, the scatter is big. Hold-out is the noisiest. | n=200: 31 / 35 / 51% · n=1000: 5 / 7 / 14% · 5% rate: 62–71% |
-| 11 | Tuning adds about +0.015 AUC | Naive minus nested isolates tuning on the scoring folds. 1 or 5 settings give the same inflation. TabPFN has none. | LR +0.0144 · XGBoost +0.0150 · TabPFN 0 |
-| 12 | PR-AUC is above the true value | With rare positives PR-AUC is above the true value, mostly on hold-out. ROC-AUC is below it. n=200 is partly inflated by our skipping rule. | hold-out at 5% rate: +0.15 / +0.05 / +0.03 |
-| 13 | Picking the wrong model | Rank the three models by each estimator and compare with the true ranking. Nested picks best. XGBoost vs LR is a coin flip. | naive 36.9 · hold-out 34.1 · nested 23.4 · always TabPFN 9.9 (%) |
-| 14 | Same story under other truths | A fitted-LR truth and three reweighted rules give the same conclusions. | nested wrong 23% · naive 34–37% · tuning +0.015 |
-| 15 | Where we stand | Found / Limits / Your input. Ask the three questions. | |
+| 8 | TabPFN is the truly best model | Before the gaps: how good the models really are. TabPFN is best and flat with noise columns. | true AUC: TabPFN **0.832**, XGBoost 0.806, LR 0.803 (ceiling 0.85) · best in 90% / 7% / 3% of runs |
+| 9 | Estimates are below the true value | On average observed AUC is below the truth by 1–3 points. TabPFN is truly best. | gaps −0.004 to −0.025 · TabPFN 0.832, XGBoost 0.806, LR 0.803 |
+| 10 | Gap depends on the condition | Worst at small n and 5% rate. The sign flips: XGBoost naive is above the true value in one cell. | LR nested −0.073 · XGBoost naive +0.025 (n=200, 5%) |
+| 11 | One estimate can miss by a lot | The average bias is small, the scatter is big. Hold-out is the noisiest. | n=200: 31 / 35 / 51% · n=1000: 5 / 7 / 14% · 5% rate: 62–71% |
+| 12 | Tuning adds about +0.015 AUC | Naive minus nested isolates tuning on the scoring folds. 1 or 5 settings give the same inflation. TabPFN has none. | LR +0.0144 · XGBoost +0.0150 · TabPFN 0 |
+| 13 | PR-AUC is above the true value | With rare positives PR-AUC is above the true value, mostly on hold-out. ROC-AUC is below it. n=200 is partly inflated by our skipping rule. | hold-out at 5% rate: +0.15 / +0.05 / +0.03 |
+| 14 | Picking the wrong model | Rank the three models by each estimator and compare with the true ranking. Nested picks best. XGBoost vs LR is a coin flip. | naive 36.9 · hold-out 34.1 · nested 23.4 · always TabPFN 9.9 (%) |
+| 15 | Close models are hard to tell apart | Same question for two models at a time. XGBoost vs LR is a coin flip; nested helps vs TabPFN. | wrong pair, naive / nested: TabPFN vs LR 18.5 / 8.2 · TabPFN vs XGBoost 26.3 / 17.8 · XGBoost vs LR 31.3 / 31.4 |
+| 16 | Same story under other truths | A fitted-LR truth and three reweighted rules give the same conclusions. | nested wrong 23% · naive 34–37% · tuning +0.015 |
+| 17 | Where we stand | Found / Limits / Your input. Ask the three questions. | |
 
 ## Limits (say them before they are asked)
 - Results depend on the simulated rules and one covariate set (Telco).
