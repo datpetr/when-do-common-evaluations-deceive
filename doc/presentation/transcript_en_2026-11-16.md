@@ -26,15 +26,15 @@ Why not a fitted logistic regression as the truth? Because then logistic regress
 
 ## 6. 108 conditions × 80 runs (1 min)
 **[1]** I change **four** factors. That gives **108** conditions. Each condition is repeated **80** times. All models see the same data.
-**[2]** The factors: sample size 200, 500 and 1,000; noise columns from 0 to 200; positive rate 50, 25 and 5 percent; and three shapes of the rule. 3 times 4 times 3 times 3 is 108. After skipping, 8,220 runs are usable per model. One detail: at n equal 200 and 5 percent, many samples have fewer than 10 positives, and I skip them. This is an open decision, and I will ask about it at the end.
+**[2]** The factors: sample size 200, 500 and 1,000; noise columns from 0 to 200; positive rate 50, 25 and 5 percent; and three shapes of the rule. 3 times 4 times 3 times 3 is 108. Noise columns are extra random columns with no link to churn. The three shapes: **additive**, where the five facts just add up, so logistic regression's assumption is exactly true; **interaction**, where two combinations add extra risk; and **rules**, a small if-then table. In the last two, a linear model is wrong by design. After skipping, 8,220 runs are usable per model. One detail: at n equal 200 and 5 percent, many samples have fewer than 10 positives, and I skip them. This is an open decision, and I will ask about it at the end.
 
 ## 7. Three models, three estimators (1.5 min)
 **[1]** There is a tuning gradient. I compare naive and nested cross-validation, and a 70/30 hold-out. Six metrics, with AUC first.
-**[2]** Models: logistic regression has **one** setting to tune, XGBoost has **five**, TabPFN has **none**. Estimators: **naive CV** chooses the setting and scores on the same folds. **Nested CV** chooses the setting inside each fold, so the scoring data never help the choice. **Hold-out** uses one split, 70 percent to train and 30 percent to test. The idea in one line: if the same data choose the setting and give the score, the score is higher than an honest score.
+**[2]** Models: logistic regression has **one** setting to tune, XGBoost has **five**, TabPFN has **none**. Logistic regression assumes a linear shape. XGBoost assumes almost nothing about the shape, but must be tuned. TabPFN assumes that the data look like the synthetic tables it was pretrained on. Estimators: **naive CV** chooses the setting and scores on the same folds. **Nested CV** chooses the setting inside each fold, so the scoring data never help the choice. **Hold-out** uses one split, 70 percent to train and 30 percent to test. The idea in one line: if the same data choose the setting and give the score, the score is higher than an honest score.
 
 ## 8. TabPFN is the truly best model (1 min)
 **[1]** Before the gaps, let me show how good the models really are. TabPFN is the best, and it is flat when I add noise columns. Logistic regression falls from 0.82 to 0.77.
-**[2]** This is the true AUC of the final models, measured on the truth pool. The bars start at 0.5, which is random guessing. TabPFN reaches **0.832**, XGBoost **0.806**, logistic regression **0.803**. The dashed bar is the ceiling, the best possible AUC of 0.85. And TabPFN is the truly best of the three in about **90 percent** of the runs. XGBoost is best in 7 percent, logistic regression in 3 percent.
+**[2]** This is the true AUC of the final models, measured on the truth pool. The bars start at 0.5, which is random guessing. TabPFN reaches **0.832**, XGBoost **0.806**, logistic regression **0.803**. The dashed bar is the ceiling, the best possible AUC of 0.85. And TabPFN is the truly best of the three in about **90 percent** of the runs. XGBoost is best in 7 percent, logistic regression in 3 percent. Why is TabPFN flat in noise? It was pretrained on tables with many irrelevant features. But my rule is sparse and simple, which is close to that pretraining, so its lead on real data may be smaller.
 
 ## 9. Estimates are below the true value (1.5 min)
 Now the results, RQ1.
@@ -75,7 +75,7 @@ Same question, but for two models at a time.
 
 ## 17. Where we stand (1.5 min)
 **[1]** What I found: estimates are **below** the truth on average, tuning raises the score by **0.015** compared with nested CV, one estimate is **noisy**, and the wrong model is chosen in **23 to 37 percent** of cases.
-**[2]** The limits: simulated rules only, one data set, and the n equal 200, 5 percent cell keeps only 55 percent of samples. And now I need your input. First: should I add the real-data check? Second: should I keep the 200, 5 percent cell? Third: what should I do first? Thank you. I am happy to take questions.
+**[2]** The limits: simulated rules only, one data set, TabPFN's lead may be partly because the simulation is close to its pretraining, and the n equal 200, 5 percent cell keeps only 55 percent of samples. And now I need your input. First: should I add the real-data check? Second: should I keep the 200, 5 percent cell? Third: what should I do first? Thank you. I am happy to take questions.
 
 ---
 
