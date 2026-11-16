@@ -48,6 +48,7 @@ Deck: https://claude.ai/artifact/Qdrczf8DYDb7buQ7PrjCCc · 15 slides, about 15 m
 3. What should I prioritise next?
 
 ## Terms in plain words
+- **TabPFN** (Tabular Prior-data Fitted Network) is a pretrained transformer model for small tables (Hollmann et al., Nature 2025). It was trained once on millions of synthetic datasets, so it predicts directly from your training table in a single pass, with **no tuning**. That is why it is our zero-tuning control case: naive and nested CV give the same score for it.
 - **Optimistic / pessimistic: always compared with the true value.** Gap = observed − true. Pessimistic = the estimate is **below** the truth. Optimistic = **above** it. "Naive CV is inflated" means higher than nested CV (the honest procedure), not higher than the truth.
 - **Positive rate** is the share of customers who **churned** (left). 5% means 5 out of 100 leave. The "positive" class is the one we predict.
 - **Noise columns** are extra **columns** of random numbers unrelated to churn (0, 10, 50 or 200 of them). They test whether a model can ignore junk. At n = 200 with 200 noise columns there are more columns than customers.

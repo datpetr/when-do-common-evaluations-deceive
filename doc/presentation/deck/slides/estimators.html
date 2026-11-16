@@ -1,22 +1,21 @@
 <section id="estimators">
-<p class="eyebrow">METHOD · 3 OF 3</p>
+<p class="eyebrow">METHOD&nbsp;&nbsp;&nbsp;3 OF 3</p>
 <h2>3 models × 3 estimators</h2>
 <div class="body">
 <ul class="txt fragment" data-fragment-index="1">
-<li>Tuning <b>gradient</b></li>
-<li>Naive vs <b>nested</b> CV</li>
-<li>70/30 <b>hold-out</b></li>
+<li>Does more <b>tuning</b> mislead?</li>
+<li>Nested, hold-out: <b>honest</b></li>
 <li>6 metrics, AUC first</li>
 </ul>
 <div class="vis fragment" data-fragment-index="2">
 <p class="ctitle">Models: tuned settings</p>
-<table class="tbl" style="font-size:40px;">
+<table class="tbl" style="font-size:38px;">
 <tr><td>Logistic regression</td><td>1</td></tr>
 <tr><td>XGBoost</td><td>5</td></tr>
-<tr><td>TabPFN</td><td>0</td></tr>
+<tr><td>TabPFN (pretrained model)</td><td>0</td></tr>
 </table>
 <p class="ctitle">Estimators</p>
-<table class="tbl" style="font-size:38px;">
+<table class="tbl" style="font-size:36px;">
 <tr><td>Naive CV</td><td>tune and score, same folds</td></tr>
 <tr><td>Nested CV</td><td>tuning inside each fold</td></tr>
 <tr><td>Hold-out</td><td>one 70/30 split</td></tr>

@@ -1,20 +1,20 @@
 <section id="choice">
-<p class="eyebrow">RQ4 · MODEL CHOICE</p>
+<p class="eyebrow">RQ4&nbsp;&nbsp;&nbsp;MODEL CHOICE</p>
 <h2>Picking the wrong model</h2>
 <div class="body">
 <ul class="txt fragment" data-fragment-index="1">
-<li>Each estimator picks the <b>best of 3</b> models</li>
-<li>Wrong = not the truly best</li>
-<li>Nested CV is wrong the <b>least</b></li>
+<li>Picks the <b>best of 3</b></li>
+<li>Wrong: not truly best</li>
+<li>Nested CV: <b>least</b> wrong</li>
 </ul>
 <div class="vis fragment" data-fragment-index="2">
 <p class="ctitle">Estimator picks the wrong model (%)</p>
 <div class="chart">
-<div class="brow"><p class="blab" style="width:230px;">Naive CV</p><div class="bar " style="width:420px;"></div><p class="bval">36.9</p></div>
-<div class="brow"><p class="blab" style="width:230px;">Hold-out</p><div class="bar " style="width:388px;"></div><p class="bval">34.1</p></div>
-<div class="brow"><p class="blab" style="width:230px;">Nested CV</p><div class="bar r" style="width:266px;"></div><p class="bval">23.4</p></div>
+<div class="brow"><p class="blab" style="width:260px;">Naive CV</p><div class="bar " style="width:382px;"></div><p class="bval">36.9</p></div>
+<div class="brow"><p class="blab" style="width:260px;">Hold-out</p><div class="bar " style="width:353px;"></div><p class="bval">34.1</p></div>
+<div class="brow"><p class="blab" style="width:260px;">Nested CV</p><div class="bar r" style="width:242px;"></div><p class="bval">23.4</p></div>
 </div>
-<p class="base">Baseline, no estimator: always pick TabPFN → wrong 9.9%</p>
+<p class="base">Baseline without estimators: always pick TabPFN, wrong 9.9%</p>
 </div>
 </div>
 <aside>About 1.5 minutes. This answers RQ4. In each replication we rank the three models (LR, XGBoost, TabPFN) by an estimator and by the true AUC, and count how often the model that looks best is not the truly best one: naive CV 36.9 percent, hold-out 34.1, nested CV 23.4. Nested CV does best because it removes the tuning advantage naive CV gives LR and XGBoost, which narrows TabPFN's true lead of about 0.03. The dashed box is not an estimator; it is a baseline: if you ignore the estimates and always pick TabPFN, you are wrong only 9.9 percent, because TabPFN is truly best in about 90 percent of the runs. TabPFN vs LR: 18.5 percent wrong with naive CV against 8.2 with nested. XGBoost vs LR is near 31 to 34 percent for every estimator because their true difference is only about 0.004 AUC. Under the alternative truth the order of naive CV and hold-out flips, so do not rank those two.</aside>
