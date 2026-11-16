@@ -11,7 +11,7 @@ section.dark::before, section.dark::after { color: #AEB8C9; }
 .dark .eyebrow { color: #F0A58F; }
 .body { flex: 1; display: flex; flex-direction: row; gap: 64px; align-items: stretch; margin-top: 24px; }
 .txt { width: 600px; flex: none; align-self: center; }
-.txt li { font-size: 52px; line-height: 1.28; font-weight: 600; color: #1B2A41; margin-bottom: 34px; }
+.txt li { font-size: 46px; line-height: 1.25; font-weight: 600; color: #1B2A41; margin-bottom: 30px; }
 .txt li b { color: #B5432C; }
 .txt.blue li b { color: #25607E; }
 .vis { flex: 1; background: #FFFFFF; border: 2px solid #D8D2C0; border-radius: 32px; padding: 48px 52px; display: flex; flex-direction: column; justify-content: center; gap: 28px; }
