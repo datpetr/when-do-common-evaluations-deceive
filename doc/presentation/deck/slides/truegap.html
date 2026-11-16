@@ -1,15 +1,15 @@
 <section id="truegap">
 <p class="eyebrow">RQ1 · GAP SIZE</p>
-<h2>Estimates run pessimistic</h2>
+<h2>Estimates are below the true value</h2>
 <div class="stage">
-<p class="hint">Mean AUC gap (observed − true)</p>
-<table class="fragment tbl">
+<p class="fragment hint" data-fragment-index="1">Mean AUC gap (observed − true)</p>
+<table class="fragment tbl" data-fragment-index="1">
 <tr><th style="width:25%;">Model</th><th style="width:25%;">Naive CV</th><th style="width:25%;">Nested CV</th><th style="width:25%;">Hold-out</th></tr>
 <tr><td>LR</td><td>−0.010</td><td>−0.025</td><td>−0.011</td></tr>
 <tr><td>XGBoost</td><td>−0.004</td><td>−0.019</td><td>−0.016</td></tr>
 <tr><td>TabPFN</td><td>−0.014</td><td>−0.014</td><td>−0.008</td></tr>
 </table>
-<p class="fragment cap">1–3 AUC points low · TabPFN truly best (0.832)</p>
+<p class="fragment cap" data-fragment-index="2">1–3 AUC points below the true AUC · TabPFN truly best (0.832)</p>
 </div>
-<aside>About 2 minutes. Gap is observed minus true, averaged over 8,220 replications. All nine mean gaps lie between −0.004 and −0.025, so evaluations are on average pessimistic by one to three AUC points; nested CV is the most pessimistic for LR and XGBoost. Pessimism shrinks as n and the positive rate grow, and noise columns deepen it (about twice as much for the hold-out). TabPFN has the highest true AUC: 0.832 against 0.806 XGBoost and 0.803 LR, best in 90 percent of replications, and flat in the number of noise columns, while LR falls from 0.822 to 0.772 with 200 noise columns. Caveat: these are grid averages; the next slide shows the conditions.</aside>
+<aside>About 2 minutes. Gap is observed minus true, averaged over 8,220 replications. All nine mean gaps lie between −0.004 and −0.025, so estimates are on average one to three AUC points below the true value; nested CV is the furthest below for LR and XGBoost. Pessimism shrinks as n and the positive rate grow, and noise columns deepen it (about twice as much for the hold-out). TabPFN has the highest true AUC: 0.832 against 0.806 XGBoost and 0.803 LR, best in 90 percent of replications, and flat in the number of noise columns, while LR falls from 0.822 to 0.772 with 200 noise columns. Caveat: these are grid averages; the next slide shows the conditions.</aside>
 </section>

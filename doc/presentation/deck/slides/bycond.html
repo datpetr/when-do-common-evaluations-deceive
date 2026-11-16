@@ -3,7 +3,7 @@
 <h2>The gap depends on the condition</h2>
 <div class="stage">
 <div class="hmwrap">
-<div class="fragment hm">
+<div class="fragment hm" data-fragment-index="1">
 <p class="h"></p><p class="h">LR · nested</p><p class="h">XGBoost · naive</p><p class="h">TabPFN · CV</p>
 <p class="rl">n=200 · 50%</p><div class="c"><p>−0.025</p></div><div class="c"><p>−0.007</p></div><div class="c"><p>−0.011</p></div>
 <p class="rl">n=200 · 5%</p><div class="c c4"><p>−0.073</p></div><div class="c co"><p>+0.025</p></div><div class="c"><p>−0.031</p></div>
@@ -12,11 +12,11 @@
 <p class="rl">n=1000 · 50%</p><div class="c"><p>−0.005</p></div><div class="c"><p>−0.002</p></div><div class="c"><p>−0.004</p></div>
 <p class="rl">n=1000 · 5%</p><div class="c"><p>−0.022</p></div><div class="c"><p>−0.007</p></div><div class="c"><p>−0.015</p></div>
 </div>
-<div class="fragment lg">
-<div class="it"><div class="k" style="background:#B5432C;"></div><p>Most pessimistic</p></div>
-<div class="it"><div class="k" style="background:#25607E;"></div><p>Only optimistic cell</p></div>
+<div class="fragment lg" data-fragment-index="1">
+<div class="it"><div class="k" style="background:#B5432C;"></div><p>Furthest below the true value</p></div>
+<div class="it"><div class="k" style="background:#25607E;"></div><p>Only cell above the true value</p></div>
 </div>
 </div>
 </div>
-<aside>About 1.5 minutes. Mean AUC gap by condition, from Table 7 of the paper. Pessimism is concentrated where data are scarce and positives rare: LR with nested CV is −0.073 at n = 200 and a 5% rate (red) and only −0.005 at n = 1000 and 50%. The sign is not uniform: tuned XGBoost with naive CV is +0.025 at n = 200 and 5% (blue), because the inflation from tuning on the scoring folds exceeds the pessimism of the estimator. It is the one clearly optimistic cell. Cell standard errors range from 0.0005 to 0.0063. The full table with all models and estimators is in the paper; reproduce with uv run manage.py bycond current.</aside>
+<aside>About 1.5 minutes. Mean AUC gap by condition, from Table 7 of the paper. Pessimism is concentrated where data are scarce and positives rare: LR with nested CV is −0.073 at n = 200 and a 5% rate (red) and only −0.005 at n = 1000 and 50%. The sign is not uniform: tuned XGBoost with naive CV is +0.025 at n = 200 and 5% (blue), because the rise from tuning on the scoring folds is larger than the amount by which the estimator falls below the truth. It is the one cell clearly above the true value. Cell standard errors range from 0.0005 to 0.0063. The full table with all models and estimators is in the paper; reproduce with uv run manage.py bycond current.</aside>
 </section>

@@ -2,14 +2,14 @@
 <p class="eyebrow">RQ4 · MODEL CHOICE</p>
 <h2>Picking the wrong model</h2>
 <div class="stage">
-<p class="hint">Best of three is not the truly best (%)</p>
+<p class="fragment hint" data-fragment-index="1">Best of three is not the truly best (%)</p>
 <div class="chart">
-<div class="fragment brow"><p class="blab">Naive CV</p><div class="bar" style="width:900px;"></div><p class="bval">36.9</p></div>
-<div class="fragment brow"><p class="blab">Hold-out</p><div class="bar" style="width:832px;"></div><p class="bval">34.1</p></div>
-<div class="fragment brow"><p class="blab">Nested CV</p><div class="bar b" style="width:571px;"></div><p class="bval">23.4</p></div>
-<div class="fragment brow"><p class="blab">Always TabPFN</p><div class="bar" style="width:241px;"></div><p class="bval">9.9</p></div>
+<div class="fragment brow" data-fragment-index="1"><p class="blab">Naive CV</p><div class="bar" style="width:900px;"></div><p class="bval">36.9</p></div>
+<div class="fragment brow" data-fragment-index="2"><p class="blab">Hold-out</p><div class="bar" style="width:832px;"></div><p class="bval">34.1</p></div>
+<div class="fragment brow" data-fragment-index="3"><p class="blab">Nested CV</p><div class="bar b" style="width:571px;"></div><p class="bval">23.4</p></div>
+<div class="fragment brow" data-fragment-index="4"><p class="blab">Always TabPFN</p><div class="bar" style="width:241px;"></div><p class="bval">9.9</p></div>
 </div>
-<p class="fragment cap">Nested CV picks best · XGBoost vs LR is a coin flip</p>
+<p class="fragment cap" data-fragment-index="5">Nested CV picks best · XGBoost vs LR is a coin flip</p>
 </div>
 <aside>About 1.5 minutes. This answers RQ4. In each replication we rank the three models by an estimator and by true AUC and count how often the observed winner is not the true winner: naive CV 36.9 percent, hold-out 34.1, nested CV 23.4. Nested CV does best because it removes the tuning advantage naive CV gives LR and XGBoost, which narrows TabPFN's true lead of about 0.03. TabPFN vs LR: 18.5 percent wrong with naive CV against 8.2 with nested. XGBoost vs LR is near 31 to 34 percent for every estimator because their true difference is only about 0.004 AUC. Naive CV error is 46.9 percent at a 5% rate and 30.8 at 50%. Under the alternative truth the order of naive CV and hold-out flips, so do not rank those two.</aside>
 </section>

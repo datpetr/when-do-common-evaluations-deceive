@@ -63,10 +63,10 @@ But these are averages. The next slide shows the conditions.
 
 ## 9. The gap depends on the condition (1 min)
 [click] This is the gap in six conditions. Most cells are small.
-[click] The red cell is the most pessimistic: logistic regression with nested CV, at 200 customers and 5 percent churners. The gap is **minus 0.073**. The blue cell is the only optimistic one: XGBoost with naive CV, **plus 0.025**. So the sign of the error is not always the same.
+[click] The red cell is the furthest **below** the true value: logistic regression with nested CV, at 200 customers and 5 percent churners. The gap is **minus 0.073**. The blue cell is the only one **above** the true value: XGBoost with naive CV, **plus 0.025**. So the sign of the error is not always the same.
 
 ## 10. One estimate can miss by a lot (1.5 min)
-[click] Naive CV: **31 percent** of estimates are wrong by more than 0.05 AUC, when n is 200.
+[click] Naive CV: **31 percent** of estimates are more than 0.05 AUC away from the true AUC, when n is 200. (The true AUC is the exact truth, which we know because the data are simulated.)
 [click] Nested CV: **35 percent**.
 [click] Hold-out: **51 percent**. It is the noisiest, because it tests on few customers.
 [click] With 1,000 customers it is much better: 5, 7 and 14 percent.
@@ -75,17 +75,17 @@ So the average bias is small, but one single estimate can be far from the truth.
 
 ## 11. Tuning adds about +0.015 AUC (1.5 min)
 This is RQ2.
-[click] If we tune logistic regression and score on the same folds, AUC is inflated by **0.0144**.
+[click] If we tune logistic regression and score on the same folds, AUC is higher by **0.0144** than with nested CV, which is honest about tuning.
 [click] For XGBoost it is **0.0150**.
 [click] For TabPFN it is **zero**, because there is nothing to tune.
 [click] So one setting or five settings give the same inflation. It is larger when the data are small.
 
 ## 12. PR-AUC is too optimistic (1 min)
 This is RQ3.
-[click] With 5 percent churners, hold-out PR-AUC is too high by **0.15** at n equal 200.
+[click] With 5 percent churners, hold-out PR-AUC is higher than the true PR-AUC by **0.15** at n equal 200.
 [click] By **0.05** at 500.
 [click] And by **0.03** at 1,000.
-[click] So with rare positives PR-AUC over-estimates, while ROC-AUC under-estimates. Part of the 0.15 comes from my skipping rule.
+[click] So with rare positives PR-AUC is above the true value, while ROC-AUC is below it. Part of the 0.15 comes from my skipping rule.
 
 ## 13. Picking the wrong model (1.5 min)
 This is RQ4. In each run I choose the best of three models by an estimator, and I compare with the truly best model.
@@ -102,7 +102,7 @@ This is RQ4. In each run I choose the best of three models by an estimator, and 
 [click] Differences below 0.005 are noise.
 
 ## 15. Where we stand (1.5 min)
-[click] What I found: estimates are pessimistic on average, tuning inflates scores, one estimate is noisy, and the wrong model is chosen in 23 to 37 percent of cases.
+[click] What I found: estimates are below the true value on average, tuning raises the score by about 0.015 compared with nested CV, one estimate is noisy, and the wrong model is chosen in 23 to 37 percent of cases.
 [click] Limits: simulated rules only, one data set, and the n equal 200, 5 percent cell keeps only 55 percent of samples.
 [click] And now I need your input. First: should I add the real-data check? Second: should I keep the 200, 5 percent cell? Third: what should I do first? Thank you. I am happy to take questions.
 

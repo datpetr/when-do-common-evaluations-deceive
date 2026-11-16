@@ -4,7 +4,7 @@ Deck: https://claude.ai/artifact/Qdrczf8DYDb7buQ7PrjCCc · 15 slides, about 15 m
 
 ## The 4 ideas to remember if you forget everything else
 1. **A reported score is only an estimate.** On real data the truth is unknown. In our simulation the truth is exact, so we can measure the gap = observed − true.
-2. **Naive CV chooses the setting and scores on the same data, so it is optimistic** (+0.015 AUC). Nested CV and hold-out keep the scoring data out of the choice, so they are honest. Nested is slightly pessimistic (less training data). Hold-out is noisy (small test set).
+2. **Naive CV chooses the setting and scores on the same data, so its score is about 0.015 AUC higher than nested CV's.** Nested CV and hold-out keep the scoring data out of the choice, so they are honest about tuning. Compared with the true value, all three estimates are on average below it (models train on less data than the final model). Hold-out is noisy (small test set).
 3. **One estimate on a small sample can be far off.** At n = 200, 31% / 35% / 51% of estimates (naive / nested / hold-out) miss by more than 0.05.
 4. **Nested CV picks the wrong model least often** (23% vs 37% for naive CV).
 
@@ -26,10 +26,10 @@ Deck: https://claude.ai/artifact/Qdrczf8DYDb7buQ7PrjCCc · 15 slides, about 15 m
 | 6 | 108 conditions × 80 runs | Four factors: n, noise columns, positive rate, rule shape. Same data for all models in a run. | 3×4×3×3 = 108 · 80 reps · 8,220 usable per model |
 | 7 | 3 models × 3 estimators | Tuning gradient: LR 1 setting, XGBoost 5, TabPFN 0. Naive CV, nested CV, hold-out. True score = final model on the truth pool with exact p(x). | |
 | 8 | Estimates run pessimistic | On average observed AUC is below the truth by 1–3 points. TabPFN is truly best. | gaps −0.004 to −0.025 · TabPFN 0.832, XGBoost 0.806, LR 0.803 |
-| 9 | Gap depends on the condition | Worst at small n and 5% rate. The sign flips: XGBoost naive is optimistic in one cell. | LR nested −0.073 · XGBoost naive +0.025 (n=200, 5%) |
+| 9 | Gap depends on the condition | Worst at small n and 5% rate. The sign flips: XGBoost naive is above the true value in one cell. | LR nested −0.073 · XGBoost naive +0.025 (n=200, 5%) |
 | 10 | One estimate can miss by a lot | The average bias is small, the scatter is big. Hold-out is the noisiest. | n=200: 31 / 35 / 51% · n=1000: 5 / 7 / 14% · 5% rate: 62–71% |
 | 11 | Tuning adds about +0.015 AUC | Naive minus nested isolates tuning on the scoring folds. 1 or 5 settings give the same inflation. TabPFN has none. | LR +0.0144 · XGBoost +0.0150 · TabPFN 0 |
-| 12 | PR-AUC is too optimistic | With rare positives PR-AUC over-estimates, mostly on hold-out. ROC-AUC is pessimistic. n=200 is partly inflated by our skipping rule. | hold-out at 5% rate: +0.15 / +0.05 / +0.03 |
+| 12 | PR-AUC is too optimistic | With rare positives PR-AUC is above the true value, mostly on hold-out. ROC-AUC is below it. n=200 is partly inflated by our skipping rule. | hold-out at 5% rate: +0.15 / +0.05 / +0.03 |
 | 13 | Picking the wrong model | Rank the three models by each estimator and compare with the true ranking. Nested picks best. XGBoost vs LR is a coin flip. | naive 36.9 · hold-out 34.1 · nested 23.4 · always TabPFN 9.9 (%) |
 | 14 | Same story under other truths | A fitted-LR truth and three reweighted rules give the same conclusions. | nested wrong 23% · naive 34–37% · tuning +0.015 |
 | 15 | Where we stand | Found / Limits / Your input. Ask the three questions. | |
@@ -48,6 +48,7 @@ Deck: https://claude.ai/artifact/Qdrczf8DYDb7buQ7PrjCCc · 15 slides, about 15 m
 3. What should I prioritise next?
 
 ## Terms in plain words
+- **Optimistic / pessimistic: always compared with the true value.** Gap = observed − true. Pessimistic = the estimate is **below** the truth. Optimistic = **above** it. "Naive CV is inflated" means higher than nested CV (the honest procedure), not higher than the truth.
 - **Positive rate** is the share of customers who **churned** (left). 5% means 5 out of 100 leave. The "positive" class is the one we predict.
 - **Noise columns** are extra **columns** of random numbers unrelated to churn (0, 10, 50 or 200 of them). They test whether a model can ignore junk. At n = 200 with 200 noise columns there are more columns than customers.
 - **The four design factors:** sample size n (200, 500, 1,000); noise columns (0, 10, 50, 200); positive rate (50, 25, 5%); rule shape (3). 3×4×3×3 = 108 conditions. Models and estimators are not factors; they run inside each condition.

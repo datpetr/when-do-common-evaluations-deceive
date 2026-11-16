@@ -6,7 +6,7 @@
 <div class="fragment colcard">
 <h3>Found</h3>
 <ul>
-<li>Estimates pessimistic</li>
+<li>Estimates below truth</li>
 <li>Tuning adds +0.015</li>
 <li>One estimate: noisy</li>
 <li>Wrong model: 23–37%</li>
@@ -30,5 +30,5 @@
 </div>
 </div>
 </div>
-<aside>About 1.5 minutes, then questions. Recap: estimates are on average pessimistic by one to three AUC points, tuning on the scoring folds adds about 0.015, a single estimate from a few hundred customers is often off by more than 0.05, the best model is mis-picked in a quarter to a third of cases, and PR-AUC is optimistic with few positives. Limits: results are conditional on the simulated rules and on Telco covariates; the n = 200 at 5% cell keeps about 55 percent of draws; the XGBoost part of the main results came from a second machine. Next: real-data check on Taiwan credit default, the same regression for PR-AUC, Brier and log loss, figures by condition, and an explanation of the positive hold-out error. Ask which to prioritise. Likely questions: why not a fitted truth, why 80 replications, why these three models.</aside>
+<aside>About 1.5 minutes, then questions. Recap: estimates are on average one to three AUC points below the true value, tuning on the scoring folds adds about 0.015, a single estimate from a few hundred customers is often off by more than 0.05, the best model is mis-picked in a quarter to a third of cases, and PR-AUC is above the true value with few positives. Limits: results are conditional on the simulated rules and on Telco covariates; the n = 200 at 5% cell keeps about 55 percent of draws; the XGBoost part of the main results came from a second machine. Next: real-data check on Taiwan credit default, the same regression for PR-AUC, Brier and log loss, figures by condition, and an explanation of the positive hold-out error. Ask which to prioritise. Likely questions: why not a fitted truth, why 80 replications, why these three models.</aside>
 </section>
