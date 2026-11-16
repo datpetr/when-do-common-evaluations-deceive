@@ -47,6 +47,15 @@ Deck: https://claude.ai/artifact/Qdrczf8DYDb7buQ7PrjCCc · 15 slides, about 15 m
 2. Keep or drop the n = 200, 5% cell?
 3. What should I prioritise next?
 
+## Terms in plain words
+- **Positive rate** is the share of customers who **churned** (left). 5% means 5 out of 100 leave. The "positive" class is the one we predict.
+- **Noise columns** are extra **columns** of random numbers unrelated to churn (0, 10, 50 or 200 of them). They test whether a model can ignore junk. At n = 200 with 200 noise columns there are more columns than customers.
+- **The four design factors:** sample size n (200, 500, 1,000); noise columns (0, 10, 50, 200); positive rate (50, 25, 5%); rule shape (3). 3×4×3×3 = 108 conditions. Models and estimators are not factors; they run inside each condition.
+- **Why three rules, not one:** so that no model is the "correct" one everywhere. Additive is close to LR, interaction (two facts together) is hard for LR, rules (an if-then table) is close to trees. The rule changes the gap by at most 0.003.
+- **Why the AUC ceiling is 0.85, not 1.0:** a customer's label is a coin flip with probability p(x), so it cannot be predicted perfectly even if you know p(x). The ceiling is the AUC of p(x) itself; the constant s sets it. 1.0 is unrealistic, and with a ceiling near 1 all models would be almost perfect and the estimates could not differ. 0.85 is the same in every condition, so differences between conditions do not come from signal strength. It is a design choice.
+- **Why we skip samples with fewer than 10 positives:** every one of the 5 CV folds and the 30% hold-out needs positives, otherwise AUC is undefined or meaningless. It affects only n = 200 at 5% (about 45% skipped). Side effect: the kept samples have 6.2% positives instead of 5%, so PR-AUC is slightly inflated there. Open decision.
+- **Where 26.5% churn comes from:** the share of customers with `Churn = Yes` in the real Telco data: 1,869 of 7,043. The real labels are not used in the simulation; we set our own rate (50, 25, 5%) with the constant b.
+
 ## Likely questions and short answers
 - **Why simulation?** On real data the true performance is unknown.
 - **Why 80 replications?** One replication swings AUC by about 0.05 at small n.
