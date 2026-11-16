@@ -24,13 +24,9 @@ First, the data analysis. I use the Telco customer data.
 
 ## 4. Each rule fact raises real churn (1 min)
 I will simulate churn with a rule made of five facts. Let me check that these facts are real drivers.
-[click] Customers with tenure under 12 months churn **48%**.
-[click] Month-to-month contract: **43%**.
-[click] Fiber optic: **42%**.
-[click] Charges above the median: **35%**.
-[click] No tech support: **31%**.
-[click] The average for all customers is **26.5%**. So all five facts raise churn.
-[click] Important: the real labels are not used to fit anything. The weights of the rule are my own design values.
+[click] Five facts make my churn rule, and all five raise real churn.
+[click] Here is the real churn rate for customers where the fact is true. Tenure under 12 months: **48%**. Month-to-month contract: **43%**. Fiber optic: **42%**. Charges above the median: **35%**. No tech support: **31%**. The average for all customers is **26.5%**.
+Important: the real labels are not used to fit anything. The weights of the rule are my own design values.
 
 ## 5. Real customers, simulated churn (2 min)
 This is the main idea of the method. It is called plasmode simulation.
@@ -55,7 +51,7 @@ One detail: at n equal 200 and 5 percent, many samples have fewer than 10 positi
 [click] Three estimators. **Naive CV** chooses the setting and scores the model on the same folds. **Nested CV** chooses the setting inside each fold, so the scoring data never help the choice. **Hold-out** uses one split, 70 percent to train and 30 percent to test.
 The idea in one line: if the same data choose the setting and give the score, the score is too optimistic.
 
-## 8. Estimates run pessimistic (1.5 min)
+## 8. Estimates are below the true value (1.5 min)
 Now the results, for RQ1.
 [click] This table shows the average gap in AUC. All numbers are negative. So the scores are on average **lower** than the truth, by about one to three points.
 [click] Also, TabPFN is the truly best model, with true AUC **0.832**.
@@ -75,12 +71,10 @@ So the average bias is small, but one single estimate can be far from the truth.
 
 ## 11. Tuning adds about +0.015 AUC (1.5 min)
 This is RQ2.
-[click] If we tune logistic regression and score on the same folds, AUC is higher by **0.0144** than with nested CV, which is honest about tuning.
-[click] For XGBoost it is **0.0150**.
-[click] For TabPFN it is **zero**, because there is nothing to tune.
-[click] So one setting or five settings give the same inflation. It is larger when the data are small.
+[click] Naive CV gives a **higher** score than nested CV, by about 0.015 AUC. Naive CV tunes and scores on the same folds. Nested CV does not.
+[click] Here is the difference. For logistic regression **0.0144**. For XGBoost **0.0150**. For TabPFN **zero**, because there is nothing to tune. So one setting or five settings give the same increase. It is larger when the data are small.
 
-## 12. PR-AUC is too optimistic (1 min)
+## 12. PR-AUC is above the true value (1 min)
 This is RQ3.
 [click] With 5 percent churners, hold-out PR-AUC is higher than the true PR-AUC by **0.15** at n equal 200.
 [click] By **0.05** at 500.
@@ -88,12 +82,10 @@ This is RQ3.
 [click] So with rare positives PR-AUC is above the true value, while ROC-AUC is below it. Part of the 0.15 comes from my skipping rule.
 
 ## 13. Picking the wrong model (1.5 min)
-This is RQ4. In each run I choose the best of three models by an estimator, and I compare with the truly best model.
-[click] Naive CV is wrong **36.9 percent** of the time.
-[click] Hold-out: **34.1 percent**.
-[click] Nested CV: **23.4 percent**. It is the best estimator.
-[click] For comparison: always choosing TabPFN would be wrong only **9.9 percent**.
-[click] Nested CV wins because it does not give a bonus to tuned models. And XGBoost against logistic regression is almost a coin flip.
+This is RQ4. In each run, an estimator picks the best of the three models. I compare this pick with the truly best model.
+[click] Each estimator picks the best of three models. A pick is wrong if it is not the truly best model. Nested CV is wrong the least.
+[click] Here are the numbers. Naive CV is wrong **36.9 percent** of the time. Hold-out: **34.1 percent**. Nested CV: **23.4 percent**. The dashed box is only a baseline, not an estimator: if I ignore the estimates and always choose TabPFN, I am wrong only **9.9 percent**, because TabPFN is truly best in about 90 percent of runs.
+Nested CV wins because it does not give a bonus to tuned models. And XGBoost against logistic regression is almost a coin flip.
 
 ## 14. Same story under other truths (45 s)
 [click] I repeated the study with a fitted logistic regression as the truth, over 72 conditions.

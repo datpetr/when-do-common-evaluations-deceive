@@ -54,3 +54,11 @@ section.dark::after { color: #AEB8C9; }
 
 .fragment { opacity: 0; transform: translateY(24px); transition: opacity 0.45s ease, transform 0.45s ease; }
 .fragment.visible { opacity: 1; transform: none; }
+
+.two { display: flex; flex-direction: row; gap: 72px; align-items: center; justify-content: center; width: 100%; }
+.txt { width: 560px; flex: none; }
+.txt li { font-size: 46px; line-height: 1.5; text-align: left; font-weight: 600; color: #1B2A41; margin-bottom: 18px; }
+.txt li b { color: #B5432C; }
+.chartbox { display: flex; flex-direction: column; gap: 20px; align-items: flex-start; }
+.base { border: 3px dashed #8A93A3; border-radius: 16px; padding: 18px 28px; font-size: 32px; color: #4A5568; text-align: center; align-self: stretch; }
+.txt.blue li b { color: #25607E; }

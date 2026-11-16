@@ -2,16 +2,24 @@
 <p class="eyebrow">DATA ANALYSIS · 2 OF 2</p>
 <h2>Each rule fact raises real churn</h2>
 <div class="stage">
-<p class="fragment hint" data-fragment-index="1">Real churn rate (%) when the fact is true</p>
-<div class="chart">
-<div class="fragment brow" data-fragment-index="1"><p class="blab" style="width:380px;">Tenure &lt; 12 months</p><div class="bar r" style="width:869px;"></div><p class="bval">48.3</p></div>
-<div class="fragment brow" data-fragment-index="2"><p class="blab" style="width:380px;">Month-to-month</p><div class="bar" style="width:769px;"></div><p class="bval">42.7</p></div>
-<div class="fragment brow" data-fragment-index="3"><p class="blab" style="width:380px;">Fiber optic</p><div class="bar" style="width:754px;"></div><p class="bval">41.9</p></div>
-<div class="fragment brow" data-fragment-index="4"><p class="blab" style="width:380px;">Charges &gt; median</p><div class="bar" style="width:634px;"></div><p class="bval">35.2</p></div>
-<div class="fragment brow" data-fragment-index="5"><p class="blab" style="width:380px;">No tech support</p><div class="bar" style="width:562px;"></div><p class="bval">31.2</p></div>
-<div class="fragment brow" data-fragment-index="6"><p class="blab" style="width:380px;">All customers</p><div class="bar" style="width:477px; background:#5B6577;"></div><p class="bval">26.5</p></div>
+<div class="two">
+<ul class="txt fragment" data-fragment-index="1">
+<li>5 facts → our churn <b>rule</b></li>
+<li>All 5 raise real churn</li>
+<li>Strongest: <b>tenure &lt; 12 months</b></li>
+</ul>
+<div class="chartbox fragment" data-fragment-index="2">
+<p class="hint">Real churn rate (%) when the fact is true</p>
+<div class="chart" style="gap:16px;">
+<div class="brow"><p class="blab" style="width:330px; font-size:34px;">Tenure &lt; 12 months</p><div class="bar r" style="width:400px;"></div><p class="bval">48.3</p></div>
+<div class="brow"><p class="blab" style="width:330px; font-size:34px;">Month-to-month</p><div class="bar" style="width:354px;"></div><p class="bval">42.7</p></div>
+<div class="brow"><p class="blab" style="width:330px; font-size:34px;">Fiber optic</p><div class="bar" style="width:347px;"></div><p class="bval">41.9</p></div>
+<div class="brow"><p class="blab" style="width:330px; font-size:34px;">Charges &gt; median</p><div class="bar" style="width:291px;"></div><p class="bval">35.2</p></div>
+<div class="brow"><p class="blab" style="width:330px; font-size:34px;">No tech support</p><div class="bar" style="width:258px;"></div><p class="bval">31.2</p></div>
+<div class="brow"><p class="blab" style="width:330px; font-size:34px;">All customers</p><div class="bar" style="width:219px; background:#5B6577;"></div><p class="bval">26.5</p></div>
 </div>
-<p class="fragment cap" data-fragment-index="7">Five facts → hand-written churn rule</p>
+</div>
+</div>
 </div>
 <aside>About 1 minute. We checked how each of the five facts used in the churn rule relates to the real churn label. Every fact is associated with higher churn than the overall 26.5 percent: tenure under 12 months 48.3 percent, month-to-month contract 42.7, fiber optic 41.9, monthly charges above the median 35.2, no tech support 31.2. So the rule is built from real drivers of churn, and the covariates carry realistic structure. Important: the real labels are not used to fit anything. The weights of the rule are our own design values (1.0, 0.8, 0.5, 0.4, 0.3); the real churn is used only to stratify the pool split. Month-to-month customers churn at 42.7 percent against 6.8 percent for everyone else.</aside>
 </section>
