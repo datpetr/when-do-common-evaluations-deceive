@@ -1,6 +1,6 @@
 # Cheat sheet: 16 November 2026 (English)
 
-Deck: https://claude.ai/artifact/Qdrczf8DYDb7buQ7PrjCCc · 15 slides, about 15 minutes. Press → or space to reveal each item. If short on time, skip slides 4, 6, 9, 12 and 14.
+Deck: https://claude.ai/artifact/Qdrczf8DYDb7buQ7PrjCCc · 15 slides, about 15 minutes. Every slide has exactly 2 clicks (→ or space): 1 = text on the left, 2 = chart or table on the right. If short on time, skip slides 4, 6, 9, 12 and 14.
 
 ## The 4 ideas to remember if you forget everything else
 1. **A reported score is only an estimate.** On real data the truth is unknown. In our simulation the truth is exact, so we can measure the gap = observed − true.

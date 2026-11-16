@@ -1,15 +1,21 @@
 <section id="eda1">
 <p class="eyebrow">DATA ANALYSIS · 1 OF 2</p>
 <h2>The Telco data at a glance</h2>
-<div class="stage">
-<div class="cards">
-<div class="fragment stat sm blue"><p class="n md">7,043</p><p class="t">customers</p></div>
-<div class="fragment stat sm blue"><p class="n md">19</p><p class="t">predictors</p><p class="s">3 numeric · 16 categorical</p></div>
-<div class="fragment stat sm hi"><p class="n md">26.5%</p><p class="t">real churn</p><p class="s">imbalanced</p></div>
-<div class="fragment stat sm ink"><p class="n md">11</p><p class="t">blank values</p><p class="s">TotalCharges, tenure 0 → set to 0</p></div>
+<div class="body">
+<ul class="txt fragment" data-fragment-index="1">
+<li>Real customers are the <b>inputs</b></li>
+<li>Only <b>11</b> blank values, fixed</li>
+<li>Real churn is <b>imbalanced</b></li>
+</ul>
+<div class="vis fragment" data-fragment-index="2">
+<p class="ctitle">Telco customer data</p>
+<div class="sg">
+<div class="st"><p class="n">7,043</p><p class="t">customers</p></div>
+<div class="st"><p class="n">19</p><p class="t">predictors</p><p class="s">3 numeric · 16 categorical</p></div>
+<div class="st hi"><p class="n">26.5%</p><p class="t">real churn</p><p class="s">1,869 of 7,043 left</p></div>
+<div class="st"><p class="n">11</p><p class="t">blank values</p><p class="s">TotalCharges, tenure 0 → set to 0</p></div>
 </div>
-<p class="fragment cap">No other missing values · tenure and charges not skewed</p>
-<p class="fragment hint">Cleaned once: ID dropped, binary columns coded 0/1 → 23 numeric columns</p>
+</div>
 </div>
 <aside>About 1 minute. This is the preliminary data analysis of the covariates. The Telco table has 7,043 customers and 19 predictors: 3 numeric (tenure, monthly charges, total charges) and 16 categorical. The only missing values are 11 blank TotalCharges, all for customers with tenure 0, so they were set to 0. Real churn is 26.5 percent, so the real data are already imbalanced, which is why the study varies the positive rate (50, 25, 5 percent). Tenure (skew 0.24) and monthly charges (skew −0.22) are not skewed, so no transformation is needed for them. TotalCharges is strongly correlated with tenure (0.83). For LR only, TotalCharges gets a cube root and the columns are standardized inside the training folds. After encoding there are 23 numeric columns. 22 rows duplicate another row apart from the ID; they were not removed.</aside>
 </section>

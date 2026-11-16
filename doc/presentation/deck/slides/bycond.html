@@ -1,10 +1,17 @@
 <section id="bycond">
 <p class="eyebrow">RQ1 · GAP SIZE</p>
 <h2>The gap depends on the condition</h2>
-<div class="stage">
+<div class="body">
+<ul class="txt fragment" data-fragment-index="1">
+<li>Worst: small n, <b>5%</b> rate</li>
+<li>LR nested: <b>−0.073</b></li>
+<li>XGBoost naive: <b>+0.025</b></li>
+</ul>
+<div class="vis fragment" data-fragment-index="2">
+<p class="ctitle">Mean AUC gap by condition</p>
 <div class="hmwrap">
-<div class="fragment hm" data-fragment-index="1">
-<p class="h"></p><p class="h">LR · nested</p><p class="h">XGBoost · naive</p><p class="h">TabPFN · CV</p>
+<div class="hm">
+<p class="h"></p><p class="h">LR nested</p><p class="h">XGB naive</p><p class="h">TabPFN CV</p>
 <p class="rl">n=200 · 50%</p><div class="c"><p>−0.025</p></div><div class="c"><p>−0.007</p></div><div class="c"><p>−0.011</p></div>
 <p class="rl">n=200 · 5%</p><div class="c c4"><p>−0.073</p></div><div class="c co"><p>+0.025</p></div><div class="c"><p>−0.031</p></div>
 <p class="rl">n=500 · 50%</p><div class="c"><p>−0.014</p></div><div class="c"><p>−0.008</p></div><div class="c"><p>−0.011</p></div>
@@ -12,9 +19,10 @@
 <p class="rl">n=1000 · 50%</p><div class="c"><p>−0.005</p></div><div class="c"><p>−0.002</p></div><div class="c"><p>−0.004</p></div>
 <p class="rl">n=1000 · 5%</p><div class="c"><p>−0.022</p></div><div class="c"><p>−0.007</p></div><div class="c"><p>−0.015</p></div>
 </div>
-<div class="fragment lg" data-fragment-index="1">
-<div class="it"><div class="k" style="background:#B5432C;"></div><p>Furthest below the true value</p></div>
-<div class="it"><div class="k" style="background:#25607E;"></div><p>Only cell above the true value</p></div>
+<div class="lg">
+<div class="it"><div class="k" style="background:#B5432C;"></div><p>Furthest below truth</p></div>
+<div class="it"><div class="k" style="background:#25607E;"></div><p>Only above truth</p></div>
+</div>
 </div>
 </div>
 </div>

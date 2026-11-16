@@ -1,13 +1,21 @@
 <section id="robust">
 <p class="eyebrow">ROBUSTNESS</p>
 <h2>Same story under other truths</h2>
-<div class="stage">
-<div class="cards">
-<div class="fragment stat blue"><x-icon name="Check" style="width:96px; height:96px; color:#25607E;"></x-icon><p class="t">Fitted-LR truth</p><p class="s">72 conditions</p></div>
-<div class="fragment stat blue"><x-icon name="Check" style="width:96px; height:96px; color:#25607E;"></x-icon><p class="t">3 reweighted rules</p><p class="s">24 conditions</p></div>
+<div class="body">
+<ul class="txt fragment" data-fragment-index="1">
+<li>Fitted-LR truth: <b>same</b></li>
+<li>3 reweighted rules: <b>same</b></li>
+<li>Differences &lt; 0.005 = noise</li>
+</ul>
+<div class="vis fragment" data-fragment-index="2">
+<p class="ctitle">Repeated with</p>
+<table class="tbl">
+<tr><th style="width:48%;">Check</th><th style="width:26%;">Conditions</th><th style="width:26%;">Findings</th></tr>
+<tr><td>Fitted-LR truth</td><td>72</td><td>same</td></tr>
+<tr><td>3 reweighted rules</td><td>24</td><td>same</td></tr>
+</table>
+<p class="note">Nested CV wrong 23% · naive 34–37% · tuning +0.015</p>
 </div>
-<p class="fragment cap">Nested CV wrong 23% · naive 34–37% · tuning +0.015</p>
-<p class="fragment hint">Differences under 0.005 = noise</p>
 </div>
 <aside>About 1 minute. Alternative truth: the churn probability is a logistic regression fitted to the Telco labels (linear and curved versions, 72 conditions, 5,464 usable replications per model). Main findings unchanged: gaps −0.004 to −0.027, tuning +0.015 and +0.017, nested CV wrong 23.2 percent, naive 33.8, hold-out 36.5. LR is truly best in 11.7 percent instead of 2.9, as expected since the truth is itself a logistic regression. Alternative weights: three variants (equal, reversed, sparse) on 24 conditions and seeds 0 to 39; TabPFN truly best in 82 to 86 percent, tuning effect +0.015 to +0.019. Caveat: this check is small, so only differences above about 0.005 mean anything.</aside>
 </section>

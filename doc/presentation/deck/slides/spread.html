@@ -1,15 +1,21 @@
 <section id="spread">
 <p class="eyebrow">RQ1 · GAP SIZE</p>
 <h2>One estimate can miss by a lot</h2>
-<div class="stage">
-<p class="fragment hint" data-fragment-index="1">Share of AUC estimates more than 0.05 away from the true AUC, n = 200</p>
-<div class="cards">
-<div class="fragment stat" data-fragment-index="1"><p class="n">31%</p><p class="t">Naive CV</p></div>
-<div class="fragment stat" data-fragment-index="2"><p class="n">35%</p><p class="t">Nested CV</p></div>
-<div class="fragment stat hi" data-fragment-index="3"><p class="n">51%</p><p class="t">Hold-out</p></div>
+<div class="body">
+<ul class="txt fragment" data-fragment-index="1">
+<li>Spread ≫ average bias</li>
+<li>n = 200: <b>31–51%</b> off by &gt; 0.05</li>
+<li>Hold-out is the noisiest</li>
+</ul>
+<div class="vis fragment" data-fragment-index="2">
+<p class="ctitle">Share of AUC estimates more than 0.05 away from the true AUC (%), n = 200</p>
+<div class="chart">
+<div class="brow"><p class="blab" style="width:230px;">Naive CV</p><div class="bar " style="width:286px;"></div><p class="bval">31</p></div>
+<div class="brow"><p class="blab" style="width:230px;">Nested CV</p><div class="bar " style="width:322px;"></div><p class="bval">35</p></div>
+<div class="brow"><p class="blab" style="width:230px;">Hold-out</p><div class="bar r" style="width:470px;"></div><p class="bval">51</p></div>
 </div>
-<p class="fragment cap" data-fragment-index="4">n = 1000: 5% · 7% · 14%</p>
-<p class="fragment hint" data-fragment-index="5">At a 5% positive rate and n = 200: 62–71%</p>
+<p class="note">n = 1000: 5 · 7 · 14%<br>5% positive rate, n = 200: 62–71%</p>
+</div>
 </div>
 <aside>About 1.5 minutes. The most practical result. At n = 200 the SD of the AUC gap is 0.060 for naive CV, 0.061 for nested and 0.088 for hold-out, two to seven times the mean gap. Share of estimates off by more than 0.05: 31, 35, 51 percent at n = 200; 14, 18, 29 at n = 500; 5, 7, 14 at n = 1000. It is replication noise, not a difference between conditions. Hold-out spread is 1.5 to 1.7 times that of naive CV. At a 5% rate and n = 200, 62 to 71 percent of estimates miss by more than 0.05. Message: an AUC from a few hundred customers can be off by more than the differences people claim between models.</aside>
 </section>
