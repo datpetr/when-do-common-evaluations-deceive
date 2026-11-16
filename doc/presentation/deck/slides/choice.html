@@ -2,17 +2,17 @@
 <p class="eyebrow">RQ4 · MODEL CHOICE</p>
 <h2>Picking the wrong model</h2>
 <div class="body">
-<ul class="txt blue fragment" data-fragment-index="1">
-<li>Each estimator picks the <b>best of 3</b> models</li>
-<li>Wrong = not the truly best</li>
-<li>Nested CV is wrong the <b>least</b></li>
-</ul>
+<div class="txt fragment" data-fragment-index="1">
+<div class="pt"><div class="dot"></div><p>Each estimator picks the <b>best of 3</b> models</p></div>
+<div class="pt"><div class="dot"></div><p>Wrong = not the truly best</p></div>
+<div class="pt"><div class="dot"></div><p>Nested CV is wrong the <b>least</b></p></div>
+</div>
 <div class="vis fragment" data-fragment-index="2">
 <p class="ctitle">Estimator picks the wrong model (%)</p>
 <div class="chart">
-<div class="brow"><p class="blab" style="width:230px;">Naive CV</p><div class="bar " style="width:470px;"></div><p class="bval">36.9</p></div>
-<div class="brow"><p class="blab" style="width:230px;">Hold-out</p><div class="bar " style="width:434px;"></div><p class="bval">34.1</p></div>
-<div class="brow"><p class="blab" style="width:230px;">Nested CV</p><div class="bar b" style="width:298px;"></div><p class="bval">23.4</p></div>
+<div class="brow"><p class="blab" style="width:230px;">Naive CV</p><div class="bar " style="width:420px;"></div><p class="bval">36.9</p></div>
+<div class="brow"><p class="blab" style="width:230px;">Hold-out</p><div class="bar " style="width:388px;"></div><p class="bval">34.1</p></div>
+<div class="brow"><p class="blab" style="width:230px;">Nested CV</p><div class="bar r" style="width:266px;"></div><p class="bval">23.4</p></div>
 </div>
 <p class="base">Baseline, no estimator: always pick TabPFN → wrong 9.9%</p>
 </div>

@@ -2,22 +2,20 @@
 <p class="eyebrow">METHOD · 1 OF 3</p>
 <h2>Real customers, simulated churn</h2>
 <div class="body">
-<ul class="txt fragment" data-fragment-index="1">
-<li><b>Real</b> customers</li>
-<li><b>Simulated</b> churn</li>
-<li>Exact probability p(x)</li>
-<li>Best AUC = <b>0.85</b></li>
-</ul>
-<div class="vis fragment" data-fragment-index="2">
-<p class="ctitle">Pipeline</p>
-<div class="steps">
-<div class="step"><p class="no">1</p><p class="tx">Real customers <span>7,043 Telco</span></p></div>
-<div class="step"><p class="no">2</p><p class="tx">Churn rule <span>→ exact p(x)</span></p></div>
-<div class="step"><p class="no">3</p><p class="tx">Draw n, fit models <span>3 estimators</span></p></div>
-<div class="step hi"><p class="no">4</p><p class="tx">Score on truth pool <span>gap = obs − true</span></p></div>
+<div class="txt fragment" data-fragment-index="1">
+<div class="pt"><div class="dot"></div><p><b>Real</b> customers</p></div>
+<div class="pt"><div class="dot"></div><p><b>Simulated</b> churn</p></div>
+<div class="pt"><div class="dot"></div><p>Exact probability p(x)</p></div>
+<div class="pt"><div class="dot"></div><p>Best AUC = <b>0.85</b></p></div>
 </div>
-<img src="/_blob/897c3373769ca57fbf19c144dc7d4166" alt="p of x equals one over one plus e to the minus (s times score of x plus b); y is Bernoulli of p of x" width="1100" height="109" style="width:820px; height:81px; object-fit:contain; margin-top:10px;">
-<p class="note">score = sum of 5 points · s sets AUC 0.85 · b sets the rate</p>
+<div class="vis fragment" data-fragment-index="2">
+<p class="ctitle">Churn probability and label</p>
+<img src="/_blob/3c043cf90c70f5ebd3bd54ca8a097934" alt="p of x equals one over one plus e to the minus (s times score of x plus b); y is Bernoulli of p of x" width="820" height="314" style="width:900px; height:345px; object-fit:contain; align-self:center;">
+<div class="boxes">
+<div class="bx"><p class="k">score</p><p class="v">sum of 5 facts</p></div>
+<div class="bx hi"><p class="k">s</p><p class="v">sets best AUC 0.85</p></div>
+<div class="bx"><p class="k">b</p><p class="v">sets churn rate</p></div>
+</div>
 </div>
 </div>
 <aside>About 2 minutes. Real Telco customers are the covariates (7,043 customers, 19 predictors), so correlations and data types are realistic; this is plasmode simulation (Stolte et al. 2025). One split: training pool 70 percent, truth pool 30 percent. Churn comes from a hand-written rule of five facts (month-to-month contract, tenure under 12 months, fiber optic, no tech support, high charges) through a logistic function, which gives the exact p(x). Strength is tuned so the best possible AUC is 0.85 in every cell. True performance is the exact expectation under p(x) on the truth pool, no label noise. Why not a fitted LR as truth: LR would be the correct model by construction; kept as a robustness check.</aside>
