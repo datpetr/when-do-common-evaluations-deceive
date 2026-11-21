@@ -9,7 +9,8 @@ n_noise = [0, 10, 50, 200]        # irrelevant N(0,1) columns appended to X
 reps = 80                         # replications per condition, seeds 0..reps-1
 truth_frac = 0.3                  # share of the Telco customers reserved as the truth pool; training samples never touch them
 pool_seed = 0                     # seed of that one-off split, the same for every condition and model
-min_pos = 10                      # skip a replication with fewer positives than this
+min_pos = 10                      # a sample needs at least this many positives (5-fold CV needs about 2 per fold)
+max_skip = 0.01                   # if a random draw would fall below min_pos in more than this share of the draws, fix the number of positives at its expected value instead of skipping (only n=200 at 5% qualifies)
 
 [truth]                           # churn rule: score from five real columns -> probability. All weights are our own choice, nothing is fitted.
 ceiling_auc = 0.85                # all weights are rescaled together until the best possible AUC (that of the true p) equals this

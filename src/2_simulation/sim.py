@@ -5,6 +5,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 from scipy.special import expit
+from scipy.stats import binom
 from sklearn.metrics import roc_auc_score
 from sklearn.model_selection import train_test_split
 
@@ -84,13 +85,37 @@ class Generator:
         noise = pd.DataFrame(rng.standard_normal((len(X), n_noise)), columns=[f"noise{i}" for i in range(n_noise)])
         return pd.concat([X, noise], axis=1)
 
-    def draw(self, n, n_noise=0, rng=None, replace=True):
-        """Training sample: X (Telco cols + noise cols), y, true p(x), from the training pool. replace=False gives distinct customers."""
+    def expected_positives(self, n):
+        """Expected number of positives in a sample of n customers drawn from the training pool."""
+        return n * self.p(self.X.iloc[self.train_idx]).mean()
+
+    def fixed_count(self, n, min_pos, max_skip):
+        """The number of positives to fix in every sample of n customers, or None when the count can stay random.
+
+        A natural draw has a random count. If it would fall below min_pos (too few for the cross-validation) in more than max_skip of the draws,
+        skipping them would push the average sample rate above the target, so the count is fixed at its expected value instead.
+        The count is a sum of independent Bernoulli(p) terms; a binomial with the same mean is used for the probability of falling below min_pos."""
+        mu = self.expected_positives(n)
+        if binom.cdf(min_pos - 1, n, mu / n) <= max_skip:
+            return None
+        k = int(round(mu))
+        assert k >= min_pos, f"expected count {mu:.1f} is below min_pos {min_pos}: no fixed count can meet the floor"
+        return k
+
+    def draw(self, n, n_noise=0, rng=None, replace=True, n_pos=None, max_tries=100_000):
+        """Training sample: X (Telco cols + noise cols), y, true p(x), from the training pool. replace=False gives distinct customers.
+
+        n_pos fixes the number of positives: the draw is repeated on the same random stream until y.sum() == n_pos. This samples the natural
+        distribution given that count, with no rejection bias. The first attempt is the plain draw, so a seed whose plain draw already has
+        n_pos positives returns exactly the sample it returned before this option existed."""
         rng = rng or self.rng
-        X = self.X.iloc[rng.choice(self.train_idx, n, replace=replace)].reset_index(drop=True)
-        p = self.p(X)
-        y = (rng.random(n) < p).astype(int)
-        return self._noise(X, n_noise, rng), y, p
+        for _ in range(1 if n_pos is None else max_tries):
+            X = self.X.iloc[rng.choice(self.train_idx, n, replace=replace)].reset_index(drop=True)
+            p = self.p(X)
+            y = (rng.random(n) < p).astype(int)
+            if n_pos is None or y.sum() == n_pos:
+                return self._noise(X, n_noise, rng), y, p
+        raise RuntimeError(f"no sample with exactly {n_pos} positives in {max_tries} draws (n={n}, mean count {self.expected_positives(n):.1f})")
 
     def truth(self, n_noise=0, rng=None):
         """Every held-out customer once: X (+ noise cols) and the exact p(x)."""

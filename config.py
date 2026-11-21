@@ -19,6 +19,7 @@ class Design:
     truth_frac: float
     pool_seed: int
     min_pos: int
+    max_skip: float = 0.01  # default keeps older config.toml files loading
 
 
 @dataclass(frozen=True)

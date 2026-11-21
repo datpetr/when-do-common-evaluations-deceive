@@ -68,9 +68,13 @@ def mean_true(on_truth, truth, thr):
 
 
 def run_one(gen, n, n_noise, seed, truth, names=None, same_size=False):
-    """Returns one row per (model, estimator, metric) with the value; None if too few positives. same_size also scores the models each estimator trained."""
+    """Returns one row per (model, estimator, metric) with the value; None if too few positives. same_size also scores the models each estimator trained.
+
+    The number of positives is random, except where a random draw would often fall below MIN_POS (n=200 at 5%): there it is fixed at its
+    expected value (gen.fixed_count), so no draw is skipped and the average sample rate stays on target."""
     rng = np.random.default_rng(seed)
-    X, y, _ = gen.draw(n, n_noise, rng=rng, replace=False)
+    k = gen.fixed_count(n, MIN_POS, CFG.design.max_skip)
+    X, y, _ = gen.draw(n, n_noise, rng=rng, replace=False, n_pos=k)
     if y.sum() < MIN_POS:
         return None
     thr = y.mean()  # ponytail: fixed threshold = training prevalence for F1/acc; tune in the inner CV if F1 matters
