@@ -52,7 +52,7 @@ A score from five real columns:
 - positive rate: 50%, 25%, 5%
 - rule: additive, interaction, rules
 - 3 × 4 × 3 × 3 = **108 conditions**, each repeated **80 times** (seeds 0 to 79). One replication = one fresh random sample of n customers, their labels, and a run of all models and estimators.
-- Replications with fewer than 10 positives are skipped. This only happens at n = 200 and a 5% rate (mean 10.1 positives, SD 3.1), about 45% of draws. The kept samples have a positive rate of about 6.2% instead of 5%. After this rule, **8,220 of 8,640** planned replications remain per model.
+- The number of positives is random, except at n = 200 and a 5% rate (mean about 10, SD about 3), where 45% of draws would fall below the 10 that five-fold CV needs. Skipping them would keep samples with 12.4 positives on average (6.2%), selected by their outcome. There the number is fixed at 10 by redrawing, and the cell was re-run. All **8,640** planned replications are available per model.
 - In one replication all models see the same data, the same folds and the same hold-out split, so model comparisons are paired.
 
 ---
@@ -116,27 +116,27 @@ All use 5 stratified folds. For both CV estimators, the out-of-fold predictions 
 ## 7. What we found
 
 ### 7.1 True performance
-- TabPFN 0.832, XGBoost 0.806, LR 0.803 (ceiling 0.85). TabPFN is the truly best of the three in 90% of replications.
-- TabPFN is flat in the number of noise columns (0.832 → 0.831). LR falls 0.822 → 0.772, XGBoost 0.822 → 0.793.
+- TabPFN 0.828, XGBoost 0.800, LR 0.798 (ceiling 0.85). TabPFN is the truly best of the three in 89% of replications.
+- TabPFN is flat in the number of noise columns (0.829 → 0.824). LR falls 0.819 → 0.765, XGBoost 0.818 → 0.784.
 
 ### 7.2 Bias (mean AUC gap)
 | | Naive CV | Nested CV | Hold-out |
 |---|---|---|---|
-| LR | −0.010 | −0.025 | −0.011 |
-| XGBoost | −0.004 | −0.019 | −0.016 |
-| TabPFN | −0.014 | −0.014 | −0.008 |
+| LR | −0.008 | −0.026 | −0.013 |
+| XGBoost | −0.003 | −0.021 | −0.016 |
+| TabPFN | −0.017 | −0.017 | −0.011 |
 - Always negative on average: estimates are pessimistic by 1 to 3 AUC points. Nested CV is most pessimistic for LR and XGBoost.
-- Gaps shrink with larger n and higher rate. Noise columns deepen them (about twice as much for the hold-out). The rule changes them by at most 0.003.
+- Gaps shrink with larger n and higher rate. Noise columns deepen them (about two and a half times as much for the hold-out). The rule changes them by at most 0.002.
 
 ### 7.3 By condition (new Table 7)
-- LR nested CV: −0.073 at n = 200, 5%; −0.005 at n = 1000, 50%.
+- LR nested CV: −0.063 at n = 200, 5%; −0.005 at n = 1000, 50%.
 - At n = 1000 all 27 gaps are between −0.001 and −0.026.
-- **XGBoost naive CV is +0.025 at n = 200, 5%**: the one clearly optimistic cell. Tuning inflation exceeds the estimator's pessimism there.
+- **XGBoost naive CV is +0.014 at n = 200, 5%**: the one clearly optimistic cell. Tuning inflation exceeds the estimator's pessimism there.
 
 ### 7.4 Tuning effect (RQ2)
-- Naive − nested: LR +0.0144, XGBoost +0.0150, TabPFN 0. One tuned setting and five give almost the same inflation.
-- Larger at small n (LR +0.023 at n = 200, +0.0075 at n = 1000) and at low rates.
-- It cancels part of the CV pessimism, so naive CV looks almost unbiased for XGBoost (−0.0035) while nested looks pessimistic (−0.0186).
+- Naive − nested: LR +0.0181, XGBoost +0.0172, TabPFN 0. One tuned setting and five give almost the same inflation.
+- Larger at small n (LR +0.033 at n = 200, +0.0075 at n = 1000) and at low rates.
+- It cancels part of the CV pessimism, so naive CV looks almost unbiased for XGBoost (−0.0033) while nested looks pessimistic (−0.0205).
 
 ### 7.5 Training size vs estimator error (same-size experiment)
 - Training-size effect is small: −0.004 to −0.014 AUC. It explains only about 40% of the naive-CV gap for LR and TabPFN.
@@ -144,30 +144,30 @@ All use 5 stratified folds. For both CV estimators, the out-of-fold predictions 
 - The hold-out's near-zero gap is a **cancellation** of a negative size effect and a positive error (+0.008 LR, +0.012 XGBoost, +0.009 TabPFN; +0.022 at n = 200). *We have no tested explanation for that positive error.*
 
 ### 7.6 Spread of one estimate
-- n = 200: SD of the AUC gap 0.060 (naive), 0.061 (nested), 0.088 (hold-out). Share off by more than 0.05: **31%, 35%, 51%**.
+- n = 200: SD of the AUC gap 0.072 (naive), 0.074 (nested), 0.102 (hold-out). Share off by more than 0.05: **36%, 40%, 56%**.
 - n = 500: 14%, 18%, 29%. n = 1000: 5%, 7%, 14%.
-- At a 5% rate and n = 200: 62 to 71% miss by more than 0.05.
+- At a 5% rate and n = 200: 62 to 75% miss by more than 0.05.
 - Hold-out spread is 1.5 to 1.7 times that of naive CV. It is replication noise, not a difference between conditions.
 
 ### 7.7 Wrong model choice (RQ4)
-- Best of three is not the true best: **naive CV 36.9%, hold-out 34.1%, nested CV 23.4%**. Always choosing TabPFN would be wrong 9.9%.
+- Best of three is not the true best: **naive CV 38.9%, hold-out 35.7%, nested CV 25.3%**. Always choosing TabPFN would be wrong 10.9%.
 - Nested CV wins because it removes the tuning advantage that naive CV gives LR and XGBoost, which narrows TabPFN's true lead (about 0.03).
-- TabPFN vs LR: 18.5% (naive) vs 8.2% (nested). XGBoost vs LR: about 31 to 34% for every estimator, a coin flip, because their true difference is only about 0.004.
+- TabPFN vs LR: 20.7% (naive) vs 10.1% (nested). XGBoost vs LR: about 31 to 35% for every estimator, a coin flip, because their true difference is only about 0.001.
 
 ### 7.8 PR-AUC and other metrics (RQ3)
-- PR-AUC hold-out gap is positive for all models (+0.022 to +0.029). At a 5% rate: +0.151 (n = 200), +0.049 (n = 500), +0.032 (n = 1000). Naive CV: +0.068, +0.011, +0.006.
-- Part of the n = 200 value comes from the skipping rule (kept rate 6.2%, and PR-AUC rises with prevalence), but at n = 500 and 1000 the prevalence is unbiased and the hold-out is still optimistic.
+- PR-AUC hold-out gap is positive for all models (+0.023 to +0.029). At a 5% rate: +0.100 (n = 200), +0.049 (n = 500), +0.032 (n = 1000). Naive CV: +0.036, +0.011, +0.006.
+- Every sample has a 5.0% positive rate (n = 200: count fixed at 10). An earlier skipping rule kept samples with 6.2% positives and gave +0.151, because PR-AUC rises with prevalence. The hold-out is optimistic at all three sizes.
 - Brier and log loss behave like ROC-AUC (observed worse than true). F1 and accuracy gaps are below 0.013.
 
 ### 7.9 Robustness
-- Fitted-LR truth: same findings (gaps −0.004 to −0.027, tuning +0.015 / +0.017, nested wrong 23.2%, naive 33.8%, hold-out 36.5%). LR becomes truly best in 11.7% instead of 2.9%, as expected.
+- Fitted-LR truth: same findings (gaps −0.004 to −0.027, tuning +0.015 / +0.017, nested wrong 23.2%, naive 33.8%, hold-out 36.5%; main design 25.3 / 38.9 / 35.7). LR becomes truly best in 11.7% instead of 3.9%, as expected. These side runs still use the skipping rule at n = 200, 5%.
 - Reweighted rules: TabPFN truly best in 82 to 86%, tuning effect +0.015 to +0.019. Differences below about 0.005 are noise (the check has only 24 conditions and 40 seeds).
 
 ---
 
 ## 8. Limits to say yourself
 - Results depend on the simulated rules and on one covariate set (Telco).
-- n = 200 at 5%: about 55% of draws kept, kept rate 6.2%. Decision still open.
+- n = 200 at 5%: the number of positives is fixed at 10 (no draws skipped). Open: re-run the side checks with the fixed count, or only state it.
 - XGBoost part of the main results was run on a second machine (small differences replication by replication).
 - RQ5 (real-data check) is not in this version; Taiwan credit default is prepared.
 - No tested explanation for the positive hold-out error or for the PR-AUC hypothesis.
@@ -180,4 +180,4 @@ All use 5 stratified folds. For both CV estimators, the out-of-fold predictions 
 - *Why these models?* Tuning gradient 1 / 5 / 0; linear, trees, pretrained.
 - *Why 0.05?* A round threshold; could show 0.02 and 0.10 too.
 - *Why is nested CV pessimistic but best at choosing?* The level of an estimate and the ranking of models are different questions. An estimator that is pessimistic by a similar amount for every candidate ranks them better than one that favours tuned models.
-- *Is the +0.015 purely tuning?* Naive − nested also differs in training size (nested models see less data), so it is a mix, mostly tuning.
+- *Is the +0.018 purely tuning?* Naive − nested also differs in training size (nested models see less data), so it is a mix, mostly tuning.

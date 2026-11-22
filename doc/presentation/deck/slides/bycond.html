@@ -13,7 +13,7 @@
 <div class="hm">
 <p class="h"></p><p class="h">LR nested</p><p class="h">XGB naive</p><p class="h">TabPFN</p>
 <p class="rl">n=200, 50%</p><div class="c"><p>−0.025</p></div><div class="c"><p>−0.007</p></div><div class="c"><p>−0.011</p></div>
-<p class="rl">n=200, 5%</p><div class="c c4"><p>−0.073</p></div><div class="c co"><p>+0.025</p></div><div class="c"><p>−0.031</p></div>
+<p class="rl">n=200, 5%</p><div class="c c4"><p>−0.063</p></div><div class="c co"><p>+0.014</p></div><div class="c"><p>−0.046</p></div>
 <p class="rl">n=500, 50%</p><div class="c"><p>−0.014</p></div><div class="c"><p>−0.008</p></div><div class="c"><p>−0.011</p></div>
 <p class="rl">n=500, 5%</p><div class="c"><p>−0.052</p></div><div class="c"><p>−0.005</p></div><div class="c"><p>−0.030</p></div>
 <p class="rl">n=1000, 50%</p><div class="c"><p>−0.005</p></div><div class="c"><p>−0.002</p></div><div class="c"><p>−0.004</p></div>
@@ -26,5 +26,5 @@
 </div>
 </div>
 </div>
-<aside>About 1.5 minutes. Mean AUC gap by condition, from Table 7 of the paper. Pessimism is concentrated where data are scarce and positives rare: LR with nested CV is −0.073 at n = 200 and a 5% rate (red) and only −0.005 at n = 1000 and 50%. The sign is not uniform: tuned XGBoost with naive CV is +0.025 at n = 200 and 5% (blue), because the rise from tuning on the scoring folds is larger than the amount by which the estimator falls below the truth. It is the one cell clearly above the true value. Cell standard errors range from 0.0005 to 0.0063. The full table with all models and estimators is in the paper; reproduce with uv run manage.py bycond current.</aside>
+<aside>About 1.5 minutes. Mean AUC gap by condition, from Table 7 of the paper. Pessimism is concentrated where data are scarce and positives rare: LR with nested CV is −0.063 at n = 200 and a 5% rate (red) and only −0.005 at n = 1000 and 50%. The sign is not uniform: tuned XGBoost with naive CV is +0.014 at n = 200 and 5% (blue), because the rise from tuning on the scoring folds is larger than the amount by which the estimator falls below the truth. It is the one cell clearly above the true value. Cell standard errors range from 0.0005 to 0.0051; the 200 / 5% cell has exactly 10 positives per sample. The full table with all models and estimators is in the paper; reproduce with uv run manage.py bycond current.</aside>
 </section>

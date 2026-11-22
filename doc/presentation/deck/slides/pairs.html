@@ -4,17 +4,17 @@
 <div class="body">
 <ul class="txt fragment" data-fragment-index="1">
 <li>XGBoost vs LR: <b>coin flip</b></li>
-<li>True gap only <b>0.004</b></li>
+<li>True gap only <b>0.001</b></li>
 <li>Naive CV is <b>worse</b></li>
 </ul>
 <div class="vis fragment" data-fragment-index="2">
 <p class="ctitle">Nested CV picks the wrong one of two models (%)</p>
 <div class="chart">
-<div class="brow"><p class="blab" style="width:380px; font-size:34px;">TabPFN vs LR</p><div class="bar" style="width:99px;"></div><p class="bval">8.2</p></div>
-<div class="brow"><p class="blab" style="width:380px; font-size:34px;">TabPFN vs XGBoost</p><div class="bar" style="width:216px;"></div><p class="bval">17.8</p></div>
+<div class="brow"><p class="blab" style="width:380px; font-size:34px;">TabPFN vs LR</p><div class="bar" style="width:122px;"></div><p class="bval">10.1</p></div>
+<div class="brow"><p class="blab" style="width:380px; font-size:34px;">TabPFN vs XGBoost</p><div class="bar" style="width:223px;"></div><p class="bval">18.4</p></div>
 <div class="brow"><p class="blab" style="width:380px; font-size:34px;">XGBoost vs LR</p><div class="bar r" style="width:380px;"></div><p class="bval">31.4</p></div>
 </div>
 </div>
 </div>
-<aside>About 1 minute. The same question as before, but for two models at a time: in how many runs does the estimator pick the wrong one of the two? TabPFN against logistic regression: naive CV is wrong 18.5 percent of the time, nested CV only 8.2, hold-out 16.2. TabPFN against XGBoost: 26.3 for naive, 17.8 for nested, 23.9 for hold-out. XGBoost against logistic regression: about 31 percent for naive and nested and 34.4 for the hold-out, a coin flip, because their true difference is only about 0.004 AUC, small against the noise of one estimate. Nested CV helps where one model is tuned and the other is not, because it removes the tuning bonus.</aside>
+<aside>About 1 minute. The same question as before, but for two models at a time: in how many runs does the estimator pick the wrong one of the two? TabPFN against logistic regression: naive CV is wrong 20.7 percent of the time, nested CV only 10.1, hold-out 17.7. TabPFN against XGBoost: 27.7 for naive, 18.4 for nested, 25.1 for hold-out. XGBoost against logistic regression: about 31 percent for naive and nested and 34.8 for the hold-out, a coin flip, because their true difference is only about 0.001 AUC, small against the noise of one estimate. Nested CV helps where one model is tuned and the other is not, because it removes the tuning bonus.</aside>
 </section>

@@ -4,9 +4,9 @@ Deck: https://claude.ai/artifact/Qdrczf8DYDb7buQ7PrjCCc · 17 slides, about 15 m
 
 ## The 4 ideas to remember if you forget everything else
 1. **A reported score is only an estimate.** On real data the truth is unknown. In our simulation the truth is exact, so we can measure the gap = observed − true.
-2. **Naive CV chooses the setting and scores on the same data, so its score is about 0.015 AUC higher than nested CV's.** Nested CV and hold-out keep the scoring data out of the choice, so they are honest about tuning. Compared with the true value, all three estimates are on average below it (models train on less data than the final model). Hold-out is noisy (small test set).
-3. **One estimate on a small sample can be far off.** At n = 200, 31% / 35% / 51% of estimates (naive / nested / hold-out) miss by more than 0.05.
-4. **Nested CV picks the wrong model least often** (23% vs 37% for naive CV).
+2. **Naive CV chooses the setting and scores on the same data, so its score is about 0.018 AUC higher than nested CV's.** Nested CV and hold-out keep the scoring data out of the choice, so they are honest about tuning. Compared with the true value, all three estimates are on average below it (models train on less data than the final model). Hold-out is noisy (small test set).
+3. **One estimate on a small sample can be far off.** At n = 200, 36% / 40% / 56% of estimates (naive / nested / hold-out) miss by more than 0.05.
+4. **Nested CV picks the wrong model least often** (25% vs 39% for naive CV).
 
 ## Simple explanations (if you get lost)
 - **C** = the strength dial of logistic regression. Small C squeezes the weights toward zero (cautious). Large C lets them grow (flexible, can memorize noise). We try 5 values (0.001, 0.01, 0.1, 1, 10) and keep the best by 5-fold CV.
@@ -23,22 +23,22 @@ Deck: https://claude.ai/artifact/Qdrczf8DYDb7buQ7PrjCCc · 17 slides, about 15 m
 | 3 | Telco data at a glance | Real customers are the covariates. Only missing values: 11 blank TotalCharges (tenure 0), set to 0. Real churn is imbalanced. | 7,043 customers · 19 predictors (3 numeric, 16 categorical) · 26.5% churn |
 | 4 | Each rule fact raises churn | We checked the five facts of our churn rule against real churn. All raise it. The rule's weights are our own, not fitted. | tenure < 12 mo 48.3% · month-to-month 42.7% · fiber 41.9% · charges > median 35.2% · no tech support 31.2% · all 26.5% |
 | 5 | Real customers, simulated churn | Keep real customers, simulate churn from a hand-written rule, so p(x) is exact. A fitted LR as truth would favour LR. Best possible AUC = 0.85 everywhere. | 70% training pool, 30% truth pool |
-| 6 | 108 conditions × 80 runs | Four factors: n, noise columns, positive rate, rule shape. Same data for all models in a run. | 3×4×3×3 = 108 · 80 reps · 8,220 usable per model |
+| 6 | 108 conditions × 80 runs | Four factors: n, noise columns, positive rate, rule shape. Same data for all models in a run. | 3×4×3×3 = 108 · 80 reps · 8,640 per model |
 | 7 | 3 models × 3 estimators | Tuning gradient: LR 1 setting, XGBoost 5, TabPFN 0. Naive CV, nested CV, hold-out. True score = final model on the truth pool with exact p(x). | |
-| 8 | TabPFN is the truly best model | Before the gaps: how good the models really are. TabPFN is best and flat with noise columns. | true AUC: TabPFN **0.832**, XGBoost 0.806, LR 0.803 (ceiling 0.85) · best in 90% / 7% / 3% of runs |
-| 9 | Estimates are below the true value | On average observed AUC is below the truth by 1–3 points. TabPFN is truly best. | gaps −0.004 to −0.025 · TabPFN 0.832, XGBoost 0.806, LR 0.803 |
-| 10 | Gap depends on the condition | Worst at small n and 5% rate. The sign flips: XGBoost naive is above the true value in one cell. | LR nested −0.073 · XGBoost naive +0.025 (n=200, 5%) |
-| 11 | One estimate can miss by a lot | The average bias is small, the scatter is big. Hold-out is the noisiest. | n=200: 31 / 35 / 51% · n=1000: 5 / 7 / 14% · 5% rate: 62–71% |
-| 12 | Tuning adds about +0.015 AUC | Naive minus nested isolates tuning on the scoring folds. 1 or 5 settings give the same inflation. TabPFN has none. | LR +0.0144 · XGBoost +0.0150 · TabPFN 0 |
-| 13 | PR-AUC is above the true value | With rare positives PR-AUC is above the true value, mostly on hold-out. ROC-AUC is below it. n=200 is partly inflated by our skipping rule. | hold-out at 5% rate: +0.15 / +0.05 / +0.03 |
-| 14 | Picking the wrong model | Rank the three models by each estimator and compare with the true ranking. Nested picks best. XGBoost vs LR is a coin flip. | naive 36.9 · hold-out 34.1 · nested 23.4 · always TabPFN 9.9 (%) |
-| 15 | Close models are hard to tell apart | Same question for two models at a time. XGBoost vs LR is a coin flip; nested helps vs TabPFN. | wrong pair, naive / nested: TabPFN vs LR 18.5 / 8.2 · TabPFN vs XGBoost 26.3 / 17.8 · XGBoost vs LR 31.3 / 31.4 |
-| 16 | Same story under other truths | A fitted-LR truth and three reweighted rules give the same conclusions. | nested wrong 23% · naive 34–37% · tuning +0.015 |
+| 8 | TabPFN is the truly best model | Before the gaps: how good the models really are. TabPFN is best and flat with noise columns. | true AUC: TabPFN **0.828**, XGBoost 0.800, LR 0.798 (ceiling 0.85) · best in 89% / 7% / 4% of runs |
+| 9 | Estimates are below the true value | On average observed AUC is below the truth by 1–3 points. TabPFN is truly best. | gaps −0.003 to −0.026 · TabPFN 0.828, XGBoost 0.800, LR 0.798 |
+| 10 | Gap depends on the condition | Worst at small n and 5% rate. The sign flips: XGBoost naive is above the true value in one cell. | LR nested −0.063 · XGBoost naive +0.014 (n=200, 5%) |
+| 11 | One estimate can miss by a lot | The average bias is small, the scatter is big. Hold-out is the noisiest. | n=200: 36 / 40 / 56% · n=1000: 5 / 7 / 14% · 5% rate: 62–75% |
+| 12 | Tuning adds about +0.018 AUC | Naive minus nested isolates tuning on the scoring folds. 1 or 5 settings give the same inflation. TabPFN has none. | LR +0.0181 · XGBoost +0.0172 · TabPFN 0 |
+| 13 | PR-AUC is above the true value | With rare positives PR-AUC is above the true value, mostly on hold-out. ROC-AUC is below it. At 5% rate the sample has 5% positives everywhere (n=200: count fixed at 10). | hold-out at 5% rate: +0.10 / +0.05 / +0.03 |
+| 14 | Picking the wrong model | Rank the three models by each estimator and compare with the true ranking. Nested picks best. XGBoost vs LR is a coin flip. | naive 38.9 · hold-out 35.7 · nested 25.3 · always TabPFN 10.9 (%) |
+| 15 | Close models are hard to tell apart | Same question for two models at a time. XGBoost vs LR is a coin flip; nested helps vs TabPFN. | wrong pair, naive / nested: TabPFN vs LR 20.7 / 10.1 · TabPFN vs XGBoost 27.7 / 18.4 · XGBoost vs LR 30.9 / 31.4 |
+| 16 | Same story under other truths | A fitted-LR truth and three reweighted rules give the same conclusions. | nested wrong 23–25% · naive 34–39% · tuning +0.015 to +0.018 (side runs still use the skip rule at n=200, 5%) |
 | 17 | Where we stand | Found / Limits / Your input. Ask the three questions. | |
 
 ## Limits (say them before they are asked)
 - Results depend on the simulated rules and one covariate set (Telco).
-- n = 200 at 5% positives: draws with fewer than 10 positives are skipped; about 55% kept, kept rate 6.2%. Undecided.
+- n = 200 at 5% positives: the number of positives is fixed at 10 (no draws skipped). The side checks (sensitivity, same-size, alternative truth) still use the old skip rule there. Open: re-run them or only state it.
 - Real-data check (RQ5) not done; Taiwan credit default data is prepared.
 - Positive hold-out error has no tested explanation.
 - Part of the XGBoost results ran on a second machine.
@@ -46,7 +46,7 @@ Deck: https://claude.ai/artifact/Qdrczf8DYDb7buQ7PrjCCc · 17 slides, about 15 m
 
 ## Questions to ask the supervisor (slide 15)
 1. Add the real-data check (RQ5)?
-2. Keep or drop the n = 200, 5% cell?
+2. Re-run the side checks with the fixed count, or only state it?
 3. What should I prioritise next?
 
 ## Terms in plain words
@@ -55,9 +55,9 @@ Deck: https://claude.ai/artifact/Qdrczf8DYDb7buQ7PrjCCc · 17 slides, about 15 m
 - **Positive rate** is the share of customers who **churned** (left). 5% means 5 out of 100 leave. The "positive" class is the one we predict.
 - **Noise columns** are extra **columns** of random numbers unrelated to churn (0, 10, 50 or 200 of them). They test whether a model can ignore junk. At n = 200 with 200 noise columns there are more columns than customers.
 - **The four design factors:** sample size n (200, 500, 1,000); noise columns (0, 10, 50, 200); positive rate (50, 25, 5%); rule shape (3). 3×4×3×3 = 108 conditions. Models and estimators are not factors; they run inside each condition.
-- **Why three rules, not one:** so that no model is the "correct" one everywhere. Additive is close to LR, interaction (two facts together) is hard for LR, rules (an if-then table) is close to trees. The rule changes the gap by at most 0.003.
+- **Why three rules, not one:** so that no model is the "correct" one everywhere. Additive is close to LR, interaction (two facts together) is hard for LR, rules (an if-then table) is close to trees. The rule changes the gap by at most 0.002.
 - **Why the AUC ceiling is 0.85, not 1.0:** a customer's label is a coin flip with probability p(x), so it cannot be predicted perfectly even if you know p(x). The ceiling is the AUC of p(x) itself; the constant s sets it. 1.0 is unrealistic, and with a ceiling near 1 all models would be almost perfect and the estimates could not differ. 0.85 is the same in every condition, so differences between conditions do not come from signal strength. It is a design choice.
-- **Why we skip samples with fewer than 10 positives:** every one of the 5 CV folds and the 30% hold-out needs positives, otherwise AUC is undefined or meaningless. It affects only n = 200 at 5% (about 45% skipped). Side effect: the kept samples have 6.2% positives instead of 5%, so PR-AUC is slightly inflated there. Open decision.
+- **Why the number of positives is fixed at n = 200, 5%:** every one of the 5 CV folds and the 30% hold-out needs positives, so a sample needs at least 10. A random sample has about 10 on average, so 45% of draws are below. Skipping them would keep only samples with 12.4 positives on average (6.2%), selected by their outcome, which inflates PR-AUC. So the count is fixed at 10 by redrawing (only in this cell; all other cells are unchanged) and the cell was re-run.
 - **Where 26.5% churn comes from:** the share of customers with `Churn = Yes` in the real Telco data: 1,869 of 7,043. The real labels are not used in the simulation; we set our own rate (50, 25, 5%) with the constant b.
 
 ## Likely questions and short answers
@@ -67,6 +67,6 @@ Deck: https://claude.ai/artifact/Qdrczf8DYDb7buQ7PrjCCc · 17 slides, about 15 m
 - **Why these three models?** Tuning gradient 1 / 5 / 0; linear, trees, pretrained.
 - **Why 0.05?** A round threshold; the paper can show 0.02 and 0.10 too.
 - **Nested is pessimistic but best at choosing. Why?** The level of an estimate and the ranking of models are different questions. An estimator that is pessimistic by a similar amount for every model ranks them better than one that favours tuned models.
-- **Is the +0.015 purely tuning?** Mostly, but naive and nested also differ in training size.
+- **Is the +0.018 purely tuning?** Mostly, but naive and nested also differ in training size.
 - **Do you know why the hold-out error is positive?** No tested explanation yet.
 - **Don't know an answer?** "Good question. The exact number is in the paper; I will check and send it."

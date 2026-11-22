@@ -4,24 +4,24 @@
 <div class="body">
 <ul class="txt fragment" data-fragment-index="1">
 <li><b>Below</b> truth on average</li>
-<li>Tuning: <b>+0.015</b> AUC</li>
+<li>Tuning: <b>+0.018</b> AUC</li>
 <li>One estimate: <b>noisy</b></li>
-<li>Wrong model: <b>23–37%</b></li>
+<li>Wrong model: <b>25–39%</b></li>
 </ul>
 <div class="vis fragment" data-fragment-index="2">
 <p class="ctitle">Limits</p>
 <div class="tiles">
 <div class="tile"><x-icon name="Code"></x-icon><p>Simulated rules only</p></div>
 <div class="tile"><x-icon name="Database"></x-icon><p>One data set (Telco)</p></div>
-<div class="tile"><x-icon name="Warning"></x-icon><p>n=200, 5% cell</p><p class="s">55% kept</p></div>
+<div class="tile"><x-icon name="Warning"></x-icon><p>n=200, 5% cell</p><p class="s">10 positives fixed</p></div>
 </div>
 <p class="ctitle" style="margin-top:8px;">Open questions</p>
 <div class="tiles">
 <div class="tile hi"><x-icon name="Globe"></x-icon><p>Add real data?</p></div>
-<div class="tile hi"><x-icon name="Settings"></x-icon><p>Keep the 200, 5% cell?</p></div>
+<div class="tile hi"><x-icon name="Settings"></x-icon><p>Re-run side checks?</p></div>
 <div class="tile hi"><x-icon name="Star"></x-icon><p>What is the priority?</p></div>
 </div>
 </div>
 </div>
-<aside>About 1.5 minutes, then questions. Recap: estimates are on average one to three AUC points below the true value, tuning on the scoring folds adds about 0.015, a single estimate from a few hundred customers is often off by more than 0.05, the best model is mis-picked in a quarter to a third of cases, and PR-AUC is above the true value with few positives. Limits: results are conditional on the simulated rules and on Telco covariates; the n = 200 at 5% cell keeps about 55 percent of draws; the XGBoost part of the main results came from a second machine. Next: real-data check on Taiwan credit default, the same regression for PR-AUC, Brier and log loss, figures by condition, and an explanation of the positive hold-out error. Ask which to prioritise. Likely questions: why not a fitted truth, why 80 replications, why these three models.</aside>
+<aside>About 1.5 minutes, then questions. Recap: estimates are on average one to three AUC points below the true value, tuning on the scoring folds adds about 0.018, a single estimate from a few hundred customers is often off by more than 0.05, the best model is mis-picked in a quarter to 40 percent of cases, and PR-AUC is above the true value with few positives. Limits: results are conditional on the simulated rules and on Telco covariates; at n = 200 and 5% the number of positives is fixed at 10 (the cell was re-run, so no draws are skipped); the XGBoost part of the main results came from a second machine, and that cell from a third (no bias found). Next: real-data check on Taiwan credit default, the same regression for PR-AUC, Brier and log loss, figures by condition, and an explanation of the positive hold-out error. Open question: re-run the sensitivity, same-size and alternative-truth experiments with the fixed count, or only state it. Ask which to prioritise. Likely questions: why not a fitted truth, why 80 replications, why these three models.</aside>
 </section>

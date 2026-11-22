@@ -5,7 +5,7 @@
 <ul class="txt fragment" data-fragment-index="1">
 <li>All factors <b>crossed</b></li>
 <li>Same data for all models</li>
-<li>n=200, 5%: draws <b>skipped</b></li>
+<li>n=200, 5%: 10 positives <b>fixed</b></li>
 </ul>
 <div class="vis fragment" data-fragment-index="2">
 <p class="ctitle">Factors and levels</p>
@@ -16,8 +16,8 @@
 <tr><td>Positive rate</td><td>50&nbsp;&nbsp;&nbsp;25&nbsp;&nbsp;&nbsp;5%</td></tr>
 <tr><td>Churn rule</td><td>3 shapes</td></tr>
 </table>
-<p class="note">8,220 usable runs per model</p>
+<p class="note">8,640 runs per model</p>
 </div>
 </div>
-<aside>About 1 minute. Four fully crossed factors: sample size, irrelevant columns, positive rate and rule shape (additive, interaction, rules). 3 × 4 × 3 × 3 = 108 conditions, 80 replications each, seeds 0 to 79; 8,220 of 8,640 planned replications are usable per model. Within a replication every model sees identical data, folds and hold-out split. Volunteer: at n = 200 and 5% rate, draws with fewer than 10 positives are skipped (about 45 percent), so the kept rate is about 6.2 percent; that cell is still an open decision.</aside>
+<aside>About 1 minute. Four fully crossed factors: sample size, irrelevant columns, positive rate and rule shape (additive, interaction, rules). 3 × 4 × 3 × 3 = 108 conditions, 80 replications each, seeds 0 to 79; all 8,640 replications are available per model. Within a replication every model sees identical data, folds and hold-out split. Volunteer: at n = 200 and 5% rate a random sample has about 10 positives, below the 10 that five-fold CV needs in 45 percent of draws. Skipping those would select samples on their outcome (6.2 percent positives), so the count is fixed at 10 there by redrawing, and the cell was re-run.</aside>
 </section>

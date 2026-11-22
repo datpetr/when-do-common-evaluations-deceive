@@ -10,7 +10,8 @@ Status: 2026-11-07. A tick means it exists in `paper/`, in `doc/` or in the resu
 - [x] Sensitivity check on the weights of the rule: three variants, 24 conditions, seeds 0-39 (`doc/sensitivity_2026-11-03.md`)
 - [x] Robustness check against the archived fitted-LR truth (`doc/robustness_v2_2026-11-01.md`)
 - [x] Plasmode simulation is mentioned and cited (Stolte et al., 2025) in `background.md`
-- [ ] Decide the n=200, 5%-positive cell (about 55% of replications are kept, and the kept rate is about 6.2%)
+- [x] Decide the n=200, 5%-positive cell: the number of positives is fixed at 10 there (2026-11-22, `doc/fixed_count_2026-11-22.md`); the cell was re-run (`data/results/fixedcount_n200_r5_*.csv`) and `scripts/analyze.py` uses it. Paper, figures and deck updated (paper commit `c881519`)
+- [ ] The sensitivity runs, the same-size experiment and the alternative-truth archive still use the skip rule in the n=200, 5% cell: re-run them with the new code or keep the note in the paper (validity, results)
 - [x] Sensitivity and robustness results are in the paper (`results.md`, Section 4.7)
 
 ## Results
@@ -22,7 +23,7 @@ Status: 2026-11-07. A tick means it exists in `paper/`, in `doc/` or in the resu
 - [ ] Same regression for PR-AUC, Brier score and log loss
 - [ ] Paired contrasts with standard errors: nested CV against CV tuned on its own folds (done as selection optimism), CV against hold-out, model against model
 - [ ] How often the estimator picks the wrong model (RQ4), reported separately for each rule
-- [ ] Figures: gap by n and rate for each model and estimator
+- [x] Figures: gap by n for each model and estimator (`fig_gap`), share of large misses (`fig_misses`), single-estimate spread at n=200 (`fig_spread`), wrong model choice (`fig_choice`), tuning effect (`fig_tuning`)
 
 ## Real-data check (RQ5)
 - [ ] Second, independent real dataset (imbalanced binary): Taiwan credit default is prepared in `data/credit/`; keep Telco as a secondary check
@@ -64,9 +65,9 @@ Status: 2026-11-07. A tick means it exists in `paper/`, in `doc/` or in the resu
 2. **Analysis code outside the repository.** The tables of `sensitivity_2026-11-03.md` came from an ad-hoc script that is not in `scripts/`.
    - [x] The spread tables are now reproducible (`uv run manage.py spread current`), and the manifest too.
    - [ ] Add a `sensitivity` mode to `scripts/analyze.py`, so the tables of `sensitivity_2026-11-03.md` can be reproduced with `uv run manage.py analyze ...`.
-3. **The sign of the AUC gap depends on the conditions.** Tuned XGBoost with naive CV is slightly pessimistic over the full grid (-0.0035) but slightly optimistic at n = 200, at a 5% rate and on the small-n, low-rate subset (+0.002 to +0.007).
+3. **The sign of the AUC gap depends on the conditions.** Tuned XGBoost with naive CV is slightly pessimistic over the full grid (-0.0033) but slightly optimistic at n = 200, at a 5% rate and on the small-n, low-rate subset (+0.002 to +0.007).
    - [ ] Check the same breakdown for the archived `_v2` results.
-   - [x] Report AUC gaps by condition (n, rate), not only as grid averages, in the paper (2026-11-15: `results.md` table `tbl:bycond`, `uv run manage.py bycond current`; XGBoost naive CV is +0.025 at n = 200, 5% rate).
+   - [x] Report AUC gaps by condition (n, rate), not only as grid averages, in the paper (2026-11-15: `results.md` table `tbl:bycond`, `uv run manage.py bycond current`; XGBoost naive CV is +0.025 at n = 200, 5% rate; +0.014 after the 2026-11-22 re-run with the fixed count).
 4. **Hypotheses not tested yet** (marked "not tested" in `results_review_2026-10-25.md`):
    - [ ] CV is more pessimistic than the hold-out because pooled out-of-fold predictions mix five fold models (needs per-fold AUCs, which are not stored). Partly answered by the same-size experiment: the size effect is only 0.004 to 0.009 for CV, so the rest is estimator error, cause still untested.
    - [ ] Hold-out PR-AUC is optimistic because average precision on very few positives is biased upwards.

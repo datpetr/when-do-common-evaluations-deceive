@@ -11,18 +11,18 @@
 <div style="display:flex; flex-direction:column; gap:18px;">
 <p class="ctitle" style="font-size:38px;">Estimator picks the wrong model (%)</p>
 <div class="chart" style="gap:20px;">
-<div class="brow"><p class="blab" style="width:260px; font-size:40px;">Naive CV</p><div class="bar sm " style="width:420px;"></div><p class="bval" style="font-size:42px;">36.9</p></div>
-<div class="brow"><p class="blab" style="width:260px; font-size:40px;">Hold-out</p><div class="bar sm " style="width:388px;"></div><p class="bval" style="font-size:42px;">34.1</p></div>
-<div class="brow"><p class="blab" style="width:260px; font-size:40px;">Nested CV</p><div class="bar sm r" style="width:266px;"></div><p class="bval" style="font-size:42px;">23.4</p></div>
+<div class="brow"><p class="blab" style="width:260px; font-size:40px;">Naive CV</p><div class="bar sm " style="width:420px;"></div><p class="bval" style="font-size:42px;">38.9</p></div>
+<div class="brow"><p class="blab" style="width:260px; font-size:40px;">Hold-out</p><div class="bar sm " style="width:385px;"></div><p class="bval" style="font-size:42px;">35.7</p></div>
+<div class="brow"><p class="blab" style="width:260px; font-size:40px;">Nested CV</p><div class="bar sm r" style="width:273px;"></div><p class="bval" style="font-size:42px;">25.3</p></div>
 </div>
 <p class="ctitle" style="font-size:38px; margin-top:14px;">Truly best model (% of runs)</p>
 <div class="chart" style="gap:20px;">
-<div class="brow"><p class="blab" style="width:260px; font-size:40px;">TabPFN</p><div class="bar sm r" style="width:420px;"></div><p class="bval" style="font-size:42px;">90.1</p></div>
+<div class="brow"><p class="blab" style="width:260px; font-size:40px;">TabPFN</p><div class="bar sm r" style="width:415px;"></div><p class="bval" style="font-size:42px;">89.1</p></div>
 <div class="brow"><p class="blab" style="width:260px; font-size:40px;">XGBoost</p><div class="bar sm " style="width:33px;"></div><p class="bval" style="font-size:42px;">7.0</p></div>
-<div class="brow"><p class="blab" style="width:260px; font-size:40px;">LR</p><div class="bar sm " style="width:14px;"></div><p class="bval" style="font-size:42px;">2.9</p></div>
+<div class="brow"><p class="blab" style="width:260px; font-size:40px;">LR</p><div class="bar sm " style="width:18px;"></div><p class="bval" style="font-size:42px;">3.9</p></div>
 </div>
 </div>
 </div>
 </div>
-<aside>About 1.5 minutes. This answers RQ4. In each replication we rank the three models (LR, XGBoost, TabPFN) by an estimator and by the true AUC, and count how often the model that looks best is not the truly best one: naive CV 36.9 percent, hold-out 34.1, nested CV 23.4. Nested CV does best because it removes the tuning advantage naive CV gives LR and XGBoost, which narrows TabPFN's true lead of about 0.03. The second chart shows the truly best model: TabPFN in 90.1 percent of the runs, XGBoost in 7.0 and LR in 2.9. So if you ignore the estimates and always pick TabPFN, you are wrong only 9.9 percent. TabPFN vs LR: 18.5 percent wrong with naive CV against 8.2 with nested. XGBoost vs LR is near 31 to 34 percent for every estimator because their true difference is only about 0.004 AUC. Under the alternative truth the order of naive CV and hold-out flips, so do not rank those two.</aside>
+<aside>About 1.5 minutes. This answers RQ4. In each replication we rank the three models (LR, XGBoost, TabPFN) by an estimator and by the true AUC, and count how often the model that looks best is not the truly best one: naive CV 38.9 percent, hold-out 35.7, nested CV 25.3. Nested CV does best because it removes the tuning advantage naive CV gives LR and XGBoost, which narrows TabPFN's true lead of about 0.03. The second chart shows the truly best model: TabPFN in 89.1 percent of the runs, XGBoost in 7.0 and LR in 3.9. So if you ignore the estimates and always pick TabPFN, you are wrong only 10.9 percent. TabPFN vs LR: 20.7 percent wrong with naive CV against 10.1 with nested. XGBoost vs LR is near 31 to 35 percent for every estimator because their true difference is only about 0.001 AUC. Under the alternative truth the order of naive CV and hold-out flips, so do not rank those two.</aside>
 </section>

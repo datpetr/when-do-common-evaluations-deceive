@@ -9,18 +9,18 @@
 <div class="vis fragment" data-fragment-index="2">
 <p class="ctitle">True AUC (bars start at 0.5 = random guessing)</p>
 <div class="chart" style="gap:18px;">
-<div class="brow"><p class="blab" style="width:262px;">LR</p><div class="bar sm" style="width:364px;"></div><p class="bval">0.803</p></div>
-<div class="brow"><p class="blab" style="width:262px;">XGBoost</p><div class="bar sm" style="width:367px;"></div><p class="bval">0.806</p></div>
-<div class="brow"><p class="blab" style="width:262px;">TabPFN</p><div class="bar sm y" style="width:398px;"></div><p class="bval">0.832</p></div>
+<div class="brow"><p class="blab" style="width:262px;">LR</p><div class="bar sm" style="width:358px;"></div><p class="bval">0.798</p></div>
+<div class="brow"><p class="blab" style="width:262px;">XGBoost</p><div class="bar sm" style="width:360px;"></div><p class="bval">0.800</p></div>
+<div class="brow"><p class="blab" style="width:262px;">TabPFN</p><div class="bar sm y" style="width:394px;"></div><p class="bval">0.828</p></div>
 <div class="brow"><p class="blab" style="width:262px;">Ceiling</p><div class="bar sm ref" style="width:420px;"></div><p class="bval">0.850</p></div>
 </div>
 <p class="ctitle">Truly best in</p>
 <div class="tiles">
-<div class="tile gold"><p class="tn">90%</p><p class="tl">of runs: TabPFN</p></div>
+<div class="tile gold"><p class="tn">89%</p><p class="tl">of runs: TabPFN</p></div>
 <div class="tile"><p class="tn">7%</p><p class="tl">of runs: XGBoost</p></div>
-<div class="tile"><p class="tn">3%</p><p class="tl">of runs: LR</p></div>
+<div class="tile"><p class="tn">4%</p><p class="tl">of runs: LR</p></div>
 </div>
 </div>
 </div>
-<aside>About 1 minute. Before the gaps: how good the models really are. This is the true AUC of the final models, measured on the truth pool with the exact probabilities. Bars start at 0.5, which is random guessing; the dashed bar is the best possible AUC of 0.85. TabPFN reaches 0.832, XGBoost 0.806 and logistic regression 0.803. TabPFN is the truly best of the three in 90.1 percent of the replications (XGBoost 7.0, LR 2.9). It is also flat in the number of noise columns (0.832 with none, 0.831 with 200), while LR falls from 0.822 to 0.772 and XGBoost from 0.822 to 0.793. LR does not profit from the rule: under the additive rule its true AUC (0.807) is below that of TabPFN (0.831).</aside>
+<aside>About 1 minute. Before the gaps: how good the models really are. This is the true AUC of the final models, measured on the truth pool with the exact probabilities. Bars start at 0.5, which is random guessing; the dashed bar is the best possible AUC of 0.85. TabPFN reaches 0.828, XGBoost 0.800 and logistic regression 0.798. TabPFN is the truly best of the three in 89.1 percent of the replications (XGBoost 7.0, LR 3.9). It is also flat in the number of noise columns (0.829 with none, 0.824 with 200), while LR falls from 0.819 to 0.765 and XGBoost from 0.818 to 0.784. LR does not profit from the rule: under the additive rule its true AUC (0.802) is below that of TabPFN (0.826).</aside>
 </section>
