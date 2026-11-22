@@ -14,3 +14,9 @@ archive/results_tabpfn.csv,"MacBook Pro M5, 32 GB",stated by the author on 2026-
 archive/results_tabpfn_v2.csv,"MacBook Pro M5, 32 GB",stated by the author on 2026-11-06
 fixedcount_n200_r5_lrxgb.csv,"MacBook Pro M5, 32 GB","n=200 at 5% re-run with the number of positives fixed at 10; LR and TabPFN reproduce the old rows exactly on the 24 seed pairs that already had 10 positives, XGBoost does not (different machine); entry added by Claude on 2026-11-22 from the author's instruction to run it on the MacBook, correct it if wrong"
 fixedcount_n200_r5_tabpfn.csv,"MacBook Pro M5, 32 GB","same cell, TabPFN; entry added by Claude on 2026-11-22 from the author's instruction to run it on the MacBook, correct it if wrong"
+sensitivity_equal_n200_r5_lrxgb.csv,"MacBook Pro M5, 32 GB","n=200 at 5% re-run with the number of positives fixed at 10 for the sensitivity variant equal; entry added by Claude on 2026-11-22"
+sensitivity_equal_n200_r5_tabpfn.csv,"MacBook Pro M5, 32 GB","n=200 at 5% re-run with the number of positives fixed at 10 for the sensitivity variant equal; entry added by Claude on 2026-11-22"
+sensitivity_reversed_n200_r5_lrxgb.csv,"MacBook Pro M5, 32 GB","n=200 at 5% re-run with the number of positives fixed at 10 for the sensitivity variant reversed; entry added by Claude on 2026-11-22"
+sensitivity_reversed_n200_r5_tabpfn.csv,"MacBook Pro M5, 32 GB","n=200 at 5% re-run with the number of positives fixed at 10 for the sensitivity variant reversed; entry added by Claude on 2026-11-22"
+sensitivity_sparse_n200_r5_lrxgb.csv,"MacBook Pro M5, 32 GB","n=200 at 5% re-run with the number of positives fixed at 10 for the sensitivity variant sparse; entry added by Claude on 2026-11-22"
+sensitivity_sparse_n200_r5_tabpfn.csv,"MacBook Pro M5, 32 GB","n=200 at 5% re-run with the number of positives fixed at 10 for the sensitivity variant sparse; entry added by Claude on 2026-11-22"
