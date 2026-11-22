@@ -9,10 +9,18 @@ RES = Path(__file__).parents[1] / "data/results"
 KEY = ["boundary", "rate", "n", "n_noise", "seed"]
 PAIRS = {"naive_cv": "true_naive_folds", "nested_cv": "true_nested_folds", "holdout": "true_holdout_model"}
 MODELS = ["LR", "XGB", "TabPFN"]
+# A cell re-run under a later sampling rule (n=200 at 5%, fixed count of 10 positives, doc/fixed_count_2026-11-22.md): the rows of
+# same_size_n200_r5_*.csv replace the rows of that cell in the other files, as RERUN does in analyze.py.
+RERUN_PREFIX, RERUN_CELL = "same_size_n200_r5_", (200, 0.05)
 
 
 def load(files):
-    d = pd.concat([pd.read_csv(f) for f in files])
+    parts = [(Path(f).name.startswith(RERUN_PREFIX), pd.read_csv(f)) for f in files]
+    if any(r for r, _ in parts):
+        n, rate = RERUN_CELL
+        parts = [(r, d if r else d[~((d.n == n) & (d.rate == rate))]) for r, d in parts]
+    d = pd.concat([d for _, d in parts])
+    assert not d.duplicated(KEY + ["model", "estimator", "metric"]).any(), "duplicate rows (overlapping result files)"
     w = d.pivot_table(index=KEY + ["model", "metric"], columns="estimator", values="value").reset_index()
     for e, t in PAIRS.items():
         w[e + " total"] = w[e] - w["true"]
@@ -37,9 +45,8 @@ def table(w, metric, by="model"):
 
 
 def compare_with_main(w):
-    # The original main files on purpose: the same-size runs were generated with the skip rule, like these files. Once they are re-run
-    # with the fixed count at n=200 and 5%, switch to analyze.load("current") so the comparison uses the re-run cell.
-    main = pd.concat([pd.read_csv(RES / f) for f in ("results_new_lrxgb.csv", "results_new_tabpfn.csv")])
+    from scripts.analyze import load as load_main  # the main results with the n=200, 5% cell re-run (fixed count), like the same-size files
+    main, _ = load_main("current")
     m = main[main.metric == "auc"].pivot_table(index=KEY + ["model"], columns="estimator", values="value").add_suffix(" (main)")
     x = w[w.metric == "auc"].set_index(KEY + ["model"]).join(m, how="inner")
     rows = ["| model | replications | estimator | mean difference | max abs difference |", "|---|---|---|---|---|"]

@@ -20,3 +20,7 @@ sensitivity_reversed_n200_r5_lrxgb.csv,"MacBook Pro M5, 32 GB","n=200 at 5% re-r
 sensitivity_reversed_n200_r5_tabpfn.csv,"MacBook Pro M5, 32 GB","n=200 at 5% re-run with the number of positives fixed at 10 for the sensitivity variant reversed; entry added by Claude on 2026-11-22"
 sensitivity_sparse_n200_r5_lrxgb.csv,"MacBook Pro M5, 32 GB","n=200 at 5% re-run with the number of positives fixed at 10 for the sensitivity variant sparse; entry added by Claude on 2026-11-22"
 sensitivity_sparse_n200_r5_tabpfn.csv,"MacBook Pro M5, 32 GB","n=200 at 5% re-run with the number of positives fixed at 10 for the sensitivity variant sparse; entry added by Claude on 2026-11-22"
+same_size_n200_r5_lrxgb.csv,"MacBook Pro M5, 32 GB","n=200 at 5% re-run with the number of positives fixed at 10 for the same-size experiment; entry added by Claude on 2026-11-22"
+same_size_n200_r5_tabpfn.csv,"MacBook Pro M5, 32 GB","n=200 at 5% re-run with the number of positives fixed at 10 for the same-size experiment; entry added by Claude on 2026-11-22"
+archive/altruth_n200_r5_lrxgb_v2.csv,"MacBook Pro M5, 32 GB","n=200 at 5% re-run with the number of positives fixed at 10 for the alternative truth (_v2; code of commit 02002d9 plus the fixed-count rule); entry added by Claude on 2026-11-22"
+archive/altruth_n200_r5_tabpfn_v2.csv,"MacBook Pro M5, 32 GB","n=200 at 5% re-run with the number of positives fixed at 10 for the alternative truth (_v2; code of commit 02002d9 plus the fixed-count rule); entry added by Claude on 2026-11-22"
