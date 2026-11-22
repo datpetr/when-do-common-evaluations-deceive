@@ -1,6 +1,6 @@
 file,produced_on,note
-results_new_lrxgb.csv,"XGBoost: Lenovo Legion 5 (Ryzen 5 4600H, GTX 1650 Ti); LR rerun reproduces exactly on MacBook Pro M5","stated by the author on 2026-11-07; earlier entry (MacBook) was wrong for XGBoost"
-results_new_tabpfn.csv,"MacBook Pro M5, 32 GB",stated by the author on 2026-11-06
+results_new_lrxgb.csv,"XGBoost: Lenovo Legion 5 (Ryzen 5 4600H, GTX 1650 Ti); LR rerun reproduces exactly on MacBook Pro M5","stated by the author on 2026-11-07; earlier entry (MacBook) was wrong for XGBoost; the rows of n=200 at 5% are superseded by fixedcount_n200_r5_*.csv (analyze.py RERUN)"
+results_new_tabpfn.csv,"MacBook Pro M5, 32 GB","stated by the author on 2026-11-06; the rows of n=200 at 5% are superseded by fixedcount_n200_r5_*.csv (analyze.py RERUN)"
 sensitivity_equal_lrxgb.csv,"MacBook Pro M5, 32 GB",stated by the author on 2026-11-06
 sensitivity_equal_tabpfn.csv,"MacBook Pro M5, 32 GB",stated by the author on 2026-11-06
 sensitivity_reversed_lrxgb.csv,"MacBook Pro M5, 32 GB",stated by the author on 2026-11-06
@@ -12,3 +12,5 @@ archive/results_lrxgb.csv,"MacBook Pro M5, 32 GB",stated by the author on 2026-1
 archive/results_lrxgb_v2.csv,"MacBook Pro M5, 32 GB",stated by the author on 2026-11-06
 archive/results_tabpfn.csv,"MacBook Pro M5, 32 GB",stated by the author on 2026-11-06
 archive/results_tabpfn_v2.csv,"MacBook Pro M5, 32 GB",stated by the author on 2026-11-06
+fixedcount_n200_r5_lrxgb.csv,"MacBook Pro M5, 32 GB","n=200 at 5% re-run with the number of positives fixed at 10; LR and TabPFN reproduce the old rows exactly on the 24 seed pairs that already had 10 positives, XGBoost does not (different machine); entry added by Claude on 2026-11-22 from the author's instruction to run it on the MacBook, correct it if wrong"
+fixedcount_n200_r5_tabpfn.csv,"MacBook Pro M5, 32 GB","same cell, TabPFN; entry added by Claude on 2026-11-22 from the author's instruction to run it on the MacBook, correct it if wrong"

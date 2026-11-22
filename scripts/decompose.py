@@ -37,6 +37,8 @@ def table(w, metric, by="model"):
 
 
 def compare_with_main(w):
+    # The original main files on purpose: the same-size runs were generated with the skip rule, like these files. Once they are re-run
+    # with the fixed count at n=200 and 5%, switch to analyze.load("current") so the comparison uses the re-run cell.
     main = pd.concat([pd.read_csv(RES / f) for f in ("results_new_lrxgb.csv", "results_new_tabpfn.csv")])
     m = main[main.metric == "auc"].pivot_table(index=KEY + ["model"], columns="estimator", values="value").add_suffix(" (main)")
     x = w[w.metric == "auc"].set_index(KEY + ["model"]).join(m, how="inner")

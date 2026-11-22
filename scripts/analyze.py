@@ -9,6 +9,10 @@ DESCRIPTION = "Results review tables (args: current | v2; redirect > file.md to 
 RES = Path(__file__).parents[1] / "data/results"
 FILES = {"current": [RES / "results_new_lrxgb.csv", RES / "results_new_tabpfn.csv"],
          "v2": [RES / "archive/results_lrxgb_v2.csv", RES / "archive/results_tabpfn_v2.csv"]}
+# A cell re-run under a later sampling rule: its rows in FILES[design] are replaced by the rows of these files.
+# n=200 at 5%: the number of positives is fixed at its expected value (10) instead of skipping draws below 10 (doc/fixed_count_2026-11-22.md).
+# "v2" (the alternative truth) was generated with the skip rule and is left as it was.
+RERUN = {"current": ((200, 0.05), [RES / "fixedcount_n200_r5_lrxgb.csv", RES / "fixedcount_n200_r5_tabpfn.csv"])}
 KEY = ["boundary", "n", "n_noise", "rate", "seed"]
 EST = ["naive_cv", "nested_cv", "holdout"]
 MODELS = ["LR", "XGB", "TabPFN"]
@@ -16,6 +20,11 @@ MODELS = ["LR", "XGB", "TabPFN"]
 
 def load(design):
     d = pd.concat([pd.read_csv(f) for f in FILES[design]])
+    if design in RERUN:
+        (n, rate), files = RERUN[design]
+        new = pd.concat([pd.read_csv(f) for f in files])
+        assert ((new.n == n) & (new.rate == rate)).all(), "the replacement files must contain only the re-run cell"
+        d = pd.concat([d[~((d.n == n) & (d.rate == rate))], new])
     assert not d.duplicated(KEY + ["model", "estimator", "metric"]).any(), "duplicate rows"
     assert d["value"].notna().all(), "missing values"
     w = d.pivot_table(index=KEY + ["model", "metric"], columns="estimator", values="value").reset_index()
