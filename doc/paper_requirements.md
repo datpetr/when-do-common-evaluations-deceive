@@ -12,7 +12,7 @@ Status: 2026-11-07. A tick means it exists in `paper/`, in `doc/` or in the resu
 - [x] Plasmode simulation is mentioned and cited (Stolte et al., 2025) in `background.md`
 - [x] Decide the n=200, 5%-positive cell: the number of positives is fixed at 10 there (2026-11-22, `doc/fixed_count_2026-11-22.md`); the cell was re-run (`data/results/fixedcount_n200_r5_*.csv`) and `scripts/analyze.py` uses it. Paper, figures and deck updated (paper commit `c881519`)
 - [x] The sensitivity runs were re-run in the n=200, 5% cell with the fixed count (2026-11-22, `doc/sensitivity_2026-11-22.md`, `uv run manage.py sensitivity`); paper Section 4.7, validity and the deck updated
-- [ ] The same-size experiment (74 replications in the cell) and the alternative-truth archive (344) still use the skip rule in the n=200, 5% cell: re-run them or keep the note in the paper (validity, results)
+- [x] The same-size experiment and the alternative-truth archive were re-run in the n=200, 5% cell with the fixed count (2026-11-22, `doc/same_size_2026-11-22.md`, `doc/robustness_v2_2026-11-22.md`, `archive/altruth_v2_fixedcount.patch`); no analysis uses the skip rule any more. Paper, deck, transcripts and study guide updated
 - [x] Sensitivity and robustness results are in the paper (`results.md`, Section 4.7)
 
 ## Results
@@ -51,9 +51,9 @@ Status: 2026-11-07. A tick means it exists in `paper/`, in `doc/` or in the resu
 - [x] The machine of every result file is recorded in `data/results/provenance.csv` (MacBook Pro M5, 32 GB; the XGBoost part of `results_new_lrxgb.csv` came from the Legion 5, corrected 2026-11-07) and shown in `MANIFEST.md`. Edit `provenance.csv` if this ever changes, then rerun `uv run manage.py manifest`.
 
 ## Same-size experiment (2026-11-07)
-- [x] Score the models the estimators actually trained on the truth pool (8 conditions, 20 seeds, 434 replications per model); `doc/same_size_2026-11-07.md`, `uv run manage.py decompose`
+- [x] Score the models the estimators actually trained on the truth pool (8 conditions, 20 seeds, 480 replications per model after the 2026-11-22 re-run of the n=200, 5% cell; 434 before); `doc/same_size_2026-11-22.md`, `uv run manage.py decompose`
 - [x] Paper: Section 4.3 table `tbl:split`, discussion, validity, conclusion, abstract
-- [ ] Explain the positive AUC error of the small hold-out (+0.022 at n = 200, about 0 at n = 1000); not explained by the pooled-fold or few-positives hypotheses as stated
+- [x] The positive AUC error of the small hold-out (+0.022 at n = 200) was an artefact of the skip rule: after the re-run it is -0.003 (SE 0.004), about zero (`doc/same_size_2026-11-22.md`)
 - [ ] Extend the split to the whole grid or to more seeds (TabPFN about 5 h for 24 conditions)
 - [ ] Rerun the main XGBoost grid on the MacBook (optional) to drop the two-machine caveat
 

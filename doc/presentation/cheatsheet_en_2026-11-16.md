@@ -33,20 +33,20 @@ Deck: https://claude.ai/artifact/Qdrczf8DYDb7buQ7PrjCCc · 17 slides, about 15 m
 | 13 | PR-AUC is above the true value | With rare positives PR-AUC is above the true value, mostly on hold-out. ROC-AUC is below it. At 5% rate the sample has 5% positives everywhere (n=200: count fixed at 10). | hold-out at 5% rate: +0.10 / +0.05 / +0.03 |
 | 14 | Picking the wrong model | Rank the three models by each estimator and compare with the true ranking. Nested picks best. XGBoost vs LR is a coin flip. | naive 38.9 · hold-out 35.7 · nested 25.3 · always TabPFN 10.9 (%) |
 | 15 | Close models are hard to tell apart | Same question for two models at a time. XGBoost vs LR is a coin flip; nested helps vs TabPFN. | wrong pair, naive / nested: TabPFN vs LR 20.7 / 10.1 · TabPFN vs XGBoost 27.7 / 18.4 · XGBoost vs LR 30.9 / 31.4 |
-| 16 | Same story under other truths | A fitted-LR truth and three reweighted rules give the same conclusions. | nested wrong 23–25% · naive 34–39% · tuning +0.015 to +0.018 (side runs still use the skip rule at n=200, 5%) |
+| 16 | Same story under other truths | A fitted-LR truth and three reweighted rules give the same conclusions. | nested wrong 24–25% · naive 36–39% · tuning +0.017 to +0.019 |
 | 17 | Where we stand | Found / Limits / Your input. Ask the three questions. | |
 
 ## Limits (say them before they are asked)
 - Results depend on the simulated rules and one covariate set (Telco).
-- n = 200 at 5% positives: the number of positives is fixed at 10 (no draws skipped). The sensitivity check was re-run with the fixed count (2026-11-22); the same-size experiment and the alternative truth still use the old skip rule there. Open: re-run them or only state it.
+- n = 200 at 5% positives: the number of positives is fixed at 10 (no draws skipped). All side checks (sensitivity, same-size, alternative truth) were re-run with the fixed count on 2026-11-22; no analysis uses the skip rule any more.
 - Real-data check (RQ5) not done; Taiwan credit default data is prepared.
-- Positive hold-out error has no tested explanation.
+- The hold-out's estimator error is about zero (same-size experiment, re-run): its negative gap is a training-size effect (the model is trained on 70% of the sample). The earlier positive error (+0.022 at n = 200) was caused by the skip rule. No open question remains here.
 - Part of the XGBoost results ran on a second machine.
 - Descriptive analysis only, no significance tests.
 
 ## Questions to ask the supervisor (slide 15)
 1. Add the real-data check (RQ5)?
-2. Re-run the side checks with the fixed count, or only state it?
+2. Extend the split of the gap (training-size effect vs estimator error) from 8 conditions to the whole grid?
 3. What should I prioritise next?
 
 ## Terms in plain words

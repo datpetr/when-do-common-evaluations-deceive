@@ -139,9 +139,9 @@ All use 5 stratified folds. For both CV estimators, the out-of-fold predictions 
 - It cancels part of the CV pessimism, so naive CV looks almost unbiased for XGBoost (−0.0033) while nested looks pessimistic (−0.0205).
 
 ### 7.5 Training size vs estimator error (same-size experiment)
-- Training-size effect is small: −0.004 to −0.014 AUC. It explains only about 40% of the naive-CV gap for LR and TabPFN.
-- Most of the CV pessimism is **estimator error**. For LR nested CV: error −0.021 against a size effect of −0.005.
-- The hold-out's near-zero gap is a **cancellation** of a negative size effect and a positive error (+0.008 LR, +0.012 XGBoost, +0.009 TabPFN; +0.022 at n = 200). *We have no tested explanation for that positive error.*
+- Training-size effect is small: −0.005 to −0.017 AUC (8 conditions, 480 replications per model, the n = 200, 5% cell re-run with the fixed count). For TabPFN it explains about a third of the CV gap (−0.006 of −0.016).
+- Most of the nested-CV pessimism is **estimator error**. For LR nested CV: error −0.022 against a size effect of −0.005. Naive CV error is positive for the tuned models (LR +0.003, XGBoost +0.011) and −0.011 for TabPFN: tuning on the scoring folds.
+- The hold-out's estimator error is **about zero** (−0.002 LR, −0.001 XGBoost, −0.002 TabPFN; −0.003 at n = 200, SE 0.004): its negative gap (−0.012 to −0.018) is the training-size effect of scoring a model trained on 70% of the sample. It is unbiased for that model but noisy. *The earlier positive error (+0.022 at n = 200) came from the skip rule and disappeared after the re-run.*
 
 ### 7.6 Spread of one estimate
 - n = 200: SD of the AUC gap 0.072 (naive), 0.074 (nested), 0.102 (hold-out). Share off by more than 0.05: **36%, 40%, 56%**.
@@ -160,17 +160,17 @@ All use 5 stratified folds. For both CV estimators, the out-of-fold predictions 
 - Brier and log loss behave like ROC-AUC (observed worse than true). F1 and accuracy gaps are below 0.013.
 
 ### 7.9 Robustness
-- Fitted-LR truth: same findings (gaps −0.004 to −0.027, tuning +0.015 / +0.017, nested wrong 23.2%, naive 33.8%, hold-out 36.5%; main design 25.3 / 38.9 / 35.7). LR becomes truly best in 11.7% instead of 3.9%, as expected. This run still uses the skipping rule at n = 200, 5%.
+- Fitted-LR truth (re-run with the fixed count, 5,760 replications per model): same findings (gaps −0.002 to −0.026, tuning +0.018 / +0.019, nested wrong 24.4%, naive 35.5%, hold-out 37.7%; main design 25.3 / 38.9 / 35.7). LR becomes truly best in 12.7% instead of 3.9%, as expected.
 - Reweighted rules (960 replications per model and variant, re-run with the fixed count): TabPFN truly best in 83 to 86% (main 83%), tuning effect +0.025 to +0.026 for LR and +0.020 to +0.021 for XGBoost (main +0.026 / +0.021), best of three wrong in 31 to 37% with nested CV, 48 to 52% naive, 41 to 44% hold-out (main 35 / 50 / 44). The hold-out AUC gap at n = 200, 5% is negative in every variant (−0.011 to −0.037). Differences below about 0.005 are noise (24 conditions, 40 seeds). These are small-n, low-rate conditions, so the rates are higher than in the full grid.
 
 ---
 
 ## 8. Limits to say yourself
 - Results depend on the simulated rules and on one covariate set (Telco).
-- n = 200 at 5%: the number of positives is fixed at 10 (no draws skipped). The sensitivity check was re-run with it (2026-11-22). Open: the same-size experiment and the alternative truth still use the skip rule; re-run or only state it.
+- n = 200 at 5%: the number of positives is fixed at 10 (no draws skipped). The sensitivity check, the same-size experiment and the alternative truth were all re-run with it (2026-11-22); no analysis uses the skip rule any more.
 - XGBoost part of the main results was run on a second machine (small differences replication by replication).
 - RQ5 (real-data check) is not in this version; Taiwan credit default is prepared.
-- No tested explanation for the positive hold-out error or for the PR-AUC hypothesis.
+- No tested explanation for the PR-AUC hypothesis (average precision biased upwards on few positives). The positive hold-out error is gone after the re-run.
 - Descriptive analysis only; no significance tests.
 
 ## 9. Questions you may get

@@ -61,22 +61,22 @@ The grid averages hide how the gap changes from one condition to the next (\tref
 
 ## Training size and the effect of tuning {#sec:decomp}
 
-The final model is trained on all $n$ customers, whereas the models scored by CV are trained on 80% and the hold-out model on 70% of them, so every gap mixes a training-size effect with the error of the estimator. To separate the two we reran 8 of the 24 conditions of the sensitivity grid with the main rule ($n\in\{200,1000\}$, rates of 5% and 25%, $k\in\{0,50\}$; seeds 0 to 19, 434 replications per model), and scored the models that each estimator actually trained (the five fold models and the hold-out model) on the truth pool. The *training-size effect* is the true AUC of these models minus that of the final model; the *estimator error* is the observed AUC minus the true AUC of the same models. The observed values and the true values of the final models reproduce the main results exactly for LR and TabPFN; for XGBoost they agree on average (mean difference below 0.001) but not replication by replication (\sref{sec:validity}). This comparison is made with the earlier main run, because these 8 conditions were generated with the skip rule at $n=200$ and a 5% rate (\sref{sec:design}).
+The final model is trained on all $n$ customers, whereas the models scored by CV are trained on 80% and the hold-out model on 70% of them, so every gap mixes a training-size effect with the error of the estimator. To separate the two we reran 8 of the 24 conditions of the sensitivity grid with the main rule ($n\in\{200,1000\}$, rates of 5% and 25%, $k\in\{0,50\}$; seeds 0 to 19, 480 replications per model), and scored the models that each estimator actually trained (the five fold models and the hold-out model) on the truth pool. The *training-size effect* is the true AUC of these models minus that of the final model; the *estimator error* is the observed AUC minus the true AUC of the same models. The observed values and the true values of the final models reproduce the main results exactly for LR and TabPFN; for XGBoost they agree on average (mean difference below 0.001) but not replication by replication (\sref{sec:validity}).
 
 | Model | Estimator | Gap | Training size | Estimator error |
 |---|---|---|---|---|
-| LR | Naive CV | $-0.0101$ | $-0.0043$ | $-0.0058$ |
-| LR | Nested CV | $-0.0261$ | $-0.0050$ | $-0.0211$ |
-| LR | Hold-out | $-0.0008$ | $-0.0089$ | $+0.0081$ |
-| XGBoost | Naive CV | $+0.0050$ | $-0.0068$ | $+0.0117$ |
-| XGBoost | Nested CV | $-0.0119$ | $-0.0089$ | $-0.0031$ |
-| XGBoost | Hold-out | $-0.0019$ | $-0.0140$ | $+0.0121$ |
-| TabPFN | CV | $-0.0113$ | $-0.0046$ | $-0.0067$ |
-| TabPFN | Hold-out | $+0.0016$ | $-0.0075$ | $+0.0092$ |
+| LR | Naive CV | $-0.0015$ | $-0.0049$ | $+0.0034$ |
+| LR | Nested CV | $-0.0275$ | $-0.0052$ | $-0.0223$ |
+| LR | Hold-out | $-0.0124$ | $-0.0107$ | $-0.0017$ |
+| XGBoost | Naive CV | $+0.0038$ | $-0.0071$ | $+0.0109$ |
+| XGBoost | Nested CV | $-0.0162$ | $-0.0087$ | $-0.0075$ |
+| XGBoost | Hold-out | $-0.0184$ | $-0.0171$ | $-0.0013$ |
+| TabPFN | CV | $-0.0164$ | $-0.0059$ | $-0.0105$ |
+| TabPFN | Hold-out | $-0.0145$ | $-0.0120$ | $-0.0024$ |
 
-: Mean AUC gap split into the training-size effect and the estimator error (8 conditions, 434 replications per model). Standard errors are 0.002 to 0.004 for the gap and the error, and 0.0001 to 0.0012 for the size effect. {#tbl:split}
+: Mean AUC gap split into the training-size effect and the estimator error (8 conditions, 480 replications per model). Standard errors are 0.003 to 0.005 for the gap and the error, and 0.0002 to 0.0014 for the size effect. {#tbl:split}
 
-The training-size effect is small, between $-0.004$ and $-0.014$ AUC, and it is larger for the hold-out (70% of $n$) and for XGBoost. It explains only about 40% of the negative gap of naive CV for LR and TabPFN. Most of the pessimism of CV is therefore error of the estimator itself, and our earlier reading of the nested-CV gap as mostly a training-size effect is not supported: for LR the nested-CV error is $-0.021$ against a size effect of $-0.005$. The estimator error of the hold-out is positive ($+0.008$ for LR, $+0.012$ for XGBoost, $+0.009$ for TabPFN) and reaches $+0.022$ at $n=200$ (pooled over models), against $-0.0003$ at $n=1000$. The near-zero total gap of the hold-out is thus a cancellation of a negative size effect and a positive error, not a sign of an accurate estimate. For PR-AUC the hold-out error is about $+0.06$ for all models, which agrees with an upward bias of average precision on few positives. We have no tested explanation for the positive AUC error of the small hold-out.
+The training-size effect is small, between $-0.005$ and $-0.017$ AUC, and it is larger for the hold-out (70% of $n$) and for XGBoost. For TabPFN it explains about a third of the negative gap of CV ($-0.006$ of $-0.016$). For nested CV, most of the pessimism is error of the estimator itself, and our earlier reading of the nested-CV gap as mostly a training-size effect is not supported: for LR the nested-CV error is $-0.022$ against a size effect of $-0.005$. Naive CV shows how tuning acts on the estimator: its error is positive for LR ($+0.003$) and XGBoost ($+0.011$), where the models were tuned on the scoring folds, and negative ($-0.011$) for the untuned TabPFN. The estimator error of the hold-out is close to zero for all three models ($-0.002$ for LR, $-0.001$ for XGBoost, $-0.002$ for TabPFN), also at $n=200$ ($-0.003$, standard error 0.004) and at $n=1000$ ($-0.0003$). The negative gap of the hold-out is therefore almost entirely a training-size effect: the model it scores is trained on 70% of the sample, and it is scored without bias. The hold-out is not an accurate estimate for that reason, however, but a noisy one (\sref{sec:spread}). For PR-AUC the hold-out error is $+0.045$ to $+0.051$ for all models, which agrees with an upward bias of average precision on few positives; we have not tested this.
 
 Tuning on the scoring folds inflated AUC by $+0.0181$ for LR and $+0.0172$ for XGBoost, and by nothing for TabPFN (\tref{tbl:decomp}, \fref{fig:tuning}). The two effects partly cancel in naive CV, which is why it looks almost unbiased for XGBoost ($-0.0033$) while nested CV looks pessimistic ($-0.0205$). The tuning effect is larger at small $n$ and at low positive rates: for LR it falls from $+0.0330$ at $n=200$ to $+0.0075$ at $n=1000$ and from $+0.0333$ at a 5% rate to $+0.0094$ at 50%, and the pattern for XGBoost is the same ($+0.0279$ to $+0.0081$; $+0.0342$ to $+0.0071$). LR, with one tuned hyperparameter, and XGBoost, with five, show almost the same effect in AUC (RQ2).
 
@@ -143,18 +143,18 @@ The probability metrics show mostly positive gaps, that is observed scores worse
 
 ## Robustness {#sec:robust}
 
-*Alternative truth.* Under a truth based on a logistic regression fitted to the churn labels, the findings of the main design are unchanged (\tref{tbl:robust}). The ranking of LR and XGBoost moves, as expected, because the truth is itself a logistic regression, and the order of naive CV and the hold-out in model choice flips, so the two should not be ranked against each other. What is robust is that both are wrong about 34% to 37% of the time, against about 23% for nested CV.
+*Alternative truth.* Under a truth based on a logistic regression fitted to the churn labels, the findings of the main design are unchanged (\tref{tbl:robust}). The ranking of LR and XGBoost moves, as expected, because the truth is itself a logistic regression, and the order of naive CV and the hold-out in model choice flips, so the two should not be ranked against each other. What is robust is that both are wrong about 36% to 38% of the time, against about 24% for nested CV.
 
 | Finding | Main design | Alternative truth |
 |----------------------|---------|---------|
-| Range of the nine mean AUC gaps | $-0.003$ to $-0.026$ | $-0.004$ to $-0.027$ |
-| Tuning effect, AUC (LR / XGBoost) | $+0.018$ / $+0.017$ | $+0.015$ / $+0.017$ |
-| Nested CV: best of three wrong | 25.3% | 23.2% |
-| Naive CV / hold-out: best of three wrong | 38.9% / 35.7% | 33.8% / 36.5% |
-| Hold-out PR-AUC gap, range over models | $+0.023$ to $+0.029$ | $+0.017$ to $+0.023$ |
-| True AUC of TabPFN | 0.828 | 0.826 |
-| LR is the truly best model in | 3.9% | 11.7% |
+| Range of the nine mean AUC gaps | $-0.003$ to $-0.026$ | $-0.002$ to $-0.026$ |
+| Tuning effect, AUC (LR / XGBoost) | $+0.018$ / $+0.017$ | $+0.018$ / $+0.019$ |
+| Nested CV: best of three wrong | 25.3% | 24.4% |
+| Naive CV / hold-out: best of three wrong | 38.9% / 35.7% | 35.5% / 37.7% |
+| Hold-out PR-AUC gap, range over models | $+0.023$ to $+0.029$ | $+0.019$ to $+0.024$ |
+| True AUC of TabPFN | 0.828 | 0.823 |
+| LR is the truly best model in | 3.9% | 12.7% |
 
-: Main findings under the main design and under the alternative truth (a logistic regression fitted to the churn labels). The alternative-truth runs were made with the earlier rule at $n=200$ and a 5% rate (draws with fewer than 10 positives skipped). {#tbl:robust .wide}
+: Main findings under the main design and under the alternative truth (a logistic regression fitted to the churn labels). Both designs fix the number of positives at 10 for $n=200$ at a 5% rate. {#tbl:robust .wide}
 
 *Alternative weights.* In the three variants of the rule (960 replications per model each, the same number as the main design in these conditions), TabPFN was the truly best model in 83% to 86% of replications (83% in the same conditions of the main design). The tuning effect was $+0.025$ to $+0.026$ for LR and $+0.020$ to $+0.021$ for XGBoost (main design $+0.026$ and $+0.021$). The best of three models was wrong in 31% to 37% of replications with nested CV, 48% to 52% with naive CV and 41% to 44% with the hold-out (main design 35%, 50% and 44%). The hold-out PR-AUC gap at a 5% rate was $+0.063$ to $+0.070$ (main design $+0.064$). In the $n=200$, 5% cell the hold-out AUC gap is negative for every model in every variant ($-0.011$ to $-0.037$), as in the main design ($-0.016$ to $-0.030$). The reversed variant, which gave the lowest true AUCs of the three, gave XGBoost its best showing: it was the truly best model in 12.5% of replications. These differences between variants are at the level of the sampling noise of the subset, about 0.002 to 0.003 for a hold-out gap, so only differences larger than about 0.005 should be interpreted. The $n=200$, 5% cell of the variants was re-run with the number of positives fixed at 10, like the main design (\sref{sec:design}), so the variants and the main-design values quoted here use the same sampling rule.

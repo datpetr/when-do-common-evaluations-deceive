@@ -71,11 +71,11 @@ Same question, but for two models at a time.
 
 ## 16. Same story under other truths (45 s)
 **[1]** I repeated the study with a fitted logistic regression as the truth, and with three different weightings of the rule. The conclusions are the **same**. Differences below 0.005 are noise.
-**[2]** The fitted logistic regression truth: 72 conditions. The three reweighted rules: 24 conditions, re-run with the count fixed at 10 as well. With the fitted truth, nested CV is wrong about 23 to 25 percent, naive CV 34 to 39 percent, and tuning adds about 0.015 to 0.018. The reweighted rules use a harder subset of small samples: nested CV is wrong 31 to 37 percent against 35 in the main design, naive CV 48 to 52 against 50, and tuning adds 0.020 to 0.026 against 0.021 to 0.026. Same order, same sizes. Note: the fitted-truth runs still use the earlier skipping rule at n equal 200 and 5 percent.
+**[2]** The fitted logistic regression truth: 72 conditions. The three reweighted rules: 24 conditions, re-run with the count fixed at 10 as well. With the fitted truth, nested CV is wrong about 24 to 25 percent, naive CV 36 to 39 percent, and tuning adds about 0.018. The reweighted rules use a harder subset of small samples: nested CV is wrong 31 to 37 percent against 35 in the main design, naive CV 48 to 52 against 50, and tuning adds 0.020 to 0.026 against 0.021 to 0.026. Same order, same sizes.
 
 ## 17. Where we stand (1.5 min)
 **[1]** What I found: estimates are **below** the truth on average, tuning raises the score by **0.018** compared with nested CV, one estimate is **noisy**, and the wrong model is chosen in **25 to 39 percent** of cases.
-**[2]** The limits: simulated rules only, one data set, TabPFN's lead may be partly because the simulation is close to its pretraining, and at n equal 200 and 5 percent the number of positives is fixed at 10. And now I need your input. First: should I add the real-data check? Second: should I re-run the side checks with the fixed count, or only state it? Third: what should I do first? Thank you. I am happy to take questions.
+**[2]** The limits: simulated rules only, one data set, TabPFN's lead may be partly because the simulation is close to its pretraining, and at n equal 200 and 5 percent the number of positives is fixed at 10. And now I need your input. First: should I add the real-data check? Second: should I extend the split of the gap into training-size effect and estimator error from 8 conditions to the whole grid? Third: what should I do first? Thank you. I am happy to take questions.
 
 ---
 
