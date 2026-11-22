@@ -17,8 +17,8 @@ We study this in a semi-synthetic simulation. The covariates are the 7,043 real 
 
 We make the following contributions:
 
-1. A simulation design with exactly known true performance: real covariates, hand-written churn rules with a fixed best possible AUC of 0.85, a truth pool disjoint from the training customers, and 8,220 usable replications for each of the three models (\sref{sec:methods}).
-2. A measurement of the gap for three estimators and six metrics, including the part that is due to tuning on the scoring folds: about $+0.015$ AUC for LR and XGBoost and none for TabPFN, and a split of the gap into a training-size effect and the error of the estimator (Sections \ref{sec:gap} and \ref{sec:decomp}).
+1. A simulation design with exactly known true performance: real covariates, hand-written churn rules with a fixed best possible AUC of 0.85, a truth pool disjoint from the training customers, and 8,640 replications for each of the three models (\sref{sec:methods}).
+2. A measurement of the gap for three estimators and six metrics, including the part that is due to tuning on the scoring folds: about $+0.017$ to $+0.018$ AUC for LR and XGBoost and none for TabPFN, and a split of the gap into a training-size effect and the error of the estimator (Sections \ref{sec:gap} and \ref{sec:decomp}).
 3. Evidence that a single estimate misses by much more than the average bias, that the hold-out is the noisiest estimator, and that naive CV picks the wrong model most often among the estimators compared (Sections \ref{sec:spread} and \ref{sec:choice}).
 4. Robustness checks against three alternative weightings of the rule and against a truth based on a fitted logistic regression (\sref{sec:robust}).
 

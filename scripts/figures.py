@@ -1,4 +1,4 @@
-"""Figures for the paper (vector PDF in paper/figures/): AUC gap by n, and share of large misses by n and positive rate."""
+"""Figures for the paper (vector PDF in paper/figures/): AUC gap by n, share of large misses, spread of single estimates, wrong model choice, tuning inflation."""
 import numpy as np
 import matplotlib
 
@@ -67,6 +67,76 @@ def misses_by_n_rate(w, path, cut=0.05):
     plt.close(fig)
 
 
+def spread_n200(w, path, n=200, cut=0.05):
+    """Gap of every single replication at one n: the mean is small, single estimates scatter far beyond +-cut."""
+    auc = w[(w.metric == "auc") & (w.n == n)]
+    fig, axes = plt.subplots(1, 3, figsize=(3.45, 2.0), sharey=True)
+    rng = np.random.default_rng(0)
+    for ax, m in zip(axes, MODELS):
+        x = auc[auc.model == m]
+        ax.axhspan(-cut, cut, color="0.9", lw=0)
+        for i, e in enumerate(EST):
+            v = x[e + "_gap"].values
+            ax.scatter(i + rng.uniform(-0.3, 0.3, len(v)), v, s=0.8, color=COLOR[e], alpha=0.25, lw=0, rasterized=True)
+            q = np.percentile(v, [10, 90])
+            ax.plot([i, i], q, color="black", lw=1.0)
+            ax.plot([i - 0.28, i + 0.28], [v.mean()] * 2, color="black", lw=1.6)
+        ax.axhline(0, color="0.4", lw=0.5)
+        ax.set_title(m, fontsize=7.5)
+        ax.set_xticks(range(3), ["naive\nCV", "nested\nCV", "hold-\nout"], fontsize=6)
+        ax.set_xlim(-0.6, 2.6)
+    axes[0].set_ylabel(f"AUC gap of one estimate ($n={n}$)")
+    fig.text(0.5, 0.01, f"thick bar: mean, thin line: 10th to 90th percentile, grey band: $\\pm${cut}", ha="center", fontsize=6)
+    fig.tight_layout(rect=(0, 0.05, 1, 1), w_pad=0.6)
+    fig.savefig(path)
+    plt.close(fig)
+
+
+def wrong_choice(w, path, a="TabPFN", b="LR"):
+    """True AUC difference against the difference an estimator observes; points in the off-diagonal quadrants pick the wrong model."""
+    auc = w[w.metric == "auc"]
+    key = ["boundary", "n", "n_noise", "rate", "seed"]
+    fig, axes = plt.subplots(1, 3, figsize=(3.45, 1.75), sharex=True, sharey=True)
+    for ax, e in zip(axes, EST):
+        t = auc.pivot_table(index=key, columns="model", values="true")
+        o = auc.pivot_table(index=key, columns="model", values=e)
+        dt, do = (t[a] - t[b]).values, (o[a] - o[b]).values
+        wrong = (dt > 0) != (do > 0)
+        ax.scatter(dt[~wrong], do[~wrong], s=0.6, color="0.65", alpha=0.3, lw=0, rasterized=True)
+        ax.scatter(dt[wrong], do[wrong], s=0.9, color="#c8372d", alpha=0.45, lw=0, rasterized=True)
+        ax.axhline(0, color="0.3", lw=0.5)
+        ax.axvline(0, color="0.3", lw=0.5)
+        ax.set_title(LABEL[e], fontsize=7.5)
+        ax.text(0.97, 0.05, f"{wrong.mean() * 100:.0f}% wrong", transform=ax.transAxes, ha="right", fontsize=6.5, color="#c8372d")
+        ax.set_xlabel(f"true {a} $-$ {b}", fontsize=6.5)
+        ax.set_xlim(-0.12, 0.25)
+        ax.set_ylim(-0.4, 0.4)
+    axes[0].set_ylabel(f"observed {a} $-$ {b}", fontsize=6.5)
+    fig.tight_layout(w_pad=0.6)
+    fig.savefig(path)
+    plt.close(fig)
+
+
+def tuning_inflation(w, path):
+    """Naive minus nested AUC: the optimism from tuning and scoring on the same folds, by n and by positive rate. TabPFN is not tuned."""
+    auc = w[w.metric == "auc"].assign(sel=lambda x: x.naive_cv - x.nested_cv)
+    fig, axes = plt.subplots(1, 2, figsize=(3.45, 1.75), sharey=True)
+    col = {"LR": "#1f6fb4", "XGB": "#c8372d", "TabPFN": "0.4"}
+    for ax, by, levels, lab in [(axes[0], "n", NS, "$n$"), (axes[1], "rate", [0.05, 0.25, 0.5], "positive rate")]:
+        for m in MODELS:
+            g = auc[auc.model == m].groupby(by).sel
+            mean, se = g.mean().reindex(levels), (g.std() / np.sqrt(g.count())).reindex(levels)
+            ax.errorbar(range(3), mean, yerr=1.96 * se, color=col[m], marker="o", ms=3, lw=0.9, capsize=1.5, elinewidth=0.6, label=m)
+        ax.axhline(0, color="0.4", lw=0.5)
+        ax.set_xticks(range(3), [f"{int(l * 100)}%" if by == "rate" else l for l in levels])
+        ax.set_xlabel(lab)
+    axes[0].set_ylabel("naive $-$ nested AUC")
+    axes[0].legend(frameon=False, fontsize=6.5)
+    fig.tight_layout(w_pad=0.6)
+    fig.savefig(path)
+    plt.close(fig)
+
+
 def run(args):
     from pathlib import Path
     out = Path(__file__).parents[1] / "paper/figures"
@@ -75,4 +145,7 @@ def run(args):
     _, w = load(args[0] if args else "current")
     gap_by_n(w, out / "fig_gap.pdf")
     misses_by_n_rate(w, out / "fig_misses.pdf")
-    print(f"wrote {out / 'fig_gap.pdf'} and {out / 'fig_misses.pdf'}")
+    spread_n200(w, out / "fig_spread.pdf")
+    wrong_choice(w, out / "fig_choice.pdf")
+    tuning_inflation(w, out / "fig_tuning.pdf")
+    print(f"wrote 5 figures to {out}")
