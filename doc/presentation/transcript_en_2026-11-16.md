@@ -71,7 +71,7 @@ Same question, but for two models at a time.
 
 ## 16. Same story under other truths (45 s)
 **[1]** I repeated the study with a fitted logistic regression as the truth, and with three different weightings of the rule. The conclusions are the **same**. Differences below 0.005 are noise.
-**[2]** The fitted logistic regression truth: 72 conditions. The three reweighted rules: 24 conditions. In both, nested CV is wrong about 23 to 25 percent, naive CV 34 to 39 percent, and tuning adds about 0.015 to 0.018. Note: these side runs still use the earlier skipping rule at n equal 200 and 5 percent.
+**[2]** The fitted logistic regression truth: 72 conditions. The three reweighted rules: 24 conditions, re-run with the count fixed at 10 as well. With the fitted truth, nested CV is wrong about 23 to 25 percent, naive CV 34 to 39 percent, and tuning adds about 0.015 to 0.018. The reweighted rules use a harder subset of small samples: nested CV is wrong 31 to 37 percent against 35 in the main design, naive CV 48 to 52 against 50, and tuning adds 0.020 to 0.026 against 0.021 to 0.026. Same order, same sizes. Note: the fitted-truth runs still use the earlier skipping rule at n equal 200 and 5 percent.
 
 ## 17. Where we stand (1.5 min)
 **[1]** What I found: estimates are **below** the truth on average, tuning raises the score by **0.018** compared with nested CV, one estimate is **noisy**, and the wrong model is chosen in **25 to 39 percent** of cases.

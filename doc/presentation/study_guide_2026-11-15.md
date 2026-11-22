@@ -160,14 +160,14 @@ All use 5 stratified folds. For both CV estimators, the out-of-fold predictions 
 - Brier and log loss behave like ROC-AUC (observed worse than true). F1 and accuracy gaps are below 0.013.
 
 ### 7.9 Robustness
-- Fitted-LR truth: same findings (gaps −0.004 to −0.027, tuning +0.015 / +0.017, nested wrong 23.2%, naive 33.8%, hold-out 36.5%; main design 25.3 / 38.9 / 35.7). LR becomes truly best in 11.7% instead of 3.9%, as expected. These side runs still use the skipping rule at n = 200, 5%.
-- Reweighted rules: TabPFN truly best in 82 to 86%, tuning effect +0.015 to +0.019. Differences below about 0.005 are noise (the check has only 24 conditions and 40 seeds).
+- Fitted-LR truth: same findings (gaps −0.004 to −0.027, tuning +0.015 / +0.017, nested wrong 23.2%, naive 33.8%, hold-out 36.5%; main design 25.3 / 38.9 / 35.7). LR becomes truly best in 11.7% instead of 3.9%, as expected. This run still uses the skipping rule at n = 200, 5%.
+- Reweighted rules (960 replications per model and variant, re-run with the fixed count): TabPFN truly best in 83 to 86% (main 83%), tuning effect +0.025 to +0.026 for LR and +0.020 to +0.021 for XGBoost (main +0.026 / +0.021), best of three wrong in 31 to 37% with nested CV, 48 to 52% naive, 41 to 44% hold-out (main 35 / 50 / 44). The hold-out AUC gap at n = 200, 5% is negative in every variant (−0.011 to −0.037). Differences below about 0.005 are noise (24 conditions, 40 seeds). These are small-n, low-rate conditions, so the rates are higher than in the full grid.
 
 ---
 
 ## 8. Limits to say yourself
 - Results depend on the simulated rules and on one covariate set (Telco).
-- n = 200 at 5%: the number of positives is fixed at 10 (no draws skipped). Open: re-run the side checks with the fixed count, or only state it.
+- n = 200 at 5%: the number of positives is fixed at 10 (no draws skipped). The sensitivity check was re-run with it (2026-11-22). Open: the same-size experiment and the alternative truth still use the skip rule; re-run or only state it.
 - XGBoost part of the main results was run on a second machine (small differences replication by replication).
 - RQ5 (real-data check) is not in this version; Taiwan credit default is prepared.
 - No tested explanation for the positive hold-out error or for the PR-AUC hypothesis.

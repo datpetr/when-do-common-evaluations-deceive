@@ -11,7 +11,8 @@ Status: 2026-11-07. A tick means it exists in `paper/`, in `doc/` or in the resu
 - [x] Robustness check against the archived fitted-LR truth (`doc/robustness_v2_2026-11-01.md`)
 - [x] Plasmode simulation is mentioned and cited (Stolte et al., 2025) in `background.md`
 - [x] Decide the n=200, 5%-positive cell: the number of positives is fixed at 10 there (2026-11-22, `doc/fixed_count_2026-11-22.md`); the cell was re-run (`data/results/fixedcount_n200_r5_*.csv`) and `scripts/analyze.py` uses it. Paper, figures and deck updated (paper commit `c881519`)
-- [ ] The sensitivity runs, the same-size experiment and the alternative-truth archive still use the skip rule in the n=200, 5% cell: re-run them with the new code or keep the note in the paper (validity, results)
+- [x] The sensitivity runs were re-run in the n=200, 5% cell with the fixed count (2026-11-22, `doc/sensitivity_2026-11-22.md`, `uv run manage.py sensitivity`); paper Section 4.7, validity and the deck updated
+- [ ] The same-size experiment (74 replications in the cell) and the alternative-truth archive (344) still use the skip rule in the n=200, 5% cell: re-run them or keep the note in the paper (validity, results)
 - [x] Sensitivity and robustness results are in the paper (`results.md`, Section 4.7)
 
 ## Results
@@ -64,7 +65,7 @@ Status: 2026-11-07. A tick means it exists in `paper/`, in `doc/` or in the resu
    - [ ] Make `scripts/analyze.py` fail loudly on a damaged header as well, when it loads the files.
 2. **Analysis code outside the repository.** The tables of `sensitivity_2026-11-03.md` came from an ad-hoc script that is not in `scripts/`.
    - [x] The spread tables are now reproducible (`uv run manage.py spread current`), and the manifest too.
-   - [ ] Add a `sensitivity` mode to `scripts/analyze.py`, so the tables of `sensitivity_2026-11-03.md` can be reproduced with `uv run manage.py analyze ...`.
+   - [x] `scripts/sensitivity.py` reproduces the tables of `sensitivity_2026-11-03.md` (`uv run manage.py sensitivity old`) and of the re-run (`uv run manage.py sensitivity`).
 3. **The sign of the AUC gap depends on the conditions.** Tuned XGBoost with naive CV is slightly pessimistic over the full grid (-0.0033) but slightly optimistic at n = 200, at a 5% rate and on the small-n, low-rate subset (+0.002 to +0.007).
    - [ ] Check the same breakdown for the archived `_v2` results.
    - [x] Report AUC gaps by condition (n, rate), not only as grid averages, in the paper (2026-11-15: `results.md` table `tbl:bycond`, `uv run manage.py bycond current`; XGBoost naive CV is +0.025 at n = 200, 5% rate; +0.014 after the 2026-11-22 re-run with the fixed count).

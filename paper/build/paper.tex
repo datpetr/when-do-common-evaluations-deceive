@@ -578,14 +578,15 @@ while keeping the same rates and best possible AUC: \emph{equal} (all
 points equal to 1), \emph{reversed} (the order of importance reversed)
 and \emph{sparse} (no tech support and high charges removed). They are
 run on 24 conditions (three rules, positive rates of 5\% and 25\%,
-\(n\in\{200,1000\}\), \(k\in\{0,50\}\)) with seeds 0 to 39. In the
-\emph{alternative truth}, the churn probability is a logistic regression
-fitted to the Telco churn labels, in a linear version and in a curved
-version with a squared tenure term and a contract-by-monthly-charges
-interaction. It uses the same pools, estimators and 80 seeds, over 72
-conditions (\(n\in\{200,500,1000\}\), four noise levels, three positive
-rates, two versions) with 5,464 usable replications per model. The
-analysis is descriptive, and we report no significance tests.
+\(n\in\{200,1000\}\), \(k\in\{0,50\}\)) with seeds 0 to 39 (960
+replications per model and variant). In the \emph{alternative truth},
+the churn probability is a logistic regression fitted to the Telco churn
+labels, in a linear version and in a curved version with a squared
+tenure term and a contract-by-monthly-charges interaction. It uses the
+same pools, estimators and 80 seeds, over 72 conditions
+(\(n\in\{200,500,1000\}\), four noise levels, three positive rates, two
+versions) with 5,464 usable replications per model. The analysis is
+descriptive, and we report no significance tests.
 
 \subsection{Computing environment}\label{sec:compute}
 
@@ -765,9 +766,9 @@ the true AUC of the same models. The observed values and the true values
 of the final models reproduce the main results exactly for LR and
 TabPFN; for XGBoost they agree on average (mean difference below 0.001)
 but not replication by replication (\sref{sec:validity}). This
-comparison is made with the earlier main run, because these 8
-conditions, like the sensitivity runs, were generated with the skip rule
-at \(n=200\) and a 5\% rate (\sref{sec:design}).
+comparison is made with the earlier main run, because these 8 conditions
+were generated with the skip rule at \(n=200\) and a 5\% rate
+(\sref{sec:design}).
 
 \begin{table}[t]
 \centering\footnotesize\setlength{\tabcolsep}{3pt}
@@ -1008,23 +1009,27 @@ LR is the truly best model in & 3.9\% & 11.7\% \\
 \end{tabular}
 \end{table*}
 
-\emph{Alternative weights.} In the three variants of the rule (874 to
-892 replications each), TabPFN was the truly best model in 82\% to 86\%
-of replications (85\% in the same conditions of the main design). The
-tuning effect was \(+0.016\) to \(+0.019\) for LR and \(+0.015\) to
-\(+0.017\) for XGBoost (main design \(+0.017\) for both). The best of
-three models was wrong in 30\% to 38\% of replications with nested CV,
-44\% to 52\% with naive CV and 39\% to 43\% with the hold-out (main
-design 32\%, 46\% and 41\%). The hold-out PR-AUC gap at a 5\% rate was
-\(+0.082\) to \(+0.097\) (main design \(+0.097\)). The reversed variant,
-which gave the lowest true AUCs of the three, gave XGBoost its best
-showing: it was the truly best model in 13.6\% of replications. These
-differences between variants are at the level of the sampling noise of
-the subset, about 0.002 to 0.003 for a hold-out gap, so only differences
-larger than about 0.005 should be interpreted. The variants, like the
-same-size experiment, were generated with the earlier rule at \(n=200\)
-and a 5\% rate, so the main-design values quoted here are those of the
-same conditions and seeds of the main run with that rule.
+\emph{Alternative weights.} In the three variants of the rule (960
+replications per model each, the same number as the main design in these
+conditions), TabPFN was the truly best model in 83\% to 86\% of
+replications (83\% in the same conditions of the main design). The
+tuning effect was \(+0.025\) to \(+0.026\) for LR and \(+0.020\) to
+\(+0.021\) for XGBoost (main design \(+0.026\) and \(+0.021\)). The best
+of three models was wrong in 31\% to 37\% of replications with nested
+CV, 48\% to 52\% with naive CV and 41\% to 44\% with the hold-out (main
+design 35\%, 50\% and 44\%). The hold-out PR-AUC gap at a 5\% rate was
+\(+0.063\) to \(+0.070\) (main design \(+0.064\)). In the \(n=200\), 5\%
+cell the hold-out AUC gap is negative for every model in every variant
+(\(-0.011\) to \(-0.037\)), as in the main design (\(-0.016\) to
+\(-0.030\)). The reversed variant, which gave the lowest true AUCs of
+the three, gave XGBoost its best showing: it was the truly best model in
+12.5\% of replications. These differences between variants are at the
+level of the sampling noise of the subset, about 0.002 to 0.003 for a
+hold-out gap, so only differences larger than about 0.005 should be
+interpreted. The \(n=200\), 5\% cell of the variants was re-run with the
+number of positives fixed at 10, like the main design
+(\sref{sec:design}), so the variants and the main-design values quoted
+here use the same sampling rule.
 
 \section{Discussion}\label{sec:discussion}
 
@@ -1148,17 +1153,17 @@ trains on less data; we have not tested this.
 
 \textbf{Internal validity.} All results come from one version of the
 code and one set of package versions, with TabPFN at its default
-settings. The sensitivity runs, the same-size experiment and the
-alternative-truth runs were generated with the earlier rule at \(n=200\)
-and a 5\% rate (draws with fewer than 10 positives skipped), so their
-comparison with the main run is not like for like in that condition.
-XGBoost is tuned by a small random search (8 of 96 combinations), which
-limits the selection optimism it can show. LR and XGBoost evaluate a
-similar number of candidates, so the number of tuned hyperparameters is
-not separated from the size of the search. The customers are split into
-training and truth pools once, with one seed, so all replications share
-the same 2,113 truth customers and any peculiarity of that pool affects
-every gap alike; other splits were not examined.
+settings. The same-size experiment and the alternative-truth runs were
+generated with the earlier rule at \(n=200\) and a 5\% rate (draws with
+fewer than 10 positives skipped), so their comparison with the main run
+is not like for like in that condition. XGBoost is tuned by a small
+random search (8 of 96 combinations), which limits the selection
+optimism it can show. LR and XGBoost evaluate a similar number of
+candidates, so the number of tuned hyperparameters is not separated from
+the size of the search. The customers are split into training and truth
+pools once, with one seed, so all replications share the same 2,113
+truth customers and any peculiarity of that pool affects every gap
+alike; other splits were not examined.
 
 \textbf{External validity.} The study uses one set of covariates (7,043
 telecom customers), one family of rules, sample sizes up to 1,000 and

@@ -1,5 +1,7 @@
 # Sensitivity check: do the conclusions depend on the weights of the churn rule? (2026-11-03)
 
+> **Superseded on 2026-11-22 by `sensitivity_2026-11-22.md`** (the n = 200, 5% cell re-run with a fixed count of 10 positives). This file records the skip-rule run; its tables are reproduced by `uv run manage.py sensitivity old`.
+
 **Question.** The true churn rule is hand-written: its weights and cut-offs are our own choices. Do the main conclusions change if the weights change?
 
 **Setup**
@@ -11,7 +13,7 @@
 - **Grid:** a subset of the main design: 3 rules × 2 rates (5%, 25%) × 2 n (200, 1000) × 2 noise levels (0, 50) = 24 conditions, seeds 0–39. Kept replications: 882 (`equal`), 892 (`reversed`), 874 (`sparse`), the same for LR+XGB and TabPFN.
 - **Baseline ("base"):** the main design (`results_new_*`) restricted to the same 24 conditions and seeds 0–39 (878 replications).
 - **Files:** `data/results/sensitivity_{equal,reversed,sparse}_{lrxgb,tabpfn}.csv`. The header of the three TabPFN files was missing its first four column names (`model,estimator,metric,value`); it was repaired on 2026-11-03, and the originals were kept outside the repository.
-- Gap = observed minus true, as in `results_review_2026-10-25.md`. The tables were produced with an ad-hoc script that is not in `scripts/` yet.
+- Gap = observed minus true, as in `results_review_2026-10-25.md`. The tables were first produced with an ad-hoc script; `scripts/sensitivity.py` now reproduces them (`uv run manage.py sensitivity old`, differences of 0.1-0.3 points in the hold-out wrong-choice rate from tie handling).
 
 ## Verdict
 

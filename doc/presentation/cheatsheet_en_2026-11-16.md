@@ -38,7 +38,7 @@ Deck: https://claude.ai/artifact/Qdrczf8DYDb7buQ7PrjCCc · 17 slides, about 15 m
 
 ## Limits (say them before they are asked)
 - Results depend on the simulated rules and one covariate set (Telco).
-- n = 200 at 5% positives: the number of positives is fixed at 10 (no draws skipped). The side checks (sensitivity, same-size, alternative truth) still use the old skip rule there. Open: re-run them or only state it.
+- n = 200 at 5% positives: the number of positives is fixed at 10 (no draws skipped). The sensitivity check was re-run with the fixed count (2026-11-22); the same-size experiment and the alternative truth still use the old skip rule there. Open: re-run them or only state it.
 - Real-data check (RQ5) not done; Taiwan credit default data is prepared.
 - Positive hold-out error has no tested explanation.
 - Part of the XGBoost results ran on a second machine.

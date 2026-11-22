@@ -12,7 +12,7 @@
 <div class="tile hi"><x-icon name="CheckCircle"></x-icon><p>Fitted-LR truth</p><p class="s">72 conditions, same findings</p></div>
 <div class="tile hi"><x-icon name="CheckCircle"></x-icon><p>3 reweighted rules</p><p class="s">24 conditions, same findings</p></div>
 </div>
-<p class="ctitle" style="margin-top:6px;">Same numbers in both</p>
+<p class="ctitle" style="margin-top:6px;">Fitted-LR truth vs main design</p>
 <div class="tiles">
 <div class="tile"><x-icon name="Verified"></x-icon><p>Nested CV</p><p class="s">wrong 23–25%</p></div>
 <div class="tile"><x-icon name="Warning"></x-icon><p>Naive CV</p><p class="s">wrong 34–39%</p></div>
@@ -20,5 +20,5 @@
 </div>
 </div>
 </div>
-<aside>About 1 minute. Alternative truth: the churn probability is a logistic regression fitted to the Telco labels (linear and curved versions, 72 conditions, 5,464 usable replications per model). Main findings unchanged: gaps −0.004 to −0.027 (main design −0.003 to −0.026), tuning +0.015 and +0.017 (main +0.018 and +0.017), nested CV wrong 23.2 percent (main 25.3), naive 33.8 (main 38.9), hold-out 36.5 (main 35.7). LR is truly best in 11.7 percent instead of 3.9, as expected since the truth is itself a logistic regression. Alternative weights: three variants (equal, reversed, sparse) on 24 conditions and seeds 0 to 39; TabPFN truly best in 82 to 86 percent, tuning effect +0.015 to +0.019. Caveat: this check is small, so only differences above about 0.005 mean anything. These runs, like the same-size experiment, still use the earlier skipping rule at n = 200 and 5%.</aside>
+<aside>About 1 minute. Alternative truth: the churn probability is a logistic regression fitted to the Telco labels (linear and curved versions, 72 conditions, 5,464 usable replications per model). Main findings unchanged: gaps −0.004 to −0.027 (main design −0.003 to −0.026), tuning +0.015 and +0.017 (main +0.018 and +0.017), nested CV wrong 23.2 percent (main 25.3), naive 33.8 (main 38.9), hold-out 36.5 (main 35.7). LR is truly best in 11.7 percent instead of 3.9, as expected since the truth is itself a logistic regression. Alternative weights: three variants (equal, reversed, sparse) on 24 conditions and seeds 0 to 39, 960 replications per model, with the count fixed at 10 at n = 200 and 5% like the main design. TabPFN truly best in 83 to 86 percent (main 83), tuning effect +0.025 to +0.026 for LR and +0.020 to +0.021 for XGBoost (main +0.026 and +0.021), nested CV wrong 31 to 37 percent (main 35), naive 48 to 52 (main 50), hold-out 41 to 44 (main 44). These are small-sample conditions, so the rates are higher than in the full grid. Caveat: this check is small, so only differences above about 0.005 mean anything. The fitted-truth runs, like the same-size experiment, still use the earlier skipping rule at n = 200 and 5%.</aside>
 </section>

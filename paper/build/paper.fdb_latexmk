@@ -1,6 +1,6 @@
 # Fdb version 4
-["pdflatex"] 1795344055.54385 "/home/master/Documents/private/studying/university/METU/sem_7/STAT499/paper/build/paper.tex" "paper/build/paper.pdf" "paper" 1795344056.59947 0
-  "/home/master/Documents/private/studying/university/METU/sem_7/STAT499/paper/build/paper.tex" 1795344054.37134 70262 02b08f2f3ac651c0018092ea86d18c18 ""
+["pdflatex"] 1795358136.23818 "/home/master/Documents/private/studying/university/METU/sem_7/STAT499/paper/build/paper.tex" "paper/build/paper.pdf" "paper" 1795358137.33963 0
+  "/home/master/Documents/private/studying/university/METU/sem_7/STAT499/paper/build/paper.tex" 1795358136.06888 70483 958d1e00243e81e29b3eddc75934e46b ""
   "/usr/share/texmf-dist/fonts/enc/dvips/base/8r.enc" 1775415801 4850 80dc9bab7f31fb78a000ccfed0e27cab ""
   "/usr/share/texmf-dist/fonts/enc/dvips/newtx/ntx-ec-tlf.enc" 1775415801 2914 fdbc4a54b9bc76f4551b5303f2737d33 ""
   "/usr/share/texmf-dist/fonts/enc/dvips/newtx/ntx-ot1-tlf.enc" 1775415801 2083 60e36f8eac802fcaf19eabe2633b406e ""
@@ -162,9 +162,9 @@
   "/usr/share/texmf-dist/web2c/texmf.cnf" 1775415801 43569 fd570f2fa160877d211e859f687312ba ""
   "/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map" 1794766170 5381098 9f966685d344a3d34adbc94f52661a01 ""
   "/var/lib/texmf/web2c/pdftex/pdflatex.fmt" 1794766145 2328199 9b45872b46fc873f67976ccab40fd3ee ""
-  "paper/build/paper.aux" 1795344056.48055 13807 0fa9701a95b5c664d5067d819509a65c "pdflatex"
-  "paper/build/paper.out" 1795344056.48255 4620 7488f827148319cfcf3fc1f2061b32d2 "pdflatex"
-  "paper/build/paper.tex" 1795344054.37134 70262 02b08f2f3ac651c0018092ea86d18c18 ""
+  "paper/build/paper.aux" 1795358137.22058 13807 0fa9701a95b5c664d5067d819509a65c "pdflatex"
+  "paper/build/paper.out" 1795358137.22258 4620 7488f827148319cfcf3fc1f2061b32d2 "pdflatex"
+  "paper/build/paper.tex" 1795358136.06888 70483 958d1e00243e81e29b3eddc75934e46b ""
   "paper/figures/fig_choice.pdf" 1795344012.01204 28281 b8d1c52ef2f90f6754e2c082a28bce07 ""
   "paper/figures/fig_gap.pdf" 1795344010.88316 27845 fed6a41a39d535d069d2ff7af116a56e ""
   "paper/figures/fig_misses.pdf" 1795344011.20312 22010 f624242b8fc86d9df33c24228bf4b7ce ""
