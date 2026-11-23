@@ -13,6 +13,7 @@ DESCRIPTION = "Write data/results/MANIFEST.md (hashes, coverage, header check, c
 ROOT = Path(__file__).parents[1]
 RES = ROOT / "data/results"
 BASE = ["model", "estimator", "metric", "value", "n", "n_noise", "seed", "boundary", "rate", "seconds"]
+REAL = ["model", "estimator", "metric", "value", "n", "seed", "seconds"]  # real_*.csv: the real-data check has no rule, rate or noise columns
 KEY = ["boundary", "rate", "n", "n_noise", "seed"]
 PACKAGES = ["scikit-learn", "xgboost", "tabpfn", "torch", "numpy", "pandas", "scipy"]
 # who ran each file cannot be read from the file: it is kept by hand in data/results/provenance.csv (columns file, produced_on, note)
@@ -40,10 +41,16 @@ def describe(path):
     """One manifest row; the header is checked before the file is read as a table, so a damaged header is reported, not parsed."""
     with open(path) as f:
         header = next(csv.reader(f))
-    ok = header in (BASE, BASE + ["variant"])
+    real = header == REAL
+    ok = real or header in (BASE, BASE + ["variant"])
     row = {"file": str(path.relative_to(RES)), "MB": f"{path.stat().st_size / 1e6:.1f}", "sha256": sha256(path)[:12],
            "header": "ok" if ok else "DAMAGED: " + ",".join(header[:4]) + ",..."}
-    if ok:
+    if real:
+        d = pd.read_csv(path, usecols=["model", "n", "seed"])
+        row.update({"models": "+".join(sorted(d.model.unique())), "replications": d.groupby(["n", "seed"]).ngroups,
+                    "conditions": d.n.nunique(), "seeds": f"{d.seed.min()}-{d.seed.max()}", "n": ",".join(map(str, sorted(d.n.unique()))),
+                    "rules": "-", "variant": "-"})
+    elif ok:
         d = pd.read_csv(path, usecols=["model", "n", "n_noise", "seed", "boundary", "rate"] + (["variant"] if "variant" in header else []))
         row.update({"models": "+".join(sorted(d.model.unique())), "replications": d.groupby(KEY).ngroups,
                     "conditions": d[KEY[:-1]].drop_duplicates().shape[0], "seeds": f"{d.seed.min()}-{d.seed.max()}",
