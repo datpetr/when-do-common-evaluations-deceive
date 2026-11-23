@@ -20,11 +20,13 @@ CREDIT_REST = [c for c in CREDIT_MONEY if c not in CREDIT_BILL]
 CREDIT_CAT = ["EDUCATION", "MARRIAGE"]
 
 
-def credit_preprocessor(money="mixed"):
+def credit_preprocessor(money="mixed", encoded=False):
     """Unfitted LR pipeline for load_credit(encode=False); everything is fitted inside the training fold.
     Money columns (skewed, BILL_AMT < 0 and PAY_AMT = 0 occur): 'none' | 'cbrt' | 'yj' | 'boxcox' for all of them,
     or 'mixed' = cube root on BILL_AMT (YJ's lambda ~0.85 barely bends it) and Yeo-Johnson on LIMIT_BAL and PAY_AMT.
-    Box-Cox needs x > 0, so the training min/max are mapped to [1, 2] first (clip: unseen values stay inside)."""
+    Box-Cox needs x > 0, so the training min/max are mapped to [1, 2] first (clip: unseen values stay inside).
+    encoded=True is for load_credit(encode=True) (EDUCATION and MARRIAGE already dummies): the dummies are z-scored like the one-hot
+    columns of the default, so the same pipeline can sit on the frame XGBoost and TabPFN get."""
     t = {"mixed": None, "none": StandardScaler(),
          "cbrt": make_pipeline(FunctionTransformer(np.cbrt), StandardScaler()),
          "yj": PowerTransformer("yeo-johnson"),
@@ -32,10 +34,9 @@ def credit_preprocessor(money="mixed"):
     cbrt = make_pipeline(FunctionTransformer(np.cbrt), StandardScaler())
     money_t = ([("bill", cbrt, CREDIT_BILL), ("yj", PowerTransformer("yeo-johnson"), CREDIT_REST)] if money == "mixed"
                else [("money", t, CREDIT_MONEY)])
-    return ColumnTransformer([*money_t,
-                              ("cat", make_pipeline(OneHotEncoder(drop="first", handle_unknown="ignore", sparse_output=False),
-                                                    StandardScaler()), CREDIT_CAT)],
-                             remainder=StandardScaler(), verbose_feature_names_out=False).set_output(transform="pandas")
+    cat = [] if encoded else [("cat", make_pipeline(OneHotEncoder(drop="first", handle_unknown="ignore", sparse_output=False),
+                                                     StandardScaler()), CREDIT_CAT)]
+    return ColumnTransformer([*money_t, *cat], remainder=StandardScaler(), verbose_feature_names_out=False).set_output(transform="pandas")
 
 
 if __name__ == "__main__":

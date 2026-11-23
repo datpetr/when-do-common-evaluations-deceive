@@ -24,3 +24,5 @@ same_size_n200_r5_lrxgb.csv,"MacBook Pro M5, 32 GB","n=200 at 5% re-run with the
 same_size_n200_r5_tabpfn.csv,"MacBook Pro M5, 32 GB","n=200 at 5% re-run with the number of positives fixed at 10 for the same-size experiment; entry added by Claude on 2026-11-22"
 archive/altruth_n200_r5_lrxgb_v2.csv,"MacBook Pro M5, 32 GB","n=200 at 5% re-run with the number of positives fixed at 10 for the alternative truth (_v2; code of commit 02002d9 plus the fixed-count rule); entry added by Claude on 2026-11-22"
 archive/altruth_n200_r5_tabpfn_v2.csv,"MacBook Pro M5, 32 GB","n=200 at 5% re-run with the number of positives fixed at 10 for the alternative truth (_v2; code of commit 02002d9 plus the fixed-count rule); entry added by Claude on 2026-11-22"
+real_credit_lrxgb.csv,"MacBook Pro M5, 32 GB","real-data check on Taiwan credit default (RQ5): n = 200/500/1000, seeds 0-79, reference set of 9,000 rows (seed 0); entry added by Claude on 2026-11-23"
+real_credit_tabpfn.csv,"MacBook Pro M5, 32 GB","real-data check on Taiwan credit default (RQ5): n = 200/500/1000, seeds 0-79, reference set of 9,000 rows (seed 0); entry added by Claude on 2026-11-23"

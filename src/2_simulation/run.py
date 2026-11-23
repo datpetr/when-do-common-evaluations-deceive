@@ -34,8 +34,9 @@ def folds(seed):
     return StratifiedKFold(CFG.evaluation.cv_folds, shuffle=True, random_state=seed)
 
 
-def models(seed):
-    lr = GridSearchCV(make_pipeline(lr_preprocessor(), LogisticRegression(max_iter=2000)),
+def models(seed, lr_pre=None):
+    """lr_pre: the unfitted LR preprocessing (default: the simulation's, features.lr_preprocessor)."""
+    lr = GridSearchCV(make_pipeline(lr_pre or lr_preprocessor(), LogisticRegression(max_iter=2000)),
                       {"logisticregression__C": CFG.lr.C}, scoring="roc_auc", cv=folds(seed))
     xgb = RandomizedSearchCV(XGBClassifier(n_jobs=1, random_state=seed, device=os.environ.get("XGB_DEVICE", "cpu")), CFG.xgb.grid(),
                              n_iter=CFG.xgb.n_iter, scoring="roc_auc", cv=folds(seed), random_state=seed)
@@ -77,16 +78,24 @@ def run_one(gen, n, n_noise, seed, truth, names=None, same_size=False):
     X, y, _ = gen.draw(n, n_noise, rng=rng, replace=False, n_pos=k)
     if y.sum() < MIN_POS:
         return None
+    return evaluate(X, y, truth, seed, names, same_size).assign(n=n, n_noise=n_noise, seed=seed)
+
+
+def evaluate(X, y, truth, seed, names=None, same_size=False, lr_pre=None):
+    """Observed (naive CV, nested CV, hold-out) and reference performance of every model for one training sample (X, y).
+
+    truth = (Xt, yt, wt): the simulation passes every held-out customer twice with soft-label weights wt; a real-data reference set has
+    wt = None and its own labels yt (src/2_simulation/real.py). Returns one row per (model, estimator, metric)."""
     thr = y.mean()  # ponytail: fixed threshold = training prevalence for F1/acc; tune in the inner CV if F1 matters
     Xt, yt, wt = truth
     Xa, Xb, ya, yb = train_test_split(X, y, test_size=CFG.evaluation.holdout_test_size, stratify=y, random_state=seed)
     rows = []
-    for name, est in models(seed).items():
+    for name, est in models(seed, lr_pre).items():
         if names and name not in names:
             continue
         est.fit(X, y)  # final model on all n rows
         pt = est.predict_proba(Xt)[:, 1]
-        res = {"true": metrics(yt, np.r_[pt, pt], wt, thr)}
+        res = {"true": metrics(yt, pt if wt is None else np.r_[pt, pt], wt, thr)}
         tuned = hasattr(est, "best_estimator_")
         if same_size:
             oof, on_truth = cv_with_truth(est.best_estimator_ if tuned else est, X, y, Xt, seed)
@@ -105,7 +114,7 @@ def run_one(gen, n, n_noise, seed, truth, names=None, same_size=False):
             res["nested_cv"] = metrics(y, cross_val_predict(est, X, y, cv=folds(seed), method="predict_proba")[:, 1], thr=thr) if tuned else res["naive_cv"]
             res["holdout"] = metrics(yb, est.fit(Xa, ya).predict_proba(Xb)[:, 1], thr=thr)
         rows += [{"model": name, "estimator": e, "metric": m, "value": v} for e, d in res.items() for m, v in d.items()]
-    return pd.DataFrame(rows).assign(n=n, n_noise=n_noise, seed=seed)
+    return pd.DataFrame(rows)
 
 
 if __name__ == "__main__":  # one cheap condition end to end; checks shape, truth and no leakage into the pipeline
