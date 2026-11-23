@@ -1,6 +1,6 @@
 # Results manifest
 
-*Generated 2026-11-23 07:27 by `uv run manage.py manifest`. Regenerate it whenever a result file changes.*
+*Generated 2026-11-23 09:44 by `uv run manage.py manifest`. Regenerate it whenever a result file changes.*
 
 Which file belongs to which design is described in `archive/README.md` (older designs) and in `doc/results_review_*.md`, `doc/sensitivity_*.md` (current design and its variants). `header` is checked against the expected column names, so a damaged header is reported here.
 
@@ -10,8 +10,10 @@ Which file belongs to which design is described in `archive/README.md` (older de
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | fixedcount_n200_r5_lrxgb.csv | 3.5 | f15307fbb306 | ok | LR+XGB | 960 | 12 | 0-79 | 200 | additive,interaction,rules | - | df8eb5a 2026-11-22 | 2026-11-21 | MacBook Pro M5, 32 GB (n=200 at 5% re-run with the number of positives fixed at 10; LR and TabPFN reproduce the old rows exactly on the 24 seed pairs that already had 10 positives, XGBoost does not (different machine); entry added by Claude on 2026-11-22 from the author's instruction to run it on the MacBook, correct it if wrong) |
 | fixedcount_n200_r5_tabpfn.csv | 1.9 | c6557a58b44f | ok | TabPFN | 960 | 12 | 0-79 | 200 | additive,interaction,rules | - | df8eb5a 2026-11-22 | 2026-11-22 | MacBook Pro M5, 32 GB (same cell, TabPFN; entry added by Claude on 2026-11-22 from the author's instruction to run it on the MacBook, correct it if wrong) |
-| real_credit_lrxgb.csv | 0.7 | 09992999ace8 | ok | LR+XGB | 240 | 3 | 0-79 | 200,500,1000 | - | - | 24d63ce 2026-11-23 | 2026-11-22 | MacBook Pro M5, 32 GB (real-data check on Taiwan credit default (RQ5): n = 200/500/1000, seeds 0-79, reference set of 9,000 rows (seed 0); entry added by Claude on 2026-11-23) |
-| real_credit_tabpfn.csv | 0.4 | b7ecde255bab | ok | TabPFN | 240 | 3 | 0-79 | 200,500,1000 | - | - | 24d63ce 2026-11-23 | 2026-11-22 | MacBook Pro M5, 32 GB (real-data check on Taiwan credit default (RQ5): n = 200/500/1000, seeds 0-79, reference set of 9,000 rows (seed 0); entry added by Claude on 2026-11-23) |
+| real_credit_lrxgb.csv | 0.7 | 1c8aab167d97 | ok | LR+XGB | 240 | 3 | 0-79 | 200,500,1000 | - | - | 355ce8c 2026-11-23 | 2026-11-23 | MacBook Pro M5, 32 GB (real-data check on Taiwan credit default (RQ5): n = 200/500/1000, seeds 0-79, reference set of 9,000 rows (seed 0); samples of n = 200/500/1000 disjoint within a seed; entry added by Claude on 2026-11-23) |
+| real_credit_tabpfn.csv | 0.4 | c1969f82c9a1 | ok | TabPFN | 240 | 3 | 0-79 | 200,500,1000 | - | - | 355ce8c 2026-11-23 | 2026-11-23 | MacBook Pro M5, 32 GB (real-data check on Taiwan credit default (RQ5): n = 200/500/1000, seeds 0-79, reference set of 9,000 rows (seed 0); samples of n = 200/500/1000 disjoint within a seed; entry added by Claude on 2026-11-23) |
+| real_telco_lrxgb.csv | 0.7 | 9c0b1d1c2317 | ok | LR+XGB | 240 | 3 | 0-79 | 200,500,1000 | - | - | 355ce8c 2026-11-23 | 2026-11-23 | MacBook Pro M5, 32 GB (real-data secondary check on Telco churn (RQ5): n = 200/500/1000, seeds 0-79, reference set of 2,113 rows (seed 0), samples disjoint within a seed; entry added by Claude on 2026-11-23) |
+| real_telco_tabpfn.csv | 0.4 | 3abca7a37898 | ok | TabPFN | 240 | 3 | 0-79 | 200,500,1000 | - | - | 355ce8c 2026-11-23 | 2026-11-23 | MacBook Pro M5, 32 GB (real-data secondary check on Telco churn (RQ5): n = 200/500/1000, seeds 0-79, reference set of 2,113 rows (seed 0), samples disjoint within a seed; entry added by Claude on 2026-11-23) |
 | results_new_lrxgb.csv | 30.3 | 2fd2988f0ff6 | ok | LR+XGB | 8220 | 108 | 0-79 | 200,500,1000 | additive,interaction,rules | - | 1e78fdd 2026-10-25 | 2026-10-26 | XGBoost: Lenovo Legion 5 (Ryzen 5 4600H, GTX 1650 Ti); LR rerun reproduces exactly on MacBook Pro M5 (stated by the author on 2026-11-07; earlier entry (MacBook) was wrong for XGBoost; the rows of n=200 at 5% are superseded by fixedcount_n200_r5_*.csv (analyze.py RERUN)) |
 | results_new_tabpfn.csv | 15.8 | 4ec02634257e | ok | TabPFN | 8220 | 108 | 0-79 | 200,500,1000 | additive,interaction,rules | - | b9f9c74 2026-10-26 | 2026-10-26 | MacBook Pro M5, 32 GB (stated by the author on 2026-11-06; the rows of n=200 at 5% are superseded by fixedcount_n200_r5_*.csv (analyze.py RERUN)) |
 | same_size_lrxgb.csv | 3.0 | 160eedd66d22 | ok | LR+XGB | 434 | 24 | 0-19 | 200,1000 | additive,interaction,rules | - | b313819 2026-11-07 | 2026-11-06 | unknown (add to provenance.csv) |
@@ -44,7 +46,7 @@ Which file belongs to which design is described in `archive/README.md` (older de
 
 This is the environment now, which may differ from the one that produced older files.
 
-- Code version: `24d63ce` (branch `master`)
+- Code version: `355ce8c` (branch `master`)
 - Machine: macOS-26.6.2-arm64-arm-64bit, Apple M5
 - Python 3.12.13; scikit-learn 1.9.1, xgboost 3.4.1, tabpfn 9.2.0, torch 2.14.1, numpy 2.5.4, pandas 3.0.6, scipy 1.18.1
 - `uv.lock` SHA-256: `6ae3158e8f4b`
