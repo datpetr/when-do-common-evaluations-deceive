@@ -110,23 +110,31 @@ def main(design="current"):
     out += ["## 6. Other metrics (mean gaps; for Brier and log loss a positive gap is pessimistic)\n",
             md(w[w.metric.isin(["brier", "logloss", "f1", "acc"])].groupby(["metric", "model"])[[e + "_gap" for e in EST]].mean())]
 
-    out += ["## 7. Regression of the AUC gap (OLS, SE clustered by seed)\n",
-            "n as log(n/500), noise as columns/100, rate as log(rate/0.25); reference = LR and the first rule listed below.\n"]
     ref = "additive" if "additive" in set(auc.boundary) else "linear"
     rules = [ref] + sorted(set(auc.boundary) - {ref})
-    X = pd.DataFrame({"Intercept": 1.0, "log(n/500)": np.log(auc.n / 500), "noise/100": auc.n_noise / 100,
-                      "log(rate/0.25)": np.log(auc.rate / 0.25)}, index=auc.index)
-    for m in models[1:]:
-        X[f"{m} (vs LR)"] = (auc.model == m).astype(float)
-    for r in rules[1:]:
-        X[f"rule: {r} (vs {ref})"] = (auc.boundary == r).astype(float)
-    reg = {}
-    for e in EST:
-        b, se = ols_clustered(auc[e + "_gap"].values, X.values, auc.seed)
-        reg[e] = [f"{bi:+.4f} ({si:.4f})" for bi, si in zip(b, se)]
-    out += [md(pd.DataFrame(reg, index=pd.Index(X.columns, name="term")))]
 
-    out += ["## 8. True AUC\n"]
+    def regression(d):
+        X = pd.DataFrame({"Intercept": 1.0, "log(n/500)": np.log(d.n / 500), "noise/100": d.n_noise / 100,
+                          "log(rate/0.25)": np.log(d.rate / 0.25)}, index=d.index)
+        for m in models[1:]:
+            X[f"{m} (vs LR)"] = (d.model == m).astype(float)
+        for r in rules[1:]:
+            X[f"rule: {r} (vs {ref})"] = (d.boundary == r).astype(float)
+        reg = {}
+        for e in EST:
+            b, se = ols_clustered(d[e + "_gap"].values, X.values, d.seed)
+            reg[e] = [f"{bi:+.4f} ({si:.4f})" for bi, si in zip(b, se)]
+        return md(pd.DataFrame(reg, index=pd.Index(X.columns, name="term")))
+
+    out += ["## 7. Regression of the AUC gap (OLS, SE clustered by seed)\n",
+            "n as log(n/500), noise as columns/100, rate as log(rate/0.25); reference = LR and the first rule listed below.\n", regression(auc)]
+
+    out += ["## 8. Regression of the PR-AUC, Brier and log-loss gaps (same model as section 7)\n",
+            "Same terms and standard errors as section 7. Gap = observed minus true. For Brier score and log loss, lower is better, so a positive gap is pessimistic; for PR-AUC and AUC a positive gap is optimistic.\n"]
+    for metric, title in [("prauc", "PR-AUC"), ("brier", "Brier score"), ("logloss", "Log loss")]:
+        out += [f"### {title}\n", regression(w[w.metric == metric])]
+
+    out += ["## 9. True AUC\n"]
     for by in ["n", "n_noise", "boundary", "rate"]:
         out += [md(auc.pivot_table(index=by, columns="model", values="true")[models], "{:.4f}")]
     print("\n".join(out))
