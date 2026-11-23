@@ -5,15 +5,19 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-DESCRIPTION = "Real-data check: Taiwan credit default, gap against a held-out reference set (redirect > file.md to save)"
+DESCRIPTION = "Real-data check: gap against a held-out reference set (args: credit | telco; redirect > file.md to save)"
 RES = Path(__file__).parents[1] / "data/results"
-FILES = [RES / "real_credit_lrxgb.csv", RES / "real_credit_tabpfn.csv"]
+NAMES = {"credit": "Taiwan credit default", "telco": "Telco churn"}
+
+
+def files(dataset):
+    return [RES / f"real_{dataset}_lrxgb.csv", RES / f"real_{dataset}_tabpfn.csv"]
 EST = ["naive_cv", "nested_cv", "holdout"]
 MODELS = ["LR", "XGB", "TabPFN"]
 
 
-def load_real():
-    d = pd.concat([pd.read_csv(f) for f in FILES])
+def load_real(dataset):
+    d = pd.concat([pd.read_csv(f) for f in files(dataset)])
     assert not d.duplicated(["n", "seed", "model", "estimator", "metric"]).any(), "duplicate rows"
     assert d["value"].notna().all(), "missing values"
     return wide(d, ["n", "seed"])
@@ -74,15 +78,16 @@ def optimism(w, by):
     return table([[*k, ms(g.sel)] for k, g in a.groupby(by)], [*by, "naive minus nested AUC"])
 
 
-def ref_noise(w):
+def ref_noise(w, dataset):
     """Standard error of the reference AUC: Hanley-McNeil from the mean reference AUC of each model and n, and a bootstrap for one fitted model."""
     sys.path.insert(0, str(Path(__file__).parents[1] / "src/2_simulation"))
+    import os
+    os.environ["REAL_DATASET"] = dataset
     import real as R  # lazy: pulls in the model code
     from sklearn.linear_model import LogisticRegression
     from sklearn.metrics import roc_auc_score
     from sklearn.pipeline import make_pipeline
-    from features import credit_preprocessor
-    X, y, _, ref = R.credit()
+    X, y, _, ref = R.data(dataset)
     yr, nP, nN = y[ref], int(y[ref].sum()), int(len(ref) - y[ref].sum())
 
     def hm(A):
@@ -91,7 +96,7 @@ def ref_noise(w):
     t = w[w.metric == "auc"].groupby(["model", "n"]).true.mean()
     rows = [[m, n, f"{a:.4f}", f"{hm(a):.4f}"] for (m, n), a in t.items()]
     Xs, ys = R.draw(1000, 0)
-    pipe = make_pipeline(credit_preprocessor(encoded=True), LogisticRegression(max_iter=2000)).fit(Xs, ys)
+    pipe = make_pipeline(R.lr_pre(), LogisticRegression(max_iter=2000)).fit(Xs, ys)
     pr, rng = pipe.predict_proba(X.iloc[ref])[:, 1], np.random.default_rng(0)
     boot = [roc_auc_score(yr[i], pr[i]) for i in (rng.integers(0, len(yr), len(yr)) for _ in range(500))]
     head = (f"The reference set has {len(ref):,} rows ({nP:,} positives, {nN:,} negatives). The reference score is itself an estimate: "
@@ -99,12 +104,12 @@ def ref_noise(w):
     return head + table(rows, ["model", "n", "mean reference AUC", "SE of the reference AUC (Hanley-McNeil)"])
 
 
-def main():
-    r, s = load_real(), load_sim()
+def main(dataset="credit"):
+    r, s = load_real(dataset), load_sim()
     reps = r.groupby("model").apply(lambda g: len(g.drop_duplicates(["n", "seed"])), include_groups=False).to_dict()
-    out = ["# Real-data check: Taiwan credit default (RQ5)\n",
-           "One real dataset, one reference split (seed 0, 30% = 9,000 rows, stratified), one reference score per final model. "
-           "Training samples of n = 200 / 500 / 1000 are drawn at random from the other 70% (natural positive count, about 22%). "
+    out = [f"# Real-data check: {NAMES[dataset]} (RQ5)\n",
+           f"One real dataset, one reference split (seed 0, 30% of the rows, stratified), one reference score per final model. "
+           "Training samples of n = 200 / 500 / 1000 are drawn at random from the other 70% (natural positive count; the three samples of a seed are disjoint). "
            "Gap = observed estimate minus the reference score of the final model (trained on all n rows). "
            "**The reference score is itself noisy** (section 8), and the same noise is shared by all replications of a model and n, "
            "so it shifts a mean gap but adds little to the spread across seeds. Mean (SE).\n",
@@ -121,12 +126,12 @@ def main():
            "### Spread of the AUC gap, n = 200\n", spread(s, 200),
            "### Best of the three is not the true best (%)\n", wrong_choice(s, ["n"]),
            "### Selection optimism (naive minus nested AUC)\n", optimism(s, ["model", "n"]),
-           "## 8. Noise of the reference score\n", ref_noise(r)]
+           "## 8. Noise of the reference score\n", ref_noise(r, dataset)]
     print("\n".join(out))
 
 
 def run(args):
-    main()
+    main(*args[:1])
 
 
 if __name__ == "__main__":
