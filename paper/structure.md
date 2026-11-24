@@ -2,7 +2,7 @@
 title: 'When Do Common Evaluations Deceive?'
 subtitle: 'A Simulation Study and Real-Data Check of Performance Estimation for Logistic Regression, XGBoost and TabPFN on Imbalanced Binary Data'
 running-title: 'When Do Common Evaluations Deceive?'
-running-right: 'STAT499 research project · November 2026 – draft'
+running-right: 'STAT499 research project · December 2026 – draft'
 author-block: 'Petr Datsenko\textsuperscript{1}'
 affiliation-block: '\textsuperscript{1}Middle East Technical University'
 keywords: ['performance estimation', 'cross-validation', 'nested cross-validation', 'hold-out', 'imbalanced classification', 'simulation study']

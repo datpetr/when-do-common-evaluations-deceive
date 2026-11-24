@@ -1,0 +1,23 @@
+<section id="fix">
+<p class="eyebrow">METHOD FIX</p>
+<h2>The n = 200, 5% cell</h2>
+<div class="body">
+<ul class="txt fragment" data-fragment-index="1">
+<li>Skipping <b>biased</b> samples</li>
+<li>Now: 10 positives <b>fixed</b></li>
+<li>Everything <b>re-run</b></li>
+</ul>
+<div class="vis fragment" data-fragment-index="2">
+<p class="ctitle">Before and after the fix</p>
+<table class="tbl" style="font-size:32px;">
+<tr><th style="width:52%;">Measure</th><th style="width:24%;">Before</th><th style="width:24%;">After</th></tr>
+<tr><td>Positives in sample</td><td>12.4 (6.2%)</td><td>10 (5.0%)</td></tr>
+<tr><td>Hold-out PR-AUC gap</td><td>+0.151</td><td>+0.100</td></tr>
+<tr><td>Hold-out AUC gap, LR</td><td>+0.027</td><td>−0.016</td></tr>
+<tr><td>Hold-out error, size split</td><td>+0.022</td><td>−0.003</td></tr>
+</table>
+<p class="note">Cell n = 200, 5% positives</p>
+</div>
+</div>
+<aside>About 1.5 minutes. The problem: at n = 200 and a 5% rate a random sample has 10 positives on average, and five-fold CV needs at least 10, so 45 percent of draws fell below the floor and were skipped. That kept only samples with 12.4 positives on average, 6.2 percent: the samples were selected on their outcome, which inflates metrics that depend on prevalence, such as PR-AUC. The fix, one rule for all 108 conditions: where a random draw would fall below 10 positives in more than 1 percent of cases, the count is fixed at its expected value, 10, by redrawing on the same random stream. Only this cell qualifies; every other condition is unchanged, and a seed whose first draw already had 10 positives gives the same sample as before. Effects: hold-out PR-AUC gap +0.151 to +0.100; the hold-out AUC gap in this cell was slightly optimistic (LR +0.027, same conditions) and is now pessimistic (−0.016); the positive hold-out error of +0.022 at n = 200 that I could not explain last time was an artefact of the skipping and is now −0.003. Conclusions are unchanged: the PR-AUC claim for this cell is about a third smaller. Alternatives rejected: a lower floor or fewer folds would change the estimator in 43 percent of replications of the cell; filling up to 80 replications would not remove the bias.</aside>
+</section>

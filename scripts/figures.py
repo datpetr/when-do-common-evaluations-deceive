@@ -229,6 +229,98 @@ def real_spread_choice(frames, path, cut=0.05):
     plt.close(fig)
 
 
+def true_performance(w, path):
+    """True AUC of the final models against the number of irrelevant columns, one panel per sample size: TabPFN stays flat, LR and XGBoost fall."""
+    auc = w[w.metric == "auc"]
+    levels = sorted(auc.n_noise.unique())
+    fig, axes = plt.subplots(1, 3, figsize=(F.width, F.heights["gap"]), sharey=True)
+    for ax, n in zip(axes, NS):
+        for m in MODELS:
+            g = auc[(auc.n == n) & (auc.model == m)].groupby("n_noise")["true"]
+            mean, sem = g.mean().reindex(levels), (g.std() / np.sqrt(g.count())).reindex(levels)
+            ax.errorbar(range(len(levels)), mean, yerr=1.96 * sem, color=F.color[m], marker="o", ms=F.marker_size, lw=F.line_width, capsize=1.5, elinewidth=0.6, label=m)
+        ax.axhline(CFG.truth.ceiling_auc, color="0.6", lw=0.5, ls="--")
+        ax.set_title(f"$n={n}$", fontsize=F.title_size)
+        ax.set_xticks(range(len(levels)), levels)
+        ax.set_xlabel("noise columns")
+    axes[0].set_ylabel("true AUC")
+    handles = [plt.Line2D([], [], color=F.color[m], marker="o", ms=F.marker_size, lw=F.line_width, label=m) for m in MODELS]
+    fig.legend(handles=handles, loc="lower center", ncol=3, frameon=False, fontsize=6.5, bbox_to_anchor=(0.5, -0.02))
+    fig.tight_layout(rect=(0, 0.08, 1, 1), w_pad=0.6)
+    fig.savefig(path)
+    plt.close(fig)
+
+
+def size_split(path):
+    """Gap = training-size effect + estimator error, by sample size and estimator (LR and XGBoost, whole grid, seeds 0-19)."""
+    from scripts.decompose import RES, load as dload
+    w = dload(sorted(RES.glob("same_size_full_*.csv")))
+    x = w[(w.metric == "auc") & w.model.isin(["LR", "XGB"])]
+    fig, axes = plt.subplots(1, 3, figsize=(F.width, F.heights["gap"]), sharey=True)
+    for ax, e in zip(axes, EST):
+        g = x.groupby("n")
+        size, err, tot = g[e + " size"].mean().reindex(NS), g[e + " error"].mean().reindex(NS), g[e + " total"].mean().reindex(NS)
+        se = (g[e + " total"].std() / np.sqrt(g[e + " total"].count())).reindex(NS)
+        xs = np.arange(3)
+        ax.bar(xs - 0.2, size, 0.38, color="0.65", label="training-size effect")
+        ax.bar(xs + 0.2, err, 0.38, color=COLOR[e], label="estimator error")
+        ax.errorbar(xs, tot, yerr=1.96 * se, color="black", marker="D", ms=2.5, lw=0, elinewidth=0.6, capsize=1.5, label="gap (total)")
+        ax.axhline(0, color="0.4", lw=0.5)
+        ax.set_title(LABEL[e], fontsize=F.title_size)
+        ax.set_xticks(xs, NS)
+        ax.set_xlabel("$n$")
+    axes[0].set_ylabel("AUC (LR and XGBoost)")
+    handles = [plt.Rectangle((0, 0), 1, 1, color="0.65"), plt.Rectangle((0, 0), 1, 1, color="0.35"), plt.Line2D([], [], color="black", marker="D", ms=2.5, lw=0)]
+    fig.legend(handles, ["size effect", "estimator error", "gap"], loc="lower center", ncol=3, frameon=False, fontsize=6.5, bbox_to_anchor=(0.5, -0.02))
+    fig.tight_layout(rect=(0, 0.08, 1, 1), w_pad=0.6)
+    fig.savefig(path)
+    plt.close(fig)
+
+
+def prauc_gap(w, path):
+    """PR-AUC gap by sample size, one panel per positive rate; the dotted grey line is the AUC gap of the hold-out for comparison."""
+    pr, auc = w[w.metric == "prauc"], w[w.metric == "auc"]
+    fig, axes = plt.subplots(1, 3, figsize=(F.width, F.heights["gap"]), sharey=True)
+    for ax, rate in zip(axes, F.rates):
+        for e in EST:
+            g = pr[pr.rate == rate].groupby("n")[e + "_gap"]
+            mean, sem = g.mean().reindex(NS), (g.std() / np.sqrt(g.count())).reindex(NS)
+            ax.errorbar(np.arange(3) + DODGE[e], mean, yerr=1.96 * sem, color=COLOR[e], marker=MARK[e], ms=F.marker_size, lw=F.line_width, capsize=1.5, elinewidth=0.6)
+        ax.plot(range(3), auc[auc.rate == rate].groupby("n").holdout_gap.mean().reindex(NS), color="0.5", ls=":", lw=1.0)
+        ax.axhline(0, color="0.4", lw=0.5)
+        ax.set_title(f"{int(rate * 100)}% positives", fontsize=F.title_size)
+        ax.set_xticks(range(3), NS)
+        ax.set_xlabel("$n$")
+    axes[0].set_ylabel("mean PR-AUC gap")
+    fig.tight_layout(rect=(0, 0.08, 1, 1), w_pad=0.6)
+    legend(fig)
+    fig.savefig(path)
+    plt.close(fig)
+
+
+def robustness(path):
+    """Mean AUC gap of the nine model-estimator cells in the main design, under the fitted-LR truth and in the three rule variants."""
+    from scripts.analyze import load as aload
+    from scripts.sensitivity import VARIANTS, load as sload
+    designs = {"main": aload("current")[1], "fitted-LR truth": aload("v2")[1], **{v: sload(v) for v in VARIANTS}}
+    cells = [(m, e) for m in MODELS for e in EST if not (m == "TabPFN" and e == "nested_cv")]
+    colors = ["0.15", "#d98200", "#1f6fb4", "#c8372d", "#3a8f4b"]
+    marks = ["o", "D", "s", "^", "v"]
+    fig, ax = plt.subplots(figsize=(F.width, F.heights["spread"] + 0.3))
+    for k, ((name, w), c, mk) in enumerate(zip(designs.items(), colors, marks)):
+        a = w[w.metric == "auc"]
+        vals = [a[a.model == m][e + "_gap"].mean() for m, e in cells]
+        ax.scatter(vals, np.arange(len(cells)) + (k - 2) * 0.12, color=c, marker=mk, s=9, label=name, zorder=3)
+    ax.axvline(0, color="0.4", lw=0.5)
+    ax.set_yticks(range(len(cells)), [f"{m if m != 'TabPFN' or e != 'naive_cv' else 'TabPFN'}, {'CV' if m == 'TabPFN' and e == 'naive_cv' else LABEL[e]}" for m, e in cells], fontsize=6)
+    ax.invert_yaxis()
+    ax.set_xlabel("mean AUC gap (observed $-$ true)")
+    fig.tight_layout(rect=(0, 0.1, 1, 1))
+    fig.legend(*ax.get_legend_handles_labels(), loc="lower center", ncol=3, frameon=False, fontsize=6, bbox_to_anchor=(0.5, -0.02), columnspacing=1.0, handletextpad=0.3)
+    fig.savefig(path)
+    plt.close(fig)
+
+
 def run(args):
     from pathlib import Path
     out = Path(__file__).parents[1] / "paper/figures"
@@ -244,4 +336,8 @@ def run(args):
     real_gap(frames, out / "fig_real_gap.pdf")
     real_tuning(frames, out / "fig_real_tuning.pdf")
     real_spread_choice(frames, out / "fig_real_spread.pdf")
-    print(f"wrote 8 figures to {out}")
+    true_performance(w, out / "fig_trueperf.pdf")
+    size_split(out / "fig_split.pdf")
+    prauc_gap(w, out / "fig_prauc.pdf")
+    robustness(out / "fig_robust.pdf")
+    print(f"wrote 12 figures to {out}")

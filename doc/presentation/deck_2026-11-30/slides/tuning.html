@@ -1,0 +1,20 @@
+<section id="tuning">
+<p class="eyebrow">RQ2&nbsp;&nbsp;&nbsp;TUNING</p>
+<h2>Tuning adds about +0.018 AUC</h2>
+<div class="body">
+<ul class="txt fragment" data-fragment-index="1">
+<li>Naive scores <b>higher</b></li>
+<li>1 or 5 settings: <b>same</b></li>
+<li>TabPFN: nothing to tune</li>
+</ul>
+<div class="vis fragment" data-fragment-index="2">
+<p class="ctitle">Naive CV minus nested CV (AUC)</p>
+<div class="chart">
+<div class="brow"><p class="blab" style="width:260px;">LR</p><div class="bar r" style="width:420px;background:#b4bbc8"></div><p class="bval">+0.0181</p></div>
+<div class="brow"><p class="blab" style="width:260px;">XGBoost</p><div class="bar r" style="width:399px;"></div><p class="bval">+0.0172</p></div>
+<div class="brow"><p class="blab" style="width:260px;">TabPFN</p><div class="bar " style="width:5px;"></div><p class="bval">0</p></div>
+</div>
+</div>
+</div>
+<aside>About 2 minutes. This answers RQ2. Naive minus nested CV isolates the effect of tuning and scoring on the same folds: +0.0181 for LR, +0.0172 for XGBoost, zero for TabPFN. One tuned setting and five give almost the same rise over nested CV. It is larger at small n (LR +0.033 at n = 200, +0.0075 at n = 1000) and at low positive rates. It partly cancels the amount by which CV falls below the truth, so naive CV can look unbiased for the wrong reason (XGBoost −0.0033 against −0.0205 for nested). The slide after this one splits each gap into a training-size effect and an estimator error: naive minus nested error is +0.018 for LR and +0.015 for XGBoost, the same tuning effect. Caveat: naive minus nested also differs in training size, so it is mostly but not purely tuning.</aside>
+</section>

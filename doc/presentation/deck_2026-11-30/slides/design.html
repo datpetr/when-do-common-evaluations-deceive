@@ -1,0 +1,23 @@
+<section id="design">
+<p class="eyebrow">RECAP&nbsp;&nbsp;&nbsp;DESIGN</p>
+<h2>108 conditions × 80 runs</h2>
+<div class="body">
+<ul class="txt fragment" data-fragment-index="1">
+<li>All factors <b>crossed</b></li>
+<li>Same data for all models</li>
+<li>n=200, 5%: 10 positives <b>fixed</b></li>
+</ul>
+<div class="vis fragment" data-fragment-index="2">
+<p class="ctitle">Factors and levels</p>
+<table class="tbl">
+<tr><th style="width:44%;">Factor</th><th style="width:56%;">Levels</th></tr>
+<tr><td>Sample size n</td><td>200&nbsp;&nbsp;&nbsp;500&nbsp;&nbsp;&nbsp;1000</td></tr>
+<tr><td>Noise columns</td><td>0&nbsp;&nbsp;&nbsp;10&nbsp;&nbsp;&nbsp;50&nbsp;&nbsp;&nbsp;200</td></tr>
+<tr><td>Positive rate</td><td>50&nbsp;&nbsp;&nbsp;25&nbsp;&nbsp;&nbsp;5%</td></tr>
+<tr><td>Churn rule</td><td>3 shapes</td></tr>
+</table>
+<p class="note">8,640 runs per model</p>
+</div>
+</div>
+<aside>About 45 seconds, a recap. Four fully crossed factors: sample size, irrelevant columns, positive rate and rule shape (additive, interaction, rules). 3 × 4 × 3 × 3 = 108 conditions, 80 replications each, seeds 0 to 79; all 8,640 replications are available per model. Within a replication every model sees identical data, folds and hold-out split. Volunteer: at n = 200 and 5% rate a random sample has about 10 positives, below the 10 that five-fold CV needs in 45 percent of draws. Skipping those would select samples on their outcome (6.2 percent positives), so the count is fixed at 10 there by redrawing, and the cell was re-run.</aside>
+</section>

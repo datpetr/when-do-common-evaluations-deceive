@@ -1,0 +1,25 @@
+<section id="realdata">
+<p class="eyebrow">RQ5&nbsp;&nbsp;&nbsp;REAL DATA</p>
+<h2>Real data shows the same direction</h2>
+<div class="body">
+<ul class="txt fragment" data-fragment-index="1">
+<li>Taiwan credit + Telco</li>
+<li>Reference set: <b>30%</b> held out</li>
+<li>Reference noise: <b>±0.007</b></li>
+</ul>
+<div class="vis fragment" data-fragment-index="2">
+<p class="ctitle">Taiwan credit default, 240 runs per model</p>
+<div class="tiles">
+<div class="tile hi"><x-icon name="CheckCircle"></x-icon><p>Tuning bonus</p><p class="s">+0.019 / +0.024 at n=200</p></div>
+<div class="tile hi"><x-icon name="Warning"></x-icon><p>One estimate</p><p class="s">39–53% off by &gt; 0.05</p></div>
+<div class="tile hi"><x-icon name="Verified"></x-icon><p>Nested CV</p><p class="s">wrong 32% vs 46%</p></div>
+</div>
+<p class="ctitle" style="margin-top:6px;">What differs</p>
+<div class="tiles">
+<div class="tile"><x-icon name="Chart"></x-icon><p>Mean gaps</p><p class="s">near 0, not negative</p></div>
+<div class="tile"><x-icon name="Search"></x-icon><p>Wrong model</p><p class="s">more often</p></div>
+</div>
+</div>
+</div>
+<aside>About 1.5 minutes. This is RQ5. The same three models, estimators and metrics on the Taiwan credit default data (30,000 clients, 22 percent defaults), with the Telco churn data as a secondary check. A stratified 30 percent is held out once as a reference set (9,000 rows for credit); the truth is replaced by the score of the final model on it, and that score is itself noisy, with a standard error of about 0.007 AUC for credit and 0.011 for Telco. 80 seeds, three disjoint samples of n = 200, 500 and 1,000 per seed. What carries over: the tuning bonus is positive and shrinks with n (credit +0.019 LR and +0.024 XGBoost at n = 200, +0.004 and +0.006 at n = 1000; Telco +0.027 and +0.015, then +0.007 and +0.002); a single estimate at n = 200 is far off (SD 0.06 for CV and 0.09 for the hold-out on credit, 39 to 53 percent of estimates off by more than 0.05); nested CV picks the wrong model least often (32 percent on credit, 34 on Telco, against 46 and 65 for naive CV); and the hold-out PR-AUC is optimistic at small n (+0.038 at n = 200, +0.011 at n = 1000 on credit). What differs: on credit the mean AUC gaps are not mostly negative (naive CV +0.011 for LR) and nested CV is within 0.007 of zero; on Telco the signs agree with the simulation. The reference noise is as large as these differences, so this is a check of direction, not of size. Caveats: one reference split per dataset, samples overlap across seeds so standard errors are too small, and the size effect cannot be separated on real data.</aside>
+</section>

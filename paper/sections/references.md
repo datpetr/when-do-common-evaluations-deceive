@@ -12,6 +12,8 @@ G. C. Cawley and N. L. C. Talbot. On over-fitting in model selection and subsequ
 
 T. Chen and C. Guestrin. XGBoost: a scalable tree boosting system. In *Proceedings of the 22nd ACM SIGKDD Conference*, pages 785–794, 2016.
 
+Default of Credit Card Clients. UCI Machine Learning Repository, n.d. URL <https://archive.ics.uci.edu/dataset/350/default+of+credit+card+clients>. Licence CC BY 4.0; obtained through OpenML (data id 42477).
+
 T. G. Dietterich. Approximate statistical tests for comparing supervised classification learning algorithms. *Neural Computation*, 10:1895–1923, 1998.
 
 L. Grinsztajn, E. Oyallon, and G. Varoquaux. Why do tree-based models still outperform deep learning on typical tabular data? In *Advances in Neural Information Processing Systems*, volume 35, 2022.
@@ -37,6 +39,8 @@ Telco Customer Churn. Kaggle dataset uploaded by BlastChar, n.d. URL <https://ww
 S. Varma and R. Simon. Bias in error estimation when using cross-validation for model selection. *BMC Bioinformatics*, 7:91, 2006. doi: 10.1186/1471-2105-7-91.
 
 J. Wainer and G. Cawley. Nested cross-validation when selecting classifiers is overzealous for most practical applications. *Expert Systems with Applications*, 182:115222, 2021. doi: 10.1016/j.eswa.2021.115222. arXiv:1809.09446.
+
+I.-C. Yeh and C. Lien. The comparisons of data mining techniques for the predictive accuracy of probability of default of credit card clients. *Expert Systems with Applications*, 36(2):2473–2480, 2009.
 
 ```{=latex}
 \endgroup

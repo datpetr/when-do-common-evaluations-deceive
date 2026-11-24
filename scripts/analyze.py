@@ -26,6 +26,8 @@ def load(design):
         new = pd.concat([pd.read_csv(f) for f in files])
         assert ((new.n == n) & (new.rate == rate)).all(), "the replacement files must contain only the re-run cell"
         d = pd.concat([d[~((d.n == n) & (d.rate == rate))], new])
+    missing = {"model", "estimator", "metric", "value", *KEY} - set(d.columns)
+    assert not missing, f"damaged header: missing columns {sorted(missing)}"  # an earlier merge once dropped the first four names of some files
     assert not d.duplicated(KEY + ["model", "estimator", "metric"]).any(), "duplicate rows"
     assert d["value"].notna().all(), "missing values"
     w = d.pivot_table(index=KEY + ["model", "metric"], columns="estimator", values="value").reset_index()

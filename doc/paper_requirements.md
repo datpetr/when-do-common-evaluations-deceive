@@ -1,6 +1,6 @@
 # What the research paper needs
 
-Status: 2026-11-07. A tick means it exists in `paper/`, in `doc/` or in the results; an empty box means it is still open.
+Status: 2026-11-24 (final pass of the draft report, due 2026-12-07). A tick means it exists in `paper/`, in `doc/` or in the results; an empty box means it is still open.
 
 ## Methods (generator and design)
 - [x] How the data is generated, step by step (`paper/sections/methods.md`, Sections 3.1-3.2)
@@ -20,10 +20,10 @@ Status: 2026-11-07. A tick means it exists in `paper/`, in `doc/` or in the resu
 - [x] Table of mean gaps (observed minus true) by model, estimator and metric, with standard errors
 - [x] Regression of the AUC gap on model, n, noise columns, rate and rule (AUC only)
 - [x] Spread of the estimation error: SD of the gap and share of estimates that miss by more than 0.05 (`doc/spread_2026-11-06.md`, reproduce with `uv run manage.py spread current`). A single estimate misses by far more than the average bias: 31% to 51% of the n = 200 AUC estimates are off by more than 0.05.
-- [ ] Put the spread table in the Results text, and report it for the sensitivity variants and for `_v2`
+- [x] Spread table in the Results text (Table 11, Figures 5 and 6); not reported separately for the sensitivity variants and for `_v2` (open, optional)
 - [x] Same regression for PR-AUC, Brier score and log loss (`doc/regression_other_metrics_2026-11-23.md`, `analyze.py` section 8; paper Section 4.5)
-- [ ] Paired contrasts with standard errors: nested CV against CV tuned on its own folds (done as selection optimism), CV against hold-out, model against model
-- [ ] How often the estimator picks the wrong model (RQ4), reported separately for each rule
+- [x] Paired contrasts with standard errors: naive against nested CV, hold-out against both, model against model (paper Table 7)
+- [x] How often the estimator picks the wrong model (RQ4), reported separately for each rule (paper Table 13)
 - [x] Figures: gap by n for each model and estimator (`fig_gap`), share of large misses (`fig_misses`), single-estimate spread at n=200 (`fig_spread`), wrong model choice (`fig_choice`), tuning effect (`fig_tuning`)
 
 ## Real-data check (RQ5)
@@ -36,11 +36,11 @@ Status: 2026-11-07. A tick means it exists in `paper/`, in `doc/` or in the resu
 - [x] Layout and language modelled on the reference paper: two columns, title block, running header, numbered sections, captioned tables, two figures (`uv run manage.py figures`)
 - [x] (2026-11-07, checked by hand against regenerated `analyze`/`spread` output and the CSVs; all agree, one 0.1 difference from random tie-breaking in the wrong-choice rate at a 25% rate; scripted generation of the tables still open) Check every number in the paper tables against `doc/results_review_2026-10-25.md`, `doc/spread_2026-11-06.md` and the sensitivity and robustness documents, or generate the paper tables by script, so they cannot drift from the results
 - [x] Citations checked by web search on 2026-11-07: Bates et al. (now JASA 119(546):1434-1445, 2024), Stolte et al., Wainer and Cawley, Kapoor and Narayanan, Hollmann et al., Morris et al., Varma and Simon, Saito and Rehmsmeier, Grinsztajn et al. are correct; not searched: Arlot and Celisse, Cawley and Talbot, Chen and Guestrin, Dietterich, Nadeau and Bengio, Raschka
-- [ ] Fill in the repository address and archive DOI in the Data availability section
-- [ ] Decide the running header text, author list and affiliation (currently a single author, METU, "STAT499 research project, November 2026, draft")
+- [x] Repository address in the Data availability section (private repository, available on request; archive DOI to be added with the final report, open)
+- [x] Running header: "STAT499 research project · December 2026 – draft"; single author, METU (final author block and affiliation line to be confirmed)
 - [x] Title: the subtitle now reads "A Simulation Study and Real-Data Check"
 - [x] Real-data check (RQ5) added: RQ5 in the introduction, Methods 3.x, Results 4.8, discussion, validity, conclusion
-- [ ] Figures for the sensitivity and robustness results, and a figure of the true AUC by model
+- [x] Figures for the sensitivity and robustness results (Figure 10), the true AUC by model and noise (Figure 1), the size split (Figure 3), the PR-AUC gap (Figure 8) and the bias of average precision (Figure 9)
 
 ## Other
 - [ ] Update the proposal-level documents (`doc/simulation_plan.md`, `doc/data_preparation_and_generation.md`) to the new generator
@@ -62,20 +62,28 @@ Status: 2026-11-07. A tick means it exists in `paper/`, in `doc/` or in the resu
 1. **Damaged CSV headers.** The three `data/results/sensitivity_*_tabpfn.csv` files had lost the first four column names (`model,estimator,metric,value`). They were repaired by hand on 2026-11-03; the cause is unknown.
    - [ ] Find the cause (how the files were copied or merged between machines, or an interrupted append).
    - [x] A header check now exists in `scripts/manifest.py`, which reports a damaged header.
-   - [ ] Make `scripts/analyze.py` fail loudly on a damaged header as well, when it loads the files.
+   - [x] `scripts/analyze.py` now fails loudly on a damaged header (missing column names)
 2. **Analysis code outside the repository.** The tables of `sensitivity_2026-11-03.md` came from an ad-hoc script that is not in `scripts/`.
    - [x] The spread tables are now reproducible (`uv run manage.py spread current`), and the manifest too.
    - [x] `scripts/sensitivity.py` reproduces the tables of `sensitivity_2026-11-03.md` (`uv run manage.py sensitivity old`) and of the re-run (`uv run manage.py sensitivity`).
 3. **The sign of the AUC gap depends on the conditions.** Tuned XGBoost with naive CV is slightly pessimistic over the full grid (-0.0033) but slightly optimistic at n = 200, at a 5% rate and on the small-n, low-rate subset (+0.002 to +0.007).
-   - [ ] Check the same breakdown for the archived `_v2` results.
+   - [x] The same breakdown for `_v2`: naive-CV gap of XGBoost +0.0054 at n = 200, -0.0075 at n = 500, -0.0035 at n = 1000 (same sign pattern as the main design; paper Section 4.7)
    - [x] Report AUC gaps by condition (n, rate), not only as grid averages, in the paper (2026-11-15: `results.md` table `tbl:bycond`, `uv run manage.py bycond current`; XGBoost naive CV is +0.025 at n = 200, 5% rate; +0.014 after the 2026-11-22 re-run with the fixed count).
 4. **Hypotheses not tested yet** (marked "not tested" in `results_review_2026-10-25.md`):
-   - [x] CV is more pessimistic than the hold-out because pooled out-of-fold predictions mix five fold models: no evidence in the whole-grid same-size run (naive-CV estimator error of LR -0.001, of TabPFN -0.002 on 3 seeds); not separately tested with per-fold AUCs.
-   - [ ] Hold-out PR-AUC is optimistic because average precision on very few positives is biased upwards.
-   - [ ] Noise columns deepen the pessimism because the models need more data to ignore them.
+   - [x] Pooled out-of-fold predictions lower the AUC: tested for plain LR (`uv run manage.py pooled_auc`, `doc/pooled_auc_2026-11-24.md`): pooled minus fold-wise AUC -0.0044 (SE 0.0002), -0.007 at n = 200: real but small.
+   - [x] Hold-out PR-AUC is optimistic because average precision on very few positives is biased upwards: confirmed (`uv run manage.py ap_bias`, `doc/ap_bias_2026-11-24.md`): with a score of AUC 0.78 the AP of a set with 3 or 4 positives is too high by +0.097, as large as the observed +0.100; the AUC shows no bias.
+   - [x] Noise columns: the loss in true AUC from 0 to 200 columns shrinks with n (LR 0.075, 0.049, 0.037; XGBoost 0.059, 0.028, 0.015; TabPFN about 0), which agrees with the hypothesis (paper Section 4.1, Figure 1); not tested beyond that.
 5. **The sensitivity check is small.** 24 of 108 conditions and 40 of 80 seeds: the standard error of a hold-out gap is about 0.002-0.003, so only differences above about 0.005 mean anything. The variants change weights, not the five ingredients (except `sparse`, which drops two).
    - [ ] Optionally extend to all 108 conditions and 80 seeds, and add a variant with different ingredients or cut-offs.
 6. **The noise of the hold-out gap per replication** has not been analysed (standard deviation of the gap by estimator, and how it falls with n).
 7. **Repository hygiene**
-   - [ ] `config.toml` is gitignored; keep `config.example.toml` in sync (it now has a `[sensitivity]` section).
+   - [x] `config.toml` is gitignored; `config.example.toml` is in sync (it has `[sensitivity]` and `[figures]`)
    - [ ] The untracked `config.toml.mac-old` is a backup copy and is not committed.
+
+## Final pass of the draft report (2026-11-24)
+- [x] Numbers: every decimal in the paper text and tables was matched against the regenerated `analyze`, `spread`, `bycond`, `sensitivity`, `decompose`, `real` and regression outputs (all found; the three pooled PR-AUC values of `tbl:prauc` were recomputed)
+- [x] References: Yeh and Lien (2009) and the UCI dataset page added and cited for the Taiwan credit data (checked by web search)
+- [x] Abstract shortened to about 300 words
+- [ ] Read the whole paper once more for style and typographic details (typographic quotes, units, hyphenation)
+- [ ] Confirm the author block, affiliation line and whether a title page or student ID is required for the draft report
+- [ ] Archive DOI (Zenodo or similar) for the final report

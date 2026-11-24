@@ -1,0 +1,56 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.2cm,top=2cm,bottom=2cm]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs,tabularx}
+\usepackage[colorlinks=true,linkcolor=black,urlcolor=blue,citecolor=black]{hyperref}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\pagestyle{empty}
+\newcommand{\hd}[1]{\vspace{6pt}{\large\textbf{#1}}\par\vspace{-2pt}}
+\begin{document}
+{\Large\textbf{STAT499 Progress Report: work since the previous meeting}}\par
+\textbf{When Do Common Evaluations Deceive? A Simulation and Real-Data Study of Logistic Regression, XGBoost and TabPFN for Imbalanced Binary Classification}\par
+Petr Datsenko (ID 2656155) \hfill Period 16--24 November 2026\par
+\hrule
+
+\hd{1. What was done}
+\begin{enumerate}[leftmargin=1.4em,itemsep=2pt,topsep=2pt]
+\item \textbf{Fix of one design cell.} At $n=200$ and a 5\% positive rate a random sample has 10 positives on average, below the 10 that five-fold CV needs in 45\% of draws. The earlier rule skipped those draws and kept samples with 12.4 positives (6.2\%), selected on their outcome. Now the number of positives is fixed at 10 in that cell (one rule for all 108 conditions; no other cell changes) and the cell was re-run for all three models. The hold-out PR-AUC gap in the cell fell from $+0.151$ to $+0.100$; conclusions did not change.
+\item \textbf{All side checks re-run with the same rule:} the three reweighted rules (960 replications per model and variant, 24 conditions), the same-size experiment, and the alternative truth (a fitted logistic regression; 5,760 replications per model). No result uses the earlier skipping rule any more.
+\item \textbf{Training-size effect against estimator error, whole grid.} The split of each gap into the effect of training on less data and the error of the estimator now covers all 108 conditions (LR and XGBoost, seeds 0--19; TabPFN only 3 seeds, because it filled the memory of the machine, so it is reported pooled).
+\item \textbf{Real-data check (RQ5).} The same protocol on Taiwan credit default (30,000 clients) and, as a second dataset, Telco churn: a stratified 30\% reference set, 80 seeds, $n=200, 500, 1000$ (240 replications per model), with the noise of the reference score reported (standard error 0.007 and 0.011 AUC).
+\item \textbf{Regression of PR-AUC, Brier score and log loss gaps} on model, $n$, noise columns, positive rate and rule, as already done for AUC.
+\item \textbf{Paper and presentation.} The paper draft has all sections (14 pages, 8 figures, 14 tables, five research questions); three real-data figures and a settings section in \texttt{config.toml} were added; the presentation was updated and a new deck prepared.
+\end{enumerate}
+
+\hd{2. Findings so far}
+\medskip
+\noindent\begin{tabularx}{\linewidth}{@{}Xccc@{}}
+\toprule
+ & Simulation & Taiwan credit & Telco\\
+\midrule
+Tuning inflation (naive $-$ nested AUC), LR / XGBoost, $n=200$ & $+0.033$ / $+0.028$ & $+0.019$ / $+0.024$ & $+0.027$ / $+0.015$\\
+\quad same at $n=1000$ & $+0.008$ / $+0.008$ & $+0.004$ / $+0.006$ & $+0.007$ / $+0.002$\\
+Estimates more than 0.05 off at $n=200$ (naive / nested / hold-out), \% & 36 / 40 / 56 & 39 / 39 / 53 & 21 / 30 / 46\\
+Best of three models wrong (naive / nested / hold-out), \% & 38.9 / 25.3 / 35.7 & 45.8 / 32.1 / 47.7 & 65.0 / 34.2 / 56.7\\
+\bottomrule
+\end{tabularx}
+\medskip
+
+\textbf{Simulation.} Observed AUC is on average below the true AUC (nine mean gaps from $-0.003$ to $-0.026$); tuning on the scoring folds adds about $+0.018$ AUC for LR and XGBoost and nothing for TabPFN; a single estimate often misses by more than 0.05 at $n=200$; nested CV picks the wrong best model least often. Training on less data costs 0.005 to 0.016 AUC. It accounts for most of the pessimism of naive CV and of the hold-out but only for a quarter to a half of that of nested CV, and the hold-out has an estimator error of about zero. PR-AUC is optimistic mostly for the hold-out at small $n$ and low rates (regression intercept $+0.017$; about $+0.043$ more at 5\% than at 25\%).
+
+\textbf{Real data.} The tuning inflation, the large spread of single estimates and the advantage of nested CV in model choice reappear on both datasets. The size of the mean gaps does not carry over: on credit they are not mostly negative. The reference score is noisy (SE 0.007--0.011), as large as these differences, so the real-data check supports the direction of the findings and not their size.
+
+\textbf{Corrections to earlier statements.} (i) The positive hold-out error of $+0.022$ at $n=200$, which I could not explain, was an artefact of the skipping rule; after the fix it is $-0.003$. (ii) The estimator error of naive CV for LR, $+0.003$ on 8 conditions, is $-0.001$ on the whole grid. (iii) The earlier claim that training size explains only a small part of the CV pessimism holds for nested CV but not for naive CV or the hold-out.
+
+\hd{3. Open points and next steps}
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt,topsep=2pt]
+\item The split for TabPFN has only 3 seeds (15 to 60 replications per hour); it can be run on all seeds, which takes days.
+\item The real-data check rests on one reference split per dataset, and the samples of different seeds overlap, so the standard errors are somewhat too small; more datasets or splits would strengthen it.
+\item Paper: author block, running header, repository address and archive DOI are not final; every number is to be checked against the result files before submission.
+\item Schedule: draft research report (the paper) due 7 December; revision meeting 14 December; final report 28 December; seminar presentations 4--11 January.
+\end{itemize}
+\end{document}

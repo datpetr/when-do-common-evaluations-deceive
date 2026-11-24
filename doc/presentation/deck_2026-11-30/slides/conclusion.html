@@ -1,0 +1,27 @@
+<section id="conclusion">
+<p class="eyebrow">SUMMARY</p>
+<h2>Where we stand</h2>
+<div class="body">
+<ul class="txt fragment" data-fragment-index="1">
+<li><b>Below</b> truth on average</li>
+<li>Tuning: <b>+0.018</b> AUC</li>
+<li>One estimate: <b>noisy</b></li>
+<li>Wrong model: <b>25–39%</b></li>
+</ul>
+<div class="vis fragment" data-fragment-index="2">
+<p class="ctitle">Limits</p>
+<div class="tiles">
+<div class="tile"><x-icon name="Code"></x-icon><p>Simulated rules only</p></div>
+<div class="tile"><x-icon name="Database"></x-icon><p>2 real sets, 1 split each</p></div>
+<div class="tile"><x-icon name="Warning"></x-icon><p>n=200, 5% cell</p><p class="s">10 positives fixed</p></div>
+</div>
+<p class="ctitle" style="margin-top:8px;">Done since 16 Nov</p>
+<div class="tiles">
+<div class="tile hi"><x-icon name="Settings"></x-icon><p>Cell fixed, all re-run</p></div>
+<div class="tile hi"><x-icon name="Globe"></x-icon><p>Real-data check</p></div>
+<div class="tile hi"><x-icon name="Chart"></x-icon><p>Size split, 108 cells</p></div>
+</div>
+</div>
+</div>
+<aside>About 1.5 minutes, then questions. Recap: estimates are on average one to three AUC points below the true value, tuning on the scoring folds adds about 0.018, a single estimate from a few hundred customers is often off by more than 0.05, the best model is mis-picked in a quarter to 40 percent of cases, and PR-AUC is above the true value with few positives. Limits: results are conditional on the simulated rules and on Telco covariates; at n = 200 and 5% the number of positives is fixed at 10 (the cell was re-run, so no draws are skipped); the XGBoost part of the main results came from a second machine, and that cell from a third (no bias found). The real-data check (Taiwan credit, Telco), the regression for PR-AUC, Brier and log loss and the whole-grid size split are done. All side checks (sensitivity, same-size, alternative truth) were re-run with the fixed count, so no analysis uses the skip rule. The open questions are on the last slide. Likely questions: why not a fitted truth, why 80 replications, why these three models.</aside>
+</section>

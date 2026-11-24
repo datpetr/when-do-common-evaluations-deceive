@@ -1,0 +1,20 @@
+<section id="truegap">
+<p class="eyebrow">RQ1&nbsp;&nbsp;&nbsp;GAP SIZE</p>
+<h2>Estimates are below the true value</h2>
+<div class="body">
+<ul class="txt fragment" data-fragment-index="1">
+<li>Gaps: <b>−0.003</b> to <b>−0.026</b></li>
+<li>Nested CV: <b>furthest</b> below</li>
+</ul>
+<div class="vis fragment" data-fragment-index="2">
+<p class="ctitle">Mean AUC gap (observed − true)</p>
+<table class="tbl" style="font-size:36px;">
+<tr><th style="width:24%;">Model</th><th style="width:25%;">Naive</th><th style="width:25%;">Nested</th><th style="width:26%;">Hold-out</th></tr>
+<tr><td>LR</td><td>−0.008</td><td>−0.026</td><td>−0.013</td></tr>
+<tr><td>XGBoost</td><td>−0.003</td><td>−0.021</td><td>−0.016</td></tr>
+<tr><td>TabPFN</td><td>−0.017</td><td>−0.017</td><td>−0.011</td></tr>
+</table>
+</div>
+</div>
+<aside>About 2 minutes. Gap is observed minus true, averaged over 8,640 replications. All nine mean gaps lie between −0.003 and −0.026, so estimates are on average one to three AUC points below the true value; nested CV is the furthest below for LR and XGBoost. Pessimism shrinks as n and the positive rate grow, and noise columns deepen it (about two and a half times as much for the hold-out). TabPFN has the highest true AUC: 0.828 against 0.800 XGBoost and 0.798 LR, best in 89 percent of replications, and flat in the number of noise columns, while LR falls from 0.819 to 0.765 with 200 noise columns. Caveat: these are grid averages; the next slide shows the conditions.</aside>
+</section>

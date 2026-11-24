@@ -1,0 +1,20 @@
+<section id="praucs">
+<p class="eyebrow">RQ3&nbsp;&nbsp;&nbsp;METRIC</p>
+<h2>PR-AUC is above the true value</h2>
+<div class="body">
+<ul class="txt fragment" data-fragment-index="1">
+<li>Rare positives <b>inflate</b> it</li>
+<li>Worst: 5% rate, small n</li>
+<li>ROC-AUC: below truth</li>
+</ul>
+<div class="vis fragment" data-fragment-index="2">
+<p class="ctitle">Hold-out PR-AUC minus true PR-AUC, 5% positive rate</p>
+<div class="chart">
+<div class="brow"><p class="blab" style="width:260px;">n = 200</p><div class="bar r" style="width:253px;"></div><p class="bval">+0.100</p></div>
+<div class="brow"><p class="blab" style="width:260px;">n = 500</p><div class="bar " style="width:124px;"></div><p class="bval">+0.049</p></div>
+<div class="brow"><p class="blab" style="width:260px;">n = 1000</p><div class="bar " style="width:81px;"></div><p class="bval">+0.032</p></div>
+</div>
+</div>
+</div>
+<aside>About 1 minute. This is RQ3. PR-AUC differs from ROC-AUC: its hold-out gap is positive for all three models (+0.026 LR, +0.023 XGBoost, +0.029 TabPFN), concentrated at small n and low positive rates. At a 5% rate the hold-out gap is +0.100 at n = 200, +0.049 at n = 500, +0.032 at n = 1000 (naive CV: +0.036, +0.011, +0.006). The samples have a 5.0 percent positive rate in every condition; at n = 200 the number of positives is fixed at 10. An earlier skipping rule kept samples with 6.2 percent positives and gave +0.151, which is why this number changed. The hold-out PR-AUC is above the true value at all three sample sizes. This gives an empirical answer to the Saito and Rehmsmeier 2015 versus Richardson et al. 2024 debate. Brier and log loss behave like ROC-AUC, observed worse than true; F1 and accuracy gaps are below 0.015. New since last time: the regression of the PR-AUC gap on the same factors as for AUC. The hold-out intercept is +0.017 (naive CV +0.002, nested CV −0.015), the optimism falls with n and rises as the positive rate falls (about +0.043 more at 5% than at 25%), and a low rate makes PR-AUC more optimistic whereas it makes AUC more pessimistic. For Brier and log loss the hold-out is the most pessimistic estimator.</aside>
+</section>
