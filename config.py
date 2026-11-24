@@ -3,7 +3,7 @@
 One dataclass per [section] of config.toml, so `CFG.design.n_truth` is typed and a misspelled or missing key fails on load.
 """
 import tomllib
-from dataclasses import asdict, dataclass, fields
+from dataclasses import MISSING, asdict, dataclass, field, fields
 from pathlib import Path
 
 ROOT = Path(__file__).parent
@@ -61,6 +61,37 @@ class XGB:
         return {k: v for k, v in asdict(self).items() if k != "n_iter"}
 
 
+def _default(d):
+    return field(default_factory=lambda: dict(d))
+
+
+@dataclass(frozen=True)
+class Figures:
+    """Settings of scripts/figures.py (paper figures). Every key has a default, so an older config.toml without [figures] still loads."""
+    width: float = 3.45                # inches, one column of the paper
+    font_size: float = 7
+    title_size: float = 7.5
+    marker_size: float = 3
+    line_width: float = 0.9
+    n_levels: list[int] = field(default_factory=lambda: [200, 500, 1000])
+    rates: list[float] = field(default_factory=lambda: [0.05, 0.25, 0.5])
+    cut: float = 0.05                  # "an estimate is off by more than this" (AUC)
+    spread_n: int = 200                # sample size of the single-estimate spread figure
+    dodge: float = 0.09                # horizontal offset between the three estimators
+    ylim_misses: list[float] = field(default_factory=lambda: [0, 80])
+    xlim_choice: list[float] = field(default_factory=lambda: [-0.12, 0.25])
+    ylim_choice: list[float] = field(default_factory=lambda: [-0.4, 0.4])
+    heights: dict = _default({"gap": 1.85, "misses": 1.85, "spread": 2.0, "choice": 1.75, "tuning": 1.75,
+                              "real_gap": 1.9, "real_tuning": 1.75, "real_spread": 1.85})
+    color: dict = _default({"naive_cv": "#1f6fb4", "nested_cv": "#c8372d", "holdout": "#3a8f4b", "LR": "#1f6fb4", "XGB": "#c8372d",
+                            "TabPFN": "0.4", "wrong": "#c8372d", "sim": "0.25", "credit": "#d98200", "telco": "#7a4ea3"})
+    marker: dict = _default({"naive_cv": "o", "nested_cv": "s", "holdout": "^"})
+    label: dict = _default({"naive_cv": "naive CV", "nested_cv": "nested CV", "holdout": "hold-out",
+                            "sim": "Simulation", "credit": "Taiwan credit", "telco": "Telco churn",
+                            "sim_short": "sim.", "credit_short": "credit", "telco_short": "Telco"})
+    reference_rows: dict = _default({"credit": [1991, 7009], "telco": [561, 1552]})  # positives, negatives of the reference sets (doc/real_*)
+
+
 @dataclass(frozen=True)
 class Config:
     design: Design
@@ -69,12 +100,14 @@ class Config:
     evaluation: Evaluation
     lr: LR
     xgb: XGB
+    figures: Figures = field(default_factory=Figures)
 
 
 def load(path=ROOT / "config.toml"):
     with open(path, "rb") as f:
         raw = tomllib.load(f)
-    return Config(**{f.name: f.type(**raw[f.name]) for f in fields(Config)})
+    # a section with defaults (Figures) may be missing from an older config.toml
+    return Config(**{f.name: f.type(**raw[f.name]) for f in fields(Config) if f.name in raw or f.default is MISSING and f.default_factory is MISSING})
 
 
 CFG = load()

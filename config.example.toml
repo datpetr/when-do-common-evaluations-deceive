@@ -42,3 +42,24 @@ learning_rate = [0.03, 0.1, 0.3]
 n_estimators = [100, 300]
 subsample = [0.7, 1.0]
 colsample_bytree = [0.5, 1.0]
+
+
+[figures]                         # scripts/figures.py (uv run manage.py figures); every key is optional, the defaults are these values
+width = 3.45                      # inches, one column of the paper
+font_size = 7
+title_size = 7.5
+marker_size = 3
+line_width = 0.9
+n_levels = [200, 500, 1000]       # sample sizes on the x-axes
+rates = [0.05, 0.25, 0.5]         # positive rates of the panels
+cut = 0.05                        # an AUC estimate counts as a miss when it is off by more than this
+spread_n = 200                    # sample size of the single-estimate spread figure
+dodge = 0.09                      # horizontal offset between naive CV, nested CV and hold-out
+ylim_misses = [0, 80]
+xlim_choice = [-0.12, 0.25]
+ylim_choice = [-0.4, 0.4]
+heights = { gap = 1.85, misses = 1.85, spread = 2.0, choice = 1.75, tuning = 1.75, real_gap = 1.9, real_tuning = 1.75, real_spread = 1.85 }
+color = { naive_cv = "#1f6fb4", nested_cv = "#c8372d", holdout = "#3a8f4b", LR = "#1f6fb4", XGB = "#c8372d", TabPFN = "0.4", wrong = "#c8372d", sim = "0.25", credit = "#d98200", telco = "#7a4ea3" }
+marker = { naive_cv = "o", nested_cv = "s", holdout = "^" }
+label = { naive_cv = "naive CV", nested_cv = "nested CV", holdout = "hold-out", sim = "Simulation", credit = "Taiwan credit", telco = "Telco churn", sim_short = "sim.", credit_short = "credit", telco_short = "Telco" }
+reference_rows = { credit = [1991, 7009], telco = [561, 1552] }   # positives and negatives of the reference sets of the real-data check
