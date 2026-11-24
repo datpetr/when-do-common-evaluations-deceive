@@ -21,15 +21,15 @@ Status: 2026-11-07. A tick means it exists in `paper/`, in `doc/` or in the resu
 - [x] Regression of the AUC gap on model, n, noise columns, rate and rule (AUC only)
 - [x] Spread of the estimation error: SD of the gap and share of estimates that miss by more than 0.05 (`doc/spread_2026-11-06.md`, reproduce with `uv run manage.py spread current`). A single estimate misses by far more than the average bias: 31% to 51% of the n = 200 AUC estimates are off by more than 0.05.
 - [ ] Put the spread table in the Results text, and report it for the sensitivity variants and for `_v2`
-- [ ] Same regression for PR-AUC, Brier score and log loss
+- [x] Same regression for PR-AUC, Brier score and log loss (`doc/regression_other_metrics_2026-11-23.md`, `analyze.py` section 8; paper Section 4.5)
 - [ ] Paired contrasts with standard errors: nested CV against CV tuned on its own folds (done as selection optimism), CV against hold-out, model against model
 - [ ] How often the estimator picks the wrong model (RQ4), reported separately for each rule
 - [x] Figures: gap by n for each model and estimator (`fig_gap`), share of large misses (`fig_misses`), single-estimate spread at n=200 (`fig_spread`), wrong model choice (`fig_choice`), tuning effect (`fig_tuning`)
 
 ## Real-data check (RQ5)
-- [ ] Second, independent real dataset (imbalanced binary): Taiwan credit default is prepared in `data/credit/`; keep Telco as a secondary check
-- [ ] Same protocol: 30% reference test set, training draws of 200, 500 and 1000, estimates against the reference score
-- [ ] State clearly that the reference score is itself noisy (standard error about 0.01 in AUC)
+- [x] Second, independent real dataset (imbalanced binary): Taiwan credit default, with Telco as a secondary check (`doc/real_credit_2026-11-23.md`, `doc/real_telco_2026-11-23.md`, `uv run manage.py real`)
+- [x] Same protocol: 30% reference test set, training draws of 200, 500 and 1000, estimates against the reference score
+- [x] State clearly that the reference score is itself noisy (standard error 0.007 credit, 0.011 Telco; Methods and Results, Section 4.8)
 
 ## Paper text (two-column draft, `uv run manage.py paper`)
 - [x] Abstract, introduction (research questions, contributions), background and related work, data and methods, results, discussion, threats to validity, conclusion, data availability, references (`paper/sections/`)
@@ -38,14 +38,14 @@ Status: 2026-11-07. A tick means it exists in `paper/`, in `doc/` or in the resu
 - [x] Citations checked by web search on 2026-11-07: Bates et al. (now JASA 119(546):1434-1445, 2024), Stolte et al., Wainer and Cawley, Kapoor and Narayanan, Hollmann et al., Morris et al., Varma and Simon, Saito and Rehmsmeier, Grinsztajn et al. are correct; not searched: Arlot and Celisse, Cawley and Talbot, Chen and Guestrin, Dietterich, Nadeau and Bengio, Raschka
 - [ ] Fill in the repository address and archive DOI in the Data availability section
 - [ ] Decide the running header text, author list and affiliation (currently a single author, METU, "STAT499 research project, November 2026, draft")
-- [ ] Title: the subtitle now says "A Simulation Study" because the real-data check is not part of this version; change it back if the real-data arm is added
-- [ ] Add the real-data check (RQ5) and a section for it; the introduction and the threats to validity currently say it is not part of this version
+- [x] Title: the subtitle now reads "A Simulation Study and Real-Data Check"
+- [x] Real-data check (RQ5) added: RQ5 in the introduction, Methods 3.x, Results 4.8, discussion, validity, conclusion
 - [ ] Figures for the sensitivity and robustness results, and a figure of the true AUC by model
 
 ## Other
 - [ ] Update the proposal-level documents (`doc/simulation_plan.md`, `doc/data_preparation_and_generation.md`) to the new generator
 - [ ] Rotate the TabPFN key (it was shared in a chat)
-- [ ] Push the local commits (nothing after the 2026-11-06 state is pushed)
+- [x] Push the local commits (pushed up to 8f1239d on 2026-11-22; later commits are local until pushed)
 - [ ] Give the XGBoost version of the Legion 5 (Ryzen 5 4600H, GTX 1650 Ti), which produced the XGBoost part of `results_new_lrxgb.csv`; add it to Methods 3.8 if it is not 3.4.1
 - [x] Results manifest with file hashes, coverage, header check, config and environment (`data/results/MANIFEST.md`, regenerate with `uv run manage.py manifest`)
 - [x] The machine of every result file is recorded in `data/results/provenance.csv` (MacBook Pro M5, 32 GB; the XGBoost part of `results_new_lrxgb.csv` came from the Legion 5, corrected 2026-11-07) and shown in `MANIFEST.md`. Edit `provenance.csv` if this ever changes, then rerun `uv run manage.py manifest`.
@@ -54,7 +54,7 @@ Status: 2026-11-07. A tick means it exists in `paper/`, in `doc/` or in the resu
 - [x] Score the models the estimators actually trained on the truth pool (8 conditions, 20 seeds, 480 replications per model after the 2026-11-22 re-run of the n=200, 5% cell; 434 before); `doc/same_size_2026-11-22.md`, `uv run manage.py decompose`
 - [x] Paper: Section 4.3 table `tbl:split`, discussion, validity, conclusion, abstract
 - [x] The positive AUC error of the small hold-out (+0.022 at n = 200) was an artefact of the skip rule: after the re-run it is -0.003 (SE 0.004), about zero (`doc/same_size_2026-11-22.md`)
-- [ ] Extend the split to the whole grid or to more seeds (TabPFN about 5 h for 24 conditions)
+- [x] Split extended to the whole grid (LR and XGBoost seeds 0-19; `doc/same_size_full_2026-11-24.md`). Open: TabPFN has only seeds 0-2 (memory; 15-60 replications per hour), reported pooled
 - [ ] Rerun the main XGBoost grid on the MacBook (optional) to drop the two-machine caveat
 
 ## Known issues and TODO (found in the review of 2026-11-03)
@@ -70,7 +70,7 @@ Status: 2026-11-07. A tick means it exists in `paper/`, in `doc/` or in the resu
    - [ ] Check the same breakdown for the archived `_v2` results.
    - [x] Report AUC gaps by condition (n, rate), not only as grid averages, in the paper (2026-11-15: `results.md` table `tbl:bycond`, `uv run manage.py bycond current`; XGBoost naive CV is +0.025 at n = 200, 5% rate; +0.014 after the 2026-11-22 re-run with the fixed count).
 4. **Hypotheses not tested yet** (marked "not tested" in `results_review_2026-10-25.md`):
-   - [ ] CV is more pessimistic than the hold-out because pooled out-of-fold predictions mix five fold models (needs per-fold AUCs, which are not stored). Partly answered by the same-size experiment: the size effect is only 0.004 to 0.009 for CV, so the rest is estimator error, cause still untested.
+   - [x] CV is more pessimistic than the hold-out because pooled out-of-fold predictions mix five fold models: no evidence in the whole-grid same-size run (naive-CV estimator error of LR -0.001, of TabPFN -0.002 on 3 seeds); not separately tested with per-fold AUCs.
    - [ ] Hold-out PR-AUC is optimistic because average precision on very few positives is biased upwards.
    - [ ] Noise columns deepen the pessimism because the models need more data to ignore them.
 5. **The sensitivity check is small.** 24 of 108 conditions and 40 of 80 seeds: the standard error of a hold-out gap is about 0.002-0.003, so only differences above about 0.005 mean anything. The variants change weights, not the five ingredients (except `sparse`, which drops two).

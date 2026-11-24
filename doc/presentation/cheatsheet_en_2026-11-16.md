@@ -1,6 +1,6 @@
 # Cheat sheet: 16 November 2026 (English)
 
-Deck: https://claude.ai/artifact/Qdrczf8DYDb7buQ7PrjCCc · 17 slides, about 15 minutes. Every slide has exactly 2 clicks (→ or space): 1 = text on the left, 2 = chart or table on the right. If short on time, skip slides 4, 6, 10, 13, 15 and 17.
+Deck: https://claude.ai/artifact/Qdrczf8DYDb7buQ7PrjCCc · 19 slides, about 17 minutes. Every slide has exactly 2 clicks (→ or space): 1 = text on the left, 2 = chart or table on the right. If short on time, skip slides 4, 6, 10, 13, 15 and 17.
 
 ## The 4 ideas to remember if you forget everything else
 1. **A reported score is only an estimate.** On real data the truth is unknown. In our simulation the truth is exact, so we can measure the gap = observed − true.
@@ -34,7 +34,9 @@ Deck: https://claude.ai/artifact/Qdrczf8DYDb7buQ7PrjCCc · 17 slides, about 15 m
 | 14 | Picking the wrong model | Rank the three models by each estimator and compare with the true ranking. Nested picks best. XGBoost vs LR is a coin flip. | naive 38.9 · hold-out 35.7 · nested 25.3 · always TabPFN 10.9 (%) |
 | 15 | Close models are hard to tell apart | Same question for two models at a time. XGBoost vs LR is a coin flip; nested helps vs TabPFN. | wrong pair, naive / nested: TabPFN vs LR 20.7 / 10.1 · TabPFN vs XGBoost 27.7 / 18.4 · XGBoost vs LR 30.9 / 31.4 |
 | 16 | Same story under other truths | A fitted-LR truth and three reweighted rules give the same conclusions. | nested wrong 24–25% · naive 36–39% · tuning +0.017 to +0.019 |
-| 17 | Where we stand | Found / Limits / Your input. Ask the three questions. | |
+| 17 | Where the gap comes from | Part of each gap is a smaller training set. Size effect −0.005 to −0.016; hold-out error about 0; nested-CV gap mostly estimator error. | LR nested −0.024 = −0.006 + −0.019 · XGB naive error +0.007 |
+| 18 | Real data | Taiwan credit (and Telco): same direction, not the same size. Reference noise ±0.007. | tuning +0.019 / +0.024 at n=200 · nested wrong 32% vs naive 46% |
+| 19 | Where we stand | Found / Limits / Your input. Ask the three questions. | |
 
 ## Limits (say them before they are asked)
 - Results depend on the simulated rules and one covariate set (Telco).
@@ -45,8 +47,8 @@ Deck: https://claude.ai/artifact/Qdrczf8DYDb7buQ7PrjCCc · 17 slides, about 15 m
 - Descriptive analysis only, no significance tests.
 
 ## Questions to ask the supervisor (slide 15)
-1. Add the real-data check (RQ5)?
-2. Extend the split of the gap (training-size effect vs estimator error) from 8 conditions to the whole grid?
+1. Add more real datasets and reference splits (RQ5 is done on credit and Telco)?
+2. Run the training-size split for TabPFN on all seeds (it has 3), and add more real datasets or reference splits?
 3. What should I prioritise next?
 
 ## Terms in plain words

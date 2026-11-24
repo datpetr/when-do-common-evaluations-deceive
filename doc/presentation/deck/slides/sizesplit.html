@@ -1,0 +1,24 @@
+<section id="sizesplit">
+<p class="eyebrow">RQ1&nbsp;&nbsp;&nbsp;WHERE THE GAP COMES FROM</p>
+<h2>Less training data explains only part of it</h2>
+<div class="body">
+<ul class="txt fragment" data-fragment-index="1">
+<li>Size effect: <b>−0.005</b> to <b>−0.016</b></li>
+<li>Hold-out error: <b>about 0</b></li>
+<li>Nested CV: mostly <b>error</b></li>
+</ul>
+<div class="vis fragment" data-fragment-index="2">
+<p class="ctitle">AUC gap = size effect + error</p>
+<table class="tbl" style="font-size:30px;">
+<tr><th style="width:34%;">Model, estimator</th><th style="width:22%;">Gap</th><th style="width:22%;">Size</th><th style="width:22%;">Error</th></tr>
+<tr><td>LR, naive</td><td>−0.006</td><td>−0.005</td><td>−0.001</td></tr>
+<tr><td>LR, nested</td><td>−0.024</td><td>−0.006</td><td>−0.019</td></tr>
+<tr><td>LR, hold-out</td><td>−0.011</td><td>−0.011</td><td>−0.001</td></tr>
+<tr><td>XGB, naive</td><td>−0.001</td><td>−0.007</td><td>+0.007</td></tr>
+<tr><td>XGB, nested</td><td>−0.018</td><td>−0.009</td><td>−0.009</td></tr>
+<tr><td>XGB, hold-out</td><td>−0.015</td><td>−0.016</td><td>+0.001</td></tr>
+</table>
+</div>
+</div>
+<aside>About 1.5 minutes. The final model is trained on all n customers, but the models that CV and the hold-out score are trained on 80 and 70 percent. So part of every gap is just a smaller training set. To separate it we also scored the models that each estimator actually trained on the truth pool, on all 108 conditions (seeds 0 to 19 for LR and XGBoost, 2,160 replications per model; TabPFN only 3 seeds, so it is not shown). Gap = size effect + estimator error. The size effect is always negative, −0.005 to −0.016, larger for the hold-out model, at small n, at low positive rates and with many noise columns. It explains almost all of the hold-out gap and of naive CV for LR, but only a quarter (LR) to a half (XGBoost) of the nested-CV gap, the rest of which is error of the estimator. The hold-out error is about zero: it is unbiased for the model it scores, but noisy. Naive CV for XGBoost has +0.007: that is the tuning bonus, and it is +0.013 at n = 200, which is why naive CV for XGBoost can look optimistic at small n. This agrees with the tuning slide: naive minus nested error is +0.018 for LR and +0.015 for XGBoost. An earlier version of this experiment showed a positive hold-out error at n = 200; it was caused by the skipping of draws and disappeared after the fix.</aside>
+</section>

@@ -138,10 +138,15 @@ All use 5 stratified folds. For both CV estimators, the out-of-fold predictions 
 - Larger at small n (LR +0.033 at n = 200, +0.0075 at n = 1000) and at low rates.
 - It cancels part of the CV pessimism, so naive CV looks almost unbiased for XGBoost (−0.0033) while nested looks pessimistic (−0.0205).
 
-### 7.5 Training size vs estimator error (same-size experiment)
-- Training-size effect is small: −0.005 to −0.017 AUC (8 conditions, 480 replications per model, the n = 200, 5% cell re-run with the fixed count). For TabPFN it explains about a third of the CV gap (−0.006 of −0.016).
-- Most of the nested-CV pessimism is **estimator error**. For LR nested CV: error −0.022 against a size effect of −0.005. Naive CV error is positive for the tuned models (LR +0.003, XGBoost +0.011) and −0.011 for TabPFN: tuning on the scoring folds.
-- The hold-out's estimator error is **about zero** (−0.002 LR, −0.001 XGBoost, −0.002 TabPFN; −0.003 at n = 200, SE 0.004): its negative gap (−0.012 to −0.018) is the training-size effect of scoring a model trained on 70% of the sample. It is unbiased for that model but noisy. *The earlier positive error (+0.022 at n = 200) came from the skip rule and disappeared after the re-run.*
+### 7.5 Training size vs estimator error (same-size experiment, whole grid)
+- Whole grid: 108 conditions, seeds 0-19 for LR and XGBoost (2,160 replications per model). TabPFN only seeds 0-2 (324), reported pooled and indicative only, because it filled the memory and a full run would take days.
+- Training-size effect: always negative, −0.005 (LR naive) to −0.016 (XGBoost hold-out model). Larger for the hold-out model, at small n (−0.018 at n = 200, −0.007 at n = 1000), at 5% positives (−0.021 vs −0.009 at 50%) and with many noise columns.
+- It explains almost all of the hold-out gap (−0.011 of −0.011 LR; −0.016 of −0.015 XGBoost) and most of naive CV for LR (−0.005 of −0.006), but only a quarter (LR, −0.006 of −0.024) to a half (XGBoost, −0.009 of −0.018) of the nested-CV gap. Nested CV's rest is estimator error (−0.019 LR, −0.009 XGBoost), concentrated at low rates. No tested reason.
+- Naive CV error: LR −0.001, XGBoost +0.007 (tuning bonus), pooled by n: +0.013 at 200, −0.006 at 500, +0.002 at 1000, hence the sign change of naive XGBoost.
+- Hold-out estimator error about zero (−0.0005 LR, +0.001 XGBoost; +0.005 at n = 200, SE 0.003). Unbiased for the model it scores but noisy. The earlier +0.022 was a skip-rule artefact.
+- PR-AUC hold-out error: +0.032 LR, +0.035 XGBoost, +0.043 TabPFN (upward bias of average precision on few positives, untested).
+- TabPFN (3 seeds): CV error −0.002, hold-out +0.006, neither clearly different from zero.
+- Consistency: naive − nested error = +0.018 (LR), +0.015 (XGBoost), the tuning effect of 7.4.
 
 ### 7.6 Spread of one estimate
 - n = 200: SD of the AUC gap 0.072 (naive), 0.074 (nested), 0.102 (hold-out). Share off by more than 0.05: **36%, 40%, 56%**.
@@ -165,11 +170,16 @@ All use 5 stratified folds. For both CV estimators, the out-of-fold predictions 
 
 ---
 
+### 7.10 Real data (RQ5)
+- Taiwan credit default (30,000 clients, 22.1% defaults), Telco secondary. Stratified 30% reference set (9,000 / 2,113 rows), 80 seeds, three disjoint samples of n = 200, 500, 1000 per seed, 240 replications per model.
+- Carries over: tuning bonus positive and shrinking with n (credit +0.019 / +0.024 at 200, +0.004 / +0.006 at 1000; Telco +0.027 / +0.015, +0.007 / +0.002); SD of the AUC gap at n = 200 0.06 (CV) and 0.09 (hold-out) on credit, 39-53% off by more than 0.05; nested CV wrong least often (credit 32% vs naive 46%, hold-out 48%; Telco 34% vs 65% and 57%); hold-out PR-AUC optimistic and falling with n (credit +0.038 at 200, +0.011 at 1000).
+- Differs: credit mean gaps are not negative (naive LR +0.011, nested within 0.007 of zero); Telco signs agree with the simulation. Wrong choices are more frequent on real data.
+
 ## 8. Limits to say yourself
-- Results depend on the simulated rules and on one covariate set (Telco).
+- Simulation results depend on the simulated rules and on one covariate set (Telco).
 - n = 200 at 5%: the number of positives is fixed at 10 (no draws skipped). The sensitivity check, the same-size experiment and the alternative truth were all re-run with it (2026-11-22); no analysis uses the skip rule any more.
 - XGBoost part of the main results was run on a second machine (small differences replication by replication).
-- RQ5 (real-data check) is not in this version; Taiwan credit default is prepared.
+- Real-data check (RQ5): two datasets, one reference split each; the reference score is noisy (SE 0.007 credit, 0.011 Telco), samples overlap across seeds, so SEs are too small; it shows the direction, not the size.
 - No tested explanation for the PR-AUC hypothesis (average precision biased upwards on few positives). The positive hold-out error is gone after the re-run.
 - Descriptive analysis only; no significance tests.
 
