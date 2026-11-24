@@ -1,0 +1,7 @@
+<section id="splitn">
+<p class="eyebrow">RQ1&nbsp;&nbsp;&nbsp;WHERE THE GAP COMES FROM</p>
+<h2>The size effect and the error, by sample size</h2>
+<div class="fig fragment" data-fragment-index="1"><img src="/_blob/545b25f8a3aacd8055692806b4c4140e" alt="AUC gap split into training-size effect and estimator error, LR and XGBoost, all 108 conditions, seeds 0 to 19" width="1150" height="616" style="width:1150px; height:616px; object-fit:contain;"></div>
+<p class="take fragment" data-fragment-index="2">Hold-out error <b>about 0</b> at every n; naive CV error <b>positive</b> at n = 200</p>
+<aside>About 1 minute. Same split as the table on the previous slide, now by sample size (LR and XGBoost pooled, all 108 conditions, seeds 0 to 19; grey bars = training-size effect, coloured bars = estimator error, diamonds = the gap with 95 percent intervals). The size effect is always negative and shrinks with n. The hold-out error is close to zero at every n, so its negative gap is the size effect of a model trained on 70 percent of the sample. Nested CV has a large negative error, about −0.016 at n = 200 and −0.019 at n = 500. The naive-CV error is +0.013 at n = 200, the tuning bonus, which is why the naive-CV gap changes sign with n. TabPFN is not shown: it was run on 3 seeds only.</aside>
+</section>

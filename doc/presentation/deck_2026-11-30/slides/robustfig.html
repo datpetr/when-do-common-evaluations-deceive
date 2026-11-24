@@ -1,0 +1,7 @@
+<section id="robustfig">
+<p class="eyebrow">ROBUSTNESS</p>
+<h2>Same order and sign under every design</h2>
+<div class="fig fragment" data-fragment-index="1"><img src="/_blob/d78cdbd1557f7ae20fbb0afd42221868" alt="Mean AUC gap of each model and estimator in the main design, under the fitted-LR truth and in three rule variants" width="930" height="620" style="width:930px; height:620px; object-fit:contain;"></div>
+<p class="take fragment" data-fragment-index="2">Nested CV lowest, naive XGBoost <b>near zero or positive</b> in <b>all</b> designs</p>
+<aside>About 1 minute. Mean AUC gap of each model and estimator in the main design, under the fitted-LR truth (72 conditions) and in the three reweighted rules (equal, reversed, sparse; 24 conditions, seeds 0 to 39). The cells keep their order and sign: nested CV is the lowest for LR and XGBoost, TabPFN is pessimistic, and naive CV of XGBoost is near zero or positive in all designs. Differences between designs are mostly below the noise of the subset, about 0.005. The fitted-LR truth also gives the same sign pattern for naive XGBoost by n: +0.005 at n = 200, −0.008 at n = 500, −0.004 at n = 1000.</aside>
+</section>

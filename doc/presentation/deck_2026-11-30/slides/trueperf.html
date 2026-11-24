@@ -1,0 +1,7 @@
+<section id="trueperf">
+<p class="eyebrow">RQ1&nbsp;&nbsp;&nbsp;TRUE PERFORMANCE</p>
+<h2>TabPFN ignores irrelevant columns</h2>
+<div class="fig fragment" data-fragment-index="1"><img src="/_blob/73a098373e09d59f7418fa2cad2cf74a" alt="True AUC of the final models by number of irrelevant columns, one panel per sample size" width="1150" height="616" style="width:1150px; height:616px; object-fit:contain;"></div>
+<p class="take fragment" data-fragment-index="2">LR loses <b>0.075</b> AUC at n = 200, <b>0.037</b> at n = 1000; TabPFN <b>0.016</b> and <b>0.000</b></p>
+<aside>About 1 minute. True AUC of the final models (mean over the other factors, 95 percent intervals; dashed line = best possible 0.85). TabPFN stays flat at 0.81 to 0.84 whatever the number of irrelevant columns. LR and XGBoost fall as columns are added, and the fall is smaller at larger n: from 0 to 200 columns LR loses 0.075 AUC at n = 200, 0.049 at n = 500 and 0.037 at n = 1000; XGBoost 0.059, 0.028 and 0.015; TabPFN 0.016, 0.001 and 0.000. This agrees with the idea that a model needs more data to ignore irrelevant columns. Caveat: our rule is sparse and simple, close to what TabPFN was pretrained on, so its lead may be partly a property of the simulation.</aside>
+</section>

@@ -1,0 +1,7 @@
+<section id="realgap">
+<p class="eyebrow">RQ5&nbsp;&nbsp;&nbsp;REAL DATA</p>
+<h2>Real data: gaps inside the reference noise</h2>
+<div class="fig fragment" data-fragment-index="1"><img src="/_blob/0c00695789892bbe3dba7c12b4f476c3" alt="Mean AUC gap by sample size and estimator, simulation against Taiwan credit and Telco; grey band: reference noise" width="1120" height="617" style="width:1120px; height:617px; object-fit:contain;"></div>
+<p class="take fragment" data-fragment-index="2">Telco agrees with the simulation, credit does not; the band is <b>±0.014</b> and <b>±0.022</b></p>
+<aside>About 1 minute. Mean AUC gap by sample size and estimator, all models pooled, 95 percent intervals. On the real datasets the truth is replaced by the score on a held-out reference set; the grey band is ±1.96 standard errors of that reference AUC, which is the noise the reference score alone adds to a mean gap: ±0.014 for credit and ±0.022 for Telco. In the simulation all gaps are negative and nested CV is the lowest. On Telco the signs agree. On credit the lines sit around zero and almost all lie inside the band, so we cannot say whether the difference is real. This is why the real-data check supports the direction of the findings and not their size.</aside>
+</section>

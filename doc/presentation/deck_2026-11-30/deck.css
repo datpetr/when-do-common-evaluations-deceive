@@ -109,3 +109,6 @@ section.cover::before { content: ''; }
 section.cover h1 { color: #1B2A41; font-size: 120px; }
 .cover .sub { color: #4A5568; font-size: 46px; }
 .cover .by { color: #5B6577; font-size: 32px; margin-top: 30px; }
+.fig { flex: 1; box-sizing: border-box; background: #FFFFFF; border: 2px solid #D8D2C0; border-radius: 32px; padding: 28px 40px; display: flex; flex-direction: column; align-items: center; justify-content: center; margin-top: 16px; }
+.take { font-size: 36px; font-weight: 600; color: #1B2A41; line-height: 1.3; margin-top: 18px; }
+.take b { color: #B5432C; }
