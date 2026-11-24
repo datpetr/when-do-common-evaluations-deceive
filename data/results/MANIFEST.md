@@ -1,6 +1,6 @@
 # Results manifest
 
-*Generated 2026-11-23 09:44 by `uv run manage.py manifest`. Regenerate it whenever a result file changes.*
+*Generated 2026-11-24 13:29 by `uv run manage.py manifest`. Regenerate it whenever a result file changes.*
 
 Which file belongs to which design is described in `archive/README.md` (older designs) and in `doc/results_review_*.md`, `doc/sensitivity_*.md` (current design and its variants). `header` is checked against the expected column names, so a damaged header is reported here.
 
@@ -16,6 +16,8 @@ Which file belongs to which design is described in `archive/README.md` (older de
 | real_telco_tabpfn.csv | 0.4 | 3abca7a37898 | ok | TabPFN | 240 | 3 | 0-79 | 200,500,1000 | - | - | 355ce8c 2026-11-23 | 2026-11-23 | MacBook Pro M5, 32 GB (real-data secondary check on Telco churn (RQ5): n = 200/500/1000, seeds 0-79, reference set of 2,113 rows (seed 0), samples disjoint within a seed; entry added by Claude on 2026-11-23) |
 | results_new_lrxgb.csv | 30.3 | 2fd2988f0ff6 | ok | LR+XGB | 8220 | 108 | 0-79 | 200,500,1000 | additive,interaction,rules | - | 1e78fdd 2026-10-25 | 2026-10-26 | XGBoost: Lenovo Legion 5 (Ryzen 5 4600H, GTX 1650 Ti); LR rerun reproduces exactly on MacBook Pro M5 (stated by the author on 2026-11-07; earlier entry (MacBook) was wrong for XGBoost; the rows of n=200 at 5% are superseded by fixedcount_n200_r5_*.csv (analyze.py RERUN)) |
 | results_new_tabpfn.csv | 15.8 | 4ec02634257e | ok | TabPFN | 8220 | 108 | 0-79 | 200,500,1000 | additive,interaction,rules | - | b9f9c74 2026-10-26 | 2026-10-26 | MacBook Pro M5, 32 GB (stated by the author on 2026-11-06; the rows of n=200 at 5% are superseded by fixedcount_n200_r5_*.csv (analyze.py RERUN)) |
+| same_size_full_lrxgb.csv | 14.7 | e83a3dc6c694 | ok | LR+XGB | 2160 | 108 | 0-19 | 200,500,1000 | additive,interaction,rules | - | not committed | 2026-11-23 | MacBook Pro M5, 32 GB (whole-grid same-size experiment (all 108 conditions), LR and XGBoost, seeds 0-19, 2,160 replications per model, n=200 5% with a fixed count of 10 positives; entry added by Claude on 2026-11-24) |
+| same_size_full_tabpfn.csv | 1.1 | bc1eb4055a1f | ok | TabPFN | 324 | 108 | 0-2 | 200,500,1000 | additive,interaction,rules | - | not committed | 2026-11-24 | MacBook Pro M5, 32 GB (whole-grid same-size experiment (all 108 conditions), TabPFN, seeds 0-2 only (324 replications; stopped there for compute time), run in several resumed sessions; entry added by Claude on 2026-11-24) |
 | same_size_lrxgb.csv | 3.0 | 160eedd66d22 | ok | LR+XGB | 434 | 24 | 0-19 | 200,1000 | additive,interaction,rules | - | b313819 2026-11-07 | 2026-11-06 | unknown (add to provenance.csv) |
 | same_size_n200_r5_lrxgb.csv | 0.8 | b7b6e7ab0d69 | ok | LR+XGB | 120 | 6 | 0-19 | 200 | additive,interaction,rules | - | d3f2583 2026-11-22 | 2026-11-22 | MacBook Pro M5, 32 GB (n=200 at 5% re-run with the number of positives fixed at 10 for the same-size experiment; entry added by Claude on 2026-11-22) |
 | same_size_n200_r5_tabpfn.csv | 0.4 | 7865e71ea6e0 | ok | TabPFN | 120 | 6 | 0-19 | 200 | additive,interaction,rules | - | d3f2583 2026-11-22 | 2026-11-22 | MacBook Pro M5, 32 GB (n=200 at 5% re-run with the number of positives fixed at 10 for the same-size experiment; entry added by Claude on 2026-11-22) |
@@ -46,8 +48,8 @@ Which file belongs to which design is described in `archive/README.md` (older de
 
 This is the environment now, which may differ from the one that produced older files.
 
-- Code version: `355ce8c` (branch `master`)
-- Machine: macOS-26.6.2-arm64-arm-64bit, Apple M5
+- Code version: `e537454` (branch `master`)
+- Machine: macOS-26.7.3-arm64-arm-64bit, Apple M5
 - Python 3.12.13; scikit-learn 1.9.1, xgboost 3.4.1, tabpfn 9.2.0, torch 2.14.1, numpy 2.5.4, pandas 3.0.6, scipy 1.18.1
 - `uv.lock` SHA-256: `6ae3158e8f4b`
 

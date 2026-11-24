@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pandas as pd
 
-DESCRIPTION = "Training-size and estimator-error parts of the gap (args: result files; default data/results/same_size_*.csv)"
+DESCRIPTION = "Training-size and estimator-error parts of the gap (args: result files; default data/results/same_size_full_*.csv, else the older same_size_*.csv)"
 RES = Path(__file__).parents[1] / "data/results"
 KEY = ["boundary", "rate", "n", "n_noise", "seed"]
 PAIRS = {"naive_cv": "true_naive_folds", "nested_cv": "true_nested_folds", "holdout": "true_holdout_model"}
@@ -33,8 +33,10 @@ def cell(s):
     return f"{s.mean():+.4f} ({s.sem():.4f})" if len(s) > 1 else f"{s.mean():+.4f}"
 
 
-def table(w, metric, by="model"):
+def table(w, metric, by="model", models=None):
     x = w[w.metric == metric]
+    if models:
+        x = x[x.model.isin(models)]
     rows = [["model" if by == "model" else by, "estimator", "total gap", "training-size effect", "estimator error"]]
     for key, g in x.groupby(by):
         for e in PAIRS:
@@ -57,8 +59,25 @@ def compare_with_main(w):
     return "\n".join(rows) + "\n"
 
 
+def default_files():
+    """The whole-grid files (same_size_full_*.csv) when they exist; otherwise the older 8-condition files with the n=200, 5% re-run."""
+    return sorted(RES.glob("same_size_full_*.csv")) or sorted(RES.glob("same_size_*.csv"))
+
+
+def by_factor(w, metric):
+    """Tables by sample size, rate, noise level and rule. LR and XGBoost cover every seed; TabPFN only the seeds it was run on (see the replications line)."""
+    out = ""
+    for label, models in [("LR and XGBoost", ["LR", "XGB"]), ("TabPFN", ["TabPFN"])]:
+        if not w.model.isin(models).any():
+            continue
+        for by, name in [("n", "sample size"), ("rate", "positive rate"), ("n_noise", "noise columns"), ("boundary", "rule")]:
+            if w[by].nunique() > 1:
+                out += f"### {label}, by {name}\n\n" + table(w, metric, by, models) + "\n"
+    return out
+
+
 def run(args):
-    files = [Path(a) for a in args] or sorted(RES.glob("same_size_*.csv"))
+    files = [Path(a) for a in args] or default_files()
     w = load(files)
     reps = w.groupby("model").apply(lambda g: len(g.drop_duplicates(KEY)), include_groups=False).to_dict()
     print(f"# Training-size effect and estimator error\n\nReplications: {reps}. Gap = observed minus true of the final model; "
@@ -66,6 +85,8 @@ def run(args):
           "estimator error = observed minus true performance of the models the estimator trained. Mean (SE).\n")
     print("## ROC-AUC\n\n" + table(w, "auc"))
     print("## ROC-AUC by sample size\n\n" + table(w, "auc", "n"))
+    if w.n_noise.nunique() > 2 or w.rate.nunique() > 2:  # the whole grid: also by rate, noise and rule, per model group
+        print("## ROC-AUC by design factor\n\n" + by_factor(w, "auc"))
     print("## PR-AUC\n\n" + table(w, "prauc"))
     print("## Observed values against the main results (ROC-AUC, same replications)\n\n" + compare_with_main(w))
 
