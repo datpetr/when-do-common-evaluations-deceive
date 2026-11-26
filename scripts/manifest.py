@@ -77,8 +77,8 @@ def main():
     lock = ROOT / "uv.lock"
     out = ["# Results manifest\n",
            f"*Generated {datetime.now():%Y-%m-%d %H:%M} by `uv run manage.py manifest`. Regenerate it whenever a result file changes.*\n",
-           "Which file belongs to which design is described in `archive/README.md` (older designs) and in `doc/results_review_*.md`, "
-           "`doc/sensitivity_*.md` (current design and its variants). `header` is checked against the expected column names, so a damaged header is reported here.\n",
+           "Which file belongs to which design is described in `archive/README.md` (older designs) and in `doc/results/main_results/results_review_*.md`, "
+           "`doc/results/side_checks/sensitivity_*.md` (current design and its variants). `header` is checked against the expected column names, so a damaged header is reported here.\n",
            "## Files\n", *table, "",
            "`sha256` is the first 12 hex characters of the file's SHA-256 (verify with `shasum -a 256 <file>`). "
            "`produced on` is not recorded in the files: it comes from the hand-kept `provenance.csv` in this folder (edit it there, not here).\n",

@@ -27,4 +27,4 @@ for j, c in enumerate(NUM):
     ax[1, j].axvline(0, color="k", lw=.8)
 ax[0, 0].legend()
 plt.tight_layout()
-plt.savefig("doc/figs/scaling_check.png", dpi=110)
+plt.savefig("doc/figures/scaling_check.png", dpi=110)

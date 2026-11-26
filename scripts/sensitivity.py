@@ -1,4 +1,4 @@
-"""Sensitivity check tables (doc/sensitivity_*.md): the main design against three variants of the churn rule, on 24 conditions and seeds 0-39."""
+"""Sensitivity check tables (doc/results/side_checks/sensitivity_*.md): the main design against three variants of the churn rule, on 24 conditions and seeds 0-39."""
 import sys
 from pathlib import Path
 

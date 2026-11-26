@@ -28,7 +28,7 @@ for i, (name, t) in enumerate(tf.items()):
     for j, c in enumerate(NUM):
         ax[i, j].hist(Z[:, j], bins=30, density=True)
         ax[i, j].set_title(f"{c} | {name}", fontsize=9)
-plt.tight_layout(); plt.savefig("doc/figs/power_check.png", dpi=100)
+plt.tight_layout(); plt.savefig("doc/figures/power_check.png", dpi=100)
 
 print("\nLR 5-fold CV AUC on train (mean +- sd), C=1:")
 for name, t in tf.items():

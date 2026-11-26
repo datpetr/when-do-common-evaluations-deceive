@@ -1,0 +1,21 @@
+<section id="apbias">
+<p class="eyebrow">PR-AUC</p>
+<h2>Few positives inflate PR-AUC</h2>
+<div class="body">
+<ul class="txt fragment" data-fragment-index="1">
+<li>Few positives: <b>too high</b></li>
+<li>Many positives: <b>almost exact</b></li>
+<li>Study, 3 positives: <b>+0.100</b></li>
+</ul>
+<div class="vis fragment" data-fragment-index="2">
+<p class="ctitle">How much too high PR-AUC is</p>
+<div class="chart">
+<div class="brow"><p class="blab" style="width:340px; font-size:38px;">3–4 positives</p><div class="bar r" style="width:330px;"></div><p class="bval">+0.097</p></div>
+<div class="brow"><p class="blab" style="width:340px; font-size:38px;">5–9 positives</p><div class="bar " style="width:238px;"></div><p class="bval">+0.070</p></div>
+<div class="brow"><p class="blab" style="width:340px; font-size:38px;">10–19 positives</p><div class="bar " style="width:153px;"></div><p class="bval">+0.045</p></div>
+<div class="brow"><p class="blab" style="width:340px; font-size:38px;">100+ positives</p><div class="bar " style="width:7px;"></div><p class="bval">+0.002</p></div>
+</div>
+</div>
+</div>
+<aside>About 1.5 minutes. In the study, the hold-out PR-AUC is too high when the sample is small and positives are rare: +0.100 at n = 200 and 5 percent, where the hold-out has 3 positives. To test why, I made simulated test sets and scored them with an artificial score of known quality, AUC about 0.78, similar to the fitted models. Each bar shows how much higher the PR-AUC of the small set is than the true value for the same score. With 3 or 4 positives it is too high by 0.097, close to the 0.100 in the study. With more positives the bias shrinks, and with 100 or more it is almost gone. In the same test ROC-AUC stayed about zero, within 0.009. This strongly supports the explanation, although the test used an artificial score and not the fitted models. The chart shows four of the seven groups. The others: 1 or 2 positives +0.074, 20 to 49 +0.026, 50 to 99 +0.008. If asked: with the true probability as the score the bias is smaller, about +0.024 at 3 or 4 positives, and slightly negative at 1 or 2.</aside>
+</section>

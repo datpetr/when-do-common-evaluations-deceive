@@ -1,0 +1,22 @@
+<section id="gaps">
+<p class="eyebrow">AVERAGE ERROR</p>
+<h2>Scores run slightly low</h2>
+<div class="body">
+<ul class="txt fragment" data-fragment-index="1">
+<li>All averages <b>too low</b></li>
+<li>Tuning adds <b>+0.018</b></li>
+<li>TabPFN: <b>no tuning</b></li>
+</ul>
+<div class="vis fragment" data-fragment-index="2">
+<p class="ctitle">Average gap: score − truth (AUC)</p>
+<table class="tbl" style="font-size:36px;">
+<tr><th style="width:24%;">Model</th><th style="width:25%;">Naive CV</th><th style="width:25%;">Nested CV</th><th style="width:26%;">Hold-out</th></tr>
+<tr><td>LR</td><td>−0.008</td><td>−0.026</td><td>−0.013</td></tr>
+<tr><td>XGBoost</td><td>−0.003</td><td>−0.021</td><td>−0.016</td></tr>
+<tr><td>TabPFN</td><td>−0.017</td><td>−0.017</td><td>−0.011</td></tr>
+</table>
+<p class="note">Negative = score too low</p>
+</div>
+</div>
+<aside>About 1.5 minutes. A gap is the estimated score minus the true score; negative means the estimate is too low. All nine mean gaps are negative, from −0.003 to −0.026. It varies by condition: naive CV for XGBoost is too high, +0.014, at n = 200 with 5 percent positives. Tuning and scoring on the same folds raises the score compared with nested CV by 0.018 for LR and 0.017 for XGBoost. TabPFN has nothing to tune, so it gets no bonus. TabPFN is also the truly best model in 89 percent of runs and loses little accuracy when irrelevant columns are added; our simple simulated rules may favour it.</aside>
+</section>

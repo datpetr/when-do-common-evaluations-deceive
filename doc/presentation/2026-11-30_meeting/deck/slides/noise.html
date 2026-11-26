@@ -1,0 +1,21 @@
+<section id="noise">
+<p class="eyebrow">NOISE AND MODEL CHOICE</p>
+<h2>Noisy scores; nested CV ranks best</h2>
+<div class="body">
+<ul class="txt fragment" data-fragment-index="1">
+<li>One score: <b>unreliable</b></li>
+<li><b>36–56%</b> miss by &gt; 0.05</li>
+<li>Nested CV: <b>fewest</b> errors</li>
+</ul>
+<div class="vis fragment" data-fragment-index="2">
+<p class="ctitle">Wrong best model chosen (%)</p>
+<div class="chart">
+<div class="brow"><p class="blab" style="width:260px;">Naive CV</p><div class="bar " style="width:420px;"></div><p class="bval">38.9</p></div>
+<div class="brow"><p class="blab" style="width:260px;">Hold-out</p><div class="bar " style="width:385px;"></div><p class="bval">35.7</p></div>
+<div class="brow"><p class="blab" style="width:260px;">Nested CV</p><div class="bar r" style="width:273px;"></div><p class="bval">25.3</p></div>
+</div>
+<p class="note">Miss rate on the left: n = 200</p>
+</div>
+</div>
+<aside>About 1.5 minutes. The most practical result. At n = 200 the share of AUC estimates off by more than 0.05 is 36 percent for naive CV, 40 for nested CV and 56 for the hold-out. So one score from a few hundred customers can be far from the truth. When the three models are ranked by an estimator, the model that looks best is not the truly best one in 38.9 percent of runs with naive CV, 35.7 with the hold-out and 25.3 with nested CV. Nested CV chooses best even though its scores are often the lowest: the level of a score and the ranking of models are different questions.</aside>
+</section>

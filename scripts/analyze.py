@@ -1,4 +1,4 @@
-"""Results review tables (doc/results_review_*.md) from the simulation CSVs; prints markdown, redirect with > to save."""
+"""Results review tables (doc/results/main_results/results_review_*.md) from the simulation CSVs; prints markdown, redirect with > to save."""
 import sys
 from pathlib import Path
 
@@ -10,7 +10,7 @@ RES = Path(__file__).parents[1] / "data/results"
 FILES = {"current": [RES / "results_new_lrxgb.csv", RES / "results_new_tabpfn.csv"],
          "v2": [RES / "archive/results_lrxgb_v2.csv", RES / "archive/results_tabpfn_v2.csv"]}
 # A cell re-run under a later sampling rule: its rows in FILES[design] are replaced by the rows of these files.
-# n=200 at 5%: the number of positives is fixed at its expected value (10) instead of skipping draws below 10 (doc/fixed_count_2026-11-22.md).
+# n=200 at 5%: the number of positives is fixed at its expected value (10) instead of skipping draws below 10 (doc/results/main_results/fixed_count_2026-11-22.md).
 # "v2" (the alternative truth): the same cell re-run with the same rule (old v2 code plus the fixed count).
 RERUN = {"current": ((200, 0.05), [RES / "fixedcount_n200_r5_lrxgb.csv", RES / "fixedcount_n200_r5_tabpfn.csv"]),
          "v2": ((200, 0.05), [RES / "archive/altruth_n200_r5_lrxgb_v2.csv", RES / "archive/altruth_n200_r5_tabpfn_v2.csv"])}

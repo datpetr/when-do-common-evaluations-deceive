@@ -9,7 +9,7 @@ RES = Path(__file__).parents[1] / "data/results"
 KEY = ["boundary", "rate", "n", "n_noise", "seed"]
 PAIRS = {"naive_cv": "true_naive_folds", "nested_cv": "true_nested_folds", "holdout": "true_holdout_model"}
 MODELS = ["LR", "XGB", "TabPFN"]
-# A cell re-run under a later sampling rule (n=200 at 5%, fixed count of 10 positives, doc/fixed_count_2026-11-22.md): the rows of
+# A cell re-run under a later sampling rule (n=200 at 5%, fixed count of 10 positives, doc/results/main_results/fixed_count_2026-11-22.md): the rows of
 # same_size_n200_r5_*.csv replace the rows of that cell in the other files, as RERUN does in analyze.py.
 RERUN_PREFIX, RERUN_CELL = "same_size_n200_r5_", (200, 0.05)
 

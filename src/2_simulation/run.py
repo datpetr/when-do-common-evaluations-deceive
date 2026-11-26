@@ -1,4 +1,4 @@
-"""One replication: observed (CV tuned on its own folds, nested CV, hold-out) vs exact true performance (see doc/simulation_plan.md, 2.4)."""
+"""One replication: observed (CV tuned on its own folds, nested CV, hold-out) vs exact true performance (see doc/planning/simulation_plan.md, 2.4)."""
 import os
 import sys
 from pathlib import Path

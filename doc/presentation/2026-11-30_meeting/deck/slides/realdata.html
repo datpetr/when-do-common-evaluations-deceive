@@ -1,0 +1,25 @@
+<section id="realdata">
+<p class="eyebrow">REAL DATA</p>
+<h2>Main patterns repeat on real data</h2>
+<div class="body">
+<ul class="txt fragment" data-fragment-index="1">
+<li><b>2</b> real datasets</li>
+<li>Patterns: <b>repeat</b></li>
+<li>Gap sizes: <b>differ</b></li>
+</ul>
+<div class="vis fragment" data-fragment-index="2">
+<p class="ctitle">Same (Taiwan credit)</p>
+<div class="tiles">
+<div class="tile hi"><x-icon name="CheckCircle"></x-icon><p>Tuning bonus</p><p class="s">+0.019 / +0.024</p></div>
+<div class="tile hi"><x-icon name="Warning"></x-icon><p>Noisy scores</p><p class="s">39–53% off &gt;&nbsp;0.05</p></div>
+<div class="tile hi"><x-icon name="Verified"></x-icon><p>Best ranking</p><p class="s">nested CV</p></div>
+</div>
+<p class="ctitle" style="margin-top:6px;">Different</p>
+<div class="tiles">
+<div class="tile"><x-icon name="Chart"></x-icon><p>Average gaps</p><p class="s">near zero (noise ±0.007)</p></div>
+<div class="tile"><x-icon name="Search"></x-icon><p>Wrong picks</p><p class="s">more frequent</p></div>
+</div>
+</div>
+</div>
+<aside>About 1.5 minutes. The same protocol on Taiwan credit default and on Telco churn, with 30 percent held out once as a reference set. The reference score is itself noisy: standard error about 0.007 AUC for credit and 0.011 for Telco. What repeats on both: the tuning bonus is positive and shrinks with n (credit +0.019 for LR and +0.024 for XGBoost at n = 200), one small-sample estimate is far off (39 to 53 percent miss by more than 0.05 on credit), and nested CV picks the wrong model least often (32 percent on credit and 34 on Telco, against 46 and 65 for naive CV). What does not repeat: on credit the average gaps are not mostly negative, and wrong choices are more frequent. Telco signs match the simulation, but it uses the same customer features, so it is not fully independent. This supports the direction of the patterns, not their exact size.</aside>
+</section>

@@ -2,7 +2,7 @@
 
 *Generated 2026-11-24 13:29 by `uv run manage.py manifest`. Regenerate it whenever a result file changes.*
 
-Which file belongs to which design is described in `archive/README.md` (older designs) and in `doc/results_review_*.md`, `doc/sensitivity_*.md` (current design and its variants). `header` is checked against the expected column names, so a damaged header is reported here.
+Which file belongs to which design is described in `archive/README.md` (older designs) and in `doc/results/main_results/results_review_*.md`, `doc/results/side_checks/sensitivity_*.md` (current design and its variants). `header` is checked against the expected column names, so a damaged header is reported here.
 
 ## Files
 

@@ -89,7 +89,7 @@ class Figures:
     label: dict = _default({"naive_cv": "naive CV", "nested_cv": "nested CV", "holdout": "hold-out",
                             "sim": "Simulation", "credit": "Taiwan credit", "telco": "Telco churn",
                             "sim_short": "sim.", "credit_short": "credit", "telco_short": "Telco"})
-    reference_rows: dict = _default({"credit": [1991, 7009], "telco": [561, 1552]})  # positives, negatives of the reference sets (doc/real_*)
+    reference_rows: dict = _default({"credit": [1991, 7009], "telco": [561, 1552]})  # positives, negatives of the reference sets (doc/results/real_data/real_*)
 
 
 @dataclass(frozen=True)

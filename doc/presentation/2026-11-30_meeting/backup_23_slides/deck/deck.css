@@ -1,0 +1,114 @@
+body { font-family: 'Inter', Arial, sans-serif; }
+section { counter-increment: page; padding: 80px 112px 120px; color: #1B2A41; background: #F6F4EE; display: flex; flex-direction: column; align-items: stretch; text-align: left; }
+section.dark { background: #1B2A41; color: #F6F4EE; }
+section h1, section h2 { font-family: 'Space Grotesk', Arial, sans-serif; font-weight: 600; text-align: left; }
+section h1 { font-size: 120px; line-height: 1.04; letter-spacing: -2px; font-weight: 600; }
+section h2 { font-size: 80px; line-height: 1.06; margin-top: 4px; letter-spacing: -1.5px; font-weight: 600; }
+section::before { content: 'When Do Common Evaluations Deceive?'; position: absolute; left: 112px; bottom: 52px; width: 900px; font-size: 26px; color: #7A8394; }
+section::after { content: counter(page); position: absolute; right: 112px; bottom: 52px; width: 120px; text-align: right; font-size: 28px; color: #5B6577; }
+section.dark::before, section.dark::after { color: #AEB8C9; }
+.eyebrow { font-size: 30px; font-weight: 600; letter-spacing: 4px; color: #B5432C; }
+.dark .eyebrow { color: #F0A58F; }
+.body { flex: 1; display: flex; flex-direction: row; gap: 64px; align-items: stretch; margin-top: 24px; }
+.txt { box-sizing: border-box; width: 660px; flex: none; align-self: center; }
+.txt li { font-size: 42px; line-height: 1.25; font-weight: 600; color: #1B2A41; margin-bottom: 30px; }
+.txt li b { color: #B5432C; }
+.txt.blue li b { color: #1B2A41; }
+.vis { flex: 1; background: #FFFFFF; border: 2px solid #D8D2C0; border-radius: 32px; padding: 44px 40px; display: flex; flex-direction: column; justify-content: center; gap: 28px; }
+.ctitle { font-size: 36px; font-weight: 600; color: #4A5568; line-height: 1.25; }
+.note { font-size: 34px; color: #4A5568; line-height: 1.35; }
+.tbl { width: 100%; font-variant-numeric: tabular-nums; font-size: 40px; color: #1B2A41; }
+.tbl td, .tbl th { text-align: left; white-space: nowrap; }
+.tbl th { white-space: nowrap; }
+.chart { display: flex; flex-direction: column; gap: 28px; align-items: flex-start; }
+.brow { display: flex; flex-direction: row; align-items: center; gap: 20px; }
+.blab { width: 260px; font-size: 44px; font-weight: 600; color: #1B2A41; text-align: right; }
+.bar { height: 92px; background: #B4BBC8; border-radius: 0 14px 14px 0; }
+.bar.sm { height: 62px; }
+.bar.r { background: #B5432C; }
+.bar.b { background: #1B2A41; }
+.bar.g { background: #B4BBC8; }
+.bval { font-variant-numeric: tabular-nums; font-size: 44px; font-weight: 600; color: #1B2A41; }
+.sg { display: flex; flex-direction: row; flex-wrap: wrap; gap: 28px; }
+.st { box-sizing: border-box; width: 420px; background: #F6F4EE; border: 3px solid #D8D2C0; border-radius: 24px; padding: 22px 28px; display: flex; flex-direction: column; gap: 8px; }
+.st.hi { border-color: #B5432C; }
+.st .n { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 88px; line-height: 1; color: #1B2A41; font-weight: 600; }
+.st.hi .n { color: #B5432C; }
+.st .t { font-size: 38px; font-weight: 600; color: #1B2A41; }
+.st .s { font-size: 28px; color: #4A5568; line-height: 1.3; }
+.boxes { display: flex; flex-direction: row; gap: 20px; }
+.bx { flex: 1; box-sizing: border-box; background: #F6F4EE; border: 3px solid #D8D2C0; border-radius: 20px; padding: 20px 22px; display: flex; flex-direction: column; gap: 6px; }
+.bx.hi { border-color: #B5432C; }
+.bx .k { font-size: 40px; font-weight: 600; color: #1B2A41; }
+.bx .v { font-size: 32px; color: #4A5568; line-height: 1.25; }
+.hmwrap { display: flex; flex-direction: row; gap: 24px; align-items: center; }
+.hm { display: grid; grid-template-columns: 224px 142px 142px 142px; gap: 10px; align-items: center; }
+.hm .h { font-size: 26px; white-space: nowrap; font-weight: 600; color: #4A5568; text-align: center; }
+.hm .rl { font-size: 28px; white-space: nowrap; font-weight: 600; color: #1B2A41; text-align: right; padding-right: 10px; }
+.hm .c { font-variant-numeric: tabular-nums; font-size: 40px; font-weight: 600; text-align: center; padding: 16px 0; border-radius: 12px; color: #1B2A41; background: #ECE8DB; }
+.hm .c4 { background: #B5432C; color: #F6F4EE; }
+.hm .co { background: #1B2A41; color: #F6F4EE; }
+.lg { display: flex; flex-direction: column; gap: 22px; width: 180px; }
+.lg .it { display: flex; flex-direction: row; gap: 12px; align-items: center; }
+.lg .k { width: 40px; height: 40px; border-radius: 8px; flex: none; }
+.lg p { font-size: 27px; line-height: 1.2; color: #2F3B50; }
+.base { border: 3px dashed #8A93A3; border-radius: 18px; padding: 20px 26px; font-size: 34px; color: #4A5568; line-height: 1.3; }
+.rl2 { font-size: 46px; line-height: 1.5; color: #2F3B50; }
+.fragment { opacity: 0; transform: translateY(24px); transition: opacity 0.45s ease, transform 0.45s ease; }
+.fragment.visible { opacity: 1; transform: none; }
+section.cover { justify-content: center; gap: 36px; }
+section.cover::before { content: ''; }
+.cover .sub { font-size: 50px; line-height: 1.3; color: #D5DCE8; width: 1400px; }
+.cover .by { font-size: 34px; color: #AEB8C9; margin-top: 40px; }
+
+.txt .pt { display: flex; flex-direction: row; align-items: flex-start; gap: 24px; margin-bottom: 34px; }
+.txt .pt x-icon { width: 64px; height: 64px; color: #B5432C; flex: none; }
+.txt .pt p { font-size: 46px; line-height: 1.2; font-weight: 600; color: #1B2A41; }
+.txt .pt p b { color: #B5432C; }
+.st .top { display: flex; flex-direction: row; justify-content: space-between; align-items: center; }
+.st .top x-icon { width: 56px; height: 56px; color: #B5432C; }
+.wf { display: flex; flex-direction: row; gap: 40px; justify-content: space-between; }
+.wc { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
+.wc .wn { font-size: 72px; font-weight: 600; line-height: 1; color: #1B2A41; }
+.wc.hi .wn { color: #B5432C; }
+.wc .wl { font-size: 36px; font-weight: 600; color: #1B2A41; }
+.txt .pt .dot { width: 16px; height: 16px; border-radius: 50%; background: #B5432C; flex: none; margin-top: 20px; }
+.tiles { display: flex; flex-direction: row; gap: 24px; }
+.tile { flex: 1; box-sizing: border-box; background: #F6F4EE; border: 3px solid #D8D2C0; border-radius: 22px; padding: 24px 22px; display: flex; flex-direction: column; gap: 14px; align-items: flex-start; }
+.tile.hi { border-color: #B5432C; }
+.tile x-icon { width: 64px; height: 64px; color: #1B2A41; }
+.tile.hi x-icon { color: #B5432C; }
+.tile p { font-size: 32px; font-weight: 600; line-height: 1.2; color: #1B2A41; }
+.tile .s { font-size: 28px; font-weight: 400; color: #4A5568; }
+.rq { display: flex; flex-direction: row; align-items: center; gap: 22px; }
+.rq x-icon { width: 52px; height: 52px; color: #B5432C; flex: none; }
+.rq p { font-size: 42px; line-height: 1.2; color: #1B2A41; }
+.rq b { font-weight: 700; }
+.tile .tn { font-size: 46px; font-weight: 600; line-height: 1.1; color: #1B2A41; font-variant-numeric: tabular-nums; }
+.tile.hi .tn { color: #B5432C; }
+.tile .tl { font-size: 26px; font-weight: 400; line-height: 1.25; color: #4A5568; }
+.tile.dash { border-style: dashed; border-color: #8A93A3; background: #FFFFFF; flex-direction: row; align-items: center; gap: 26px; }
+.tile.dash .tn { font-size: 64px; }
+.tile.dash .tl { font-size: 30px; }
+
+.bar.y { background: #B5432C; }
+.bar.ref { background: transparent; border: 3px dashed #8A93A3; box-sizing: border-box; }
+.tile.gold { border-color: #B5432C; border-width: 4px; }
+.tile.gold .tn { color: #B5432C; }
+.txt.gold li b { color: #B5432C; }
+
+.bar.xs { height: 38px; }
+.gl { font-size: 34px; font-weight: 600; color: #1B2A41; }
+.lgrow { display: flex; flex-direction: row; gap: 36px; }
+.lgrow .it { display: flex; flex-direction: row; align-items: center; gap: 12px; }
+.lgrow .k { width: 34px; height: 34px; border-radius: 8px; flex: none; }
+.lgrow p { font-size: 30px; color: #2F3B50; }
+.tile.dash { padding: 16px 26px; }
+.cover .coverbody { flex: 1; display: flex; flex-direction: row; gap: 72px; align-items: center; }
+.cover .ctext { width: 800px; flex: none; display: flex; flex-direction: column; gap: 30px; }
+section.cover h1 { color: #1B2A41; font-size: 120px; }
+.cover .sub { color: #4A5568; font-size: 46px; }
+.cover .by { color: #5B6577; font-size: 32px; margin-top: 30px; }
+.fig { flex: 1; box-sizing: border-box; background: #FFFFFF; border: 2px solid #D8D2C0; border-radius: 32px; padding: 28px 40px; display: flex; flex-direction: column; align-items: center; justify-content: center; margin-top: 16px; }
+.take { font-size: 36px; font-weight: 600; color: #1B2A41; line-height: 1.3; margin-top: 18px; }
+.take b { color: #B5432C; }

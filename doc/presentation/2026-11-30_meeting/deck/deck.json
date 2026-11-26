@@ -1,0 +1,52 @@
+{
+  "v": 5,
+  "attachments": {},
+  "createdOnFiles": {
+    "at": "2026-11-26T09:00:00Z",
+    "v": 1
+  },
+  "designSystems": [],
+  "faces": {
+    "inter": {
+      "family": "Inter",
+      "href": "https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap"
+    },
+    "space-grotesk": {
+      "family": "Space Grotesk",
+      "href": "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400..700&display=swap"
+    }
+  },
+  "format": {
+    "shared": [
+      "project/deck.css"
+    ],
+    "v": 1
+  },
+  "lists": "css",
+  "order": [
+    "cover",
+    "since",
+    "fix",
+    "gaps",
+    "noise",
+    "split",
+    "apbias",
+    "realdata",
+    "stand"
+  ],
+  "sections": {
+    "s1": {
+      "description": "What changed since the meeting of 16 November.",
+      "start": "cover"
+    },
+    "s2": {
+      "description": "What we found.",
+      "start": "gaps"
+    },
+    "s3": {
+      "description": "Where we stand and next steps.",
+      "start": "stand"
+    }
+  },
+  "title": "When Do Common Evaluations Deceive? Progress, 10 slides"
+}

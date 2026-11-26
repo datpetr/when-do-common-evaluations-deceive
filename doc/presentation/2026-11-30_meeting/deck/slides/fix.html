@@ -1,0 +1,24 @@
+<section id="fix">
+<p class="eyebrow">THE FIX</p>
+<h2>Numbers moved, conclusions held</h2>
+<div class="body">
+<ul class="txt fragment" data-fragment-index="1">
+<li>Old rule: <b>biased</b> data</li>
+<li>New: <b>10 positives</b></li>
+<li>Same <b>conclusions</b></li>
+</ul>
+<div class="vis fragment" data-fragment-index="2">
+<p class="ctitle">Before and after</p>
+<table class="tbl" style="font-size:30px;">
+<tr><th style="width:50%;">Measure</th><th style="width:25%;">Before</th><th style="width:25%;">Now</th></tr>
+<tr><td>Tuning bonus, LR / XGB</td><td>+.014 / +.015</td><td>+.018 / +.017</td></tr>
+<tr><td>Naive CV picks wrong</td><td>37%</td><td>39%</td></tr>
+<tr><td>Nested CV picks wrong</td><td>23%</td><td>25%</td></tr>
+<tr><td>Hold-out misses &gt; 0.05*</td><td>51%</td><td>56%</td></tr>
+<tr><td>Hold-out PR-AUC gap**</td><td>+0.151</td><td>+0.100</td></tr>
+</table>
+<p class="note">* n = 200&nbsp;&nbsp;&nbsp;** n = 200, 5% positives</p>
+</div>
+</div>
+<aside>About 1.5 minutes. At n = 200 and a 5 percent positive rate a random sample has 10 positives on average, and five-fold CV needs at least 10. I had skipped the samples below 10: that removed 45 percent of draws and left samples with 6.2 percent positives instead of 5. Now the count is fixed at 10, only in this cell, and everything that used it was re-run. Some numbers changed. Tuning bonus for LR and XGBoost: 0.014 and 0.015 before, 0.018 and 0.017 now. Wrong best model: naive CV 37 to 39 percent, hold-out 34 to 36, nested CV 23 to 25. Share of n = 200 estimates off by more than 0.05: naive CV 31 to 36 percent, nested 35 to 40, hold-out 51 to 56. The hold-out PR-AUC gap at n = 200 and 5 percent fell from 0.151 to 0.100. The conclusions did not change.</aside>
+</section>

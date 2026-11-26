@@ -1,0 +1,20 @@
+<section id="split">
+<p class="eyebrow">SOURCE OF THE GAP</p>
+<h2>Nested CV has the largest own error</h2>
+<div class="body">
+<ul class="txt fragment" data-fragment-index="1">
+<li>Less data: <b>one cause</b></li>
+<li>The rest: <b>own error</b></li>
+<li>Largest: <b>nested CV</b></li>
+</ul>
+<div class="vis fragment" data-fragment-index="2">
+<p class="ctitle">Size of own error (AUC)</p>
+<div class="chart">
+<div class="brow"><p class="blab" style="width:260px;">Naive CV</p><div class="bar " style="width:90px;"></div><p class="bval">0.003</p></div>
+<div class="brow"><p class="blab" style="width:260px;">Nested CV</p><div class="bar r" style="width:420px;"></div><p class="bval">0.014</p></div>
+<div class="brow"><p class="blab" style="width:260px;">Hold-out</p><div class="bar " style="width:5px;"></div><p class="bval">0.000</p></div>
+</div>
+</div>
+</div>
+<aside>About 1.5 minutes. A gap is the estimated score minus the true score. The estimators score models trained on 70 or 80 percent of the data, not the final model, so part of each gap comes only from training on less data. I removed that part by also scoring the models that each estimator actually trained. What is left is the estimate’s own error, and the bars show its size. Nested CV is the only one with a large error of its own: 0.014, and it is too low. Naive CV has a small error of 0.003, in the other direction: slightly too high. The hold-out has none: its whole gap comes from training on less data. For reference, the total gaps are −0.003 for naive CV, −0.021 for nested CV and −0.013 for the hold-out, and the less-data parts are −0.006, −0.007 and −0.013. I have not tested why nested CV keeps its error. These are LR and XGBoost together, all 108 conditions, seeds 0 to 19. The average hides one difference: the own error of naive CV is −0.001 for LR and +0.007 for XGBoost. TabPFN is not shown because it has only 3 seeds.</aside>
+</section>
