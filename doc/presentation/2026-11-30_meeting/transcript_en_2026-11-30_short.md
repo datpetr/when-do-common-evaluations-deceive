@@ -1,5 +1,7 @@
 # Script (English): 30 November, 9 slides
 
+**Slides:** https://claude.ai/artifact/3VmstjBwG8Sqmoeb4wvvUG (private) · offline copy: [slides_2026-11-30_short.pdf](slides_2026-11-30_short.pdf)
+
 About 12 minutes, then discussion. Every slide except the cover has two clicks: **[1]** the text on the left, then **[2]** the table, chart or boxes. Numbers in **bold** are the ones to say clearly.
 
 ---
@@ -40,18 +42,18 @@ The table shows what changed. The tuning bonus went from 0.014 and 0.015 to **0.
 **[2]** To find the reason, I made a separate test with an artificial score. I know its true quality, and it is similar to my models. With 3 or 4 positives, PR-AUC is too high by **0.097**. With 5 to 9, by 0.070. With 10 to 19, by 0.045. With 100 or more, by almost nothing. The value 0.097 is very close to the 0.100 in my study. This strongly supports the explanation, but the test did not use my fitted models.
 
 ## 8. Main patterns repeat on real data (1.5 min)
-**[1]** I used **2** real datasets. The main patterns **repeat**. The sizes of the gaps are **different**.
+**[1]** For real data I used **Taiwan credit**. The main patterns **repeat**. The sizes of the gaps are **different**.
 
-**[2]** On real data the truth is unknown. So I use the score on a large held-out set as a reference. The boxes show the Taiwan credit data. The tuning bonus is there again: **0.019** for logistic regression and **0.024** for XGBoost with 200 customers. Single scores are noisy: with 200 customers, **39 to 53 percent** are off by more than 0.05. And nested CV chooses the model best.
+**[2]** On real data the truth is unknown. So I use the score on a large held-out set as a reference. The top boxes show what is the same as in my simulation. The tuning bonus is there again: **0.019** for logistic regression and **0.024** for XGBoost with 200 customers. Single scores are noisy: with 200 customers, **39 to 53 percent** are off by more than 0.05. And nested CV chooses the model best.
 
-Two things are different. The average gaps are near zero, about the size of the noise in the reference score. And wrong choices are more frequent. My second dataset is Telco. It shows the same main patterns, but my simulation uses the same customer features, so it is not fully independent.
+Two things are different. The average gaps are near zero, about the size of the noise in the reference score. And wrong choices are more frequent. So this check supports the direction of the patterns, not their exact size.
 
 ## 9. Conclusions held (1.5 min)
 **[1]** My main findings **still stand**. I **corrected** two claims. And the scope is **limited**.
 
 **[2]** First correction: last time I had a positive hold-out error of 0.022 that I could not explain. It came from the old sampling rule. Now it is about **zero**. Second: I said that training on less data explains only a small part of the gap. That is not true for every method. For the hold-out it explains **all** of it.
 
-The limits: the rules are simulated, each real dataset has one reference split, and for TabPFN the split of the gap uses only 3 seeds. Thank you. I would be glad to hear your suggestions.
+The limits: the rules are simulated, the real-data check has one reference split, and for TabPFN the split of the gap uses only 3 seeds. Thank you. I would be glad to hear your suggestions.
 
 ---
 
@@ -66,6 +68,7 @@ The limits: the rules are simulated, each real dataset has one reference split, 
 - **Why simulated data?** "Only in a simulation do I know the true score exactly."
 - **Why a hand-written rule?** "A truth based on a fitted logistic regression could favor logistic regression. I still ran it as a check, and the main findings held."
 - **Why does nested CV have its own error?** "I measured it, but I have not tested the reason."
+- **Did you check another real dataset?** "I also checked Telco with its real labels. The main patterns were similar, but it is not independent, because my simulation uses the same customers."
 - **Why is TabPFN best?** "My rules are simple, with few useful columns. That is close to what TabPFN was trained on, so its lead may be partly due to my simulation."
 - **Any significance tests?** "No. I report means and standard errors. The analysis is descriptive."
 - **Why only up to 1,000 customers?** "The training pool has 4,930 customers, so larger samples would overlap too much."
