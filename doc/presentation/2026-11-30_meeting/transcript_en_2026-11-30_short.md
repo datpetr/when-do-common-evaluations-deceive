@@ -21,10 +21,10 @@ Good afternoon. Today I will show what I changed since our last meeting, what I 
 
 The table shows what changed. The tuning bonus went from 0.014 and 0.015 to **0.018 and 0.017**. Naive CV picks the wrong model **39** percent of the time, not 37. Nested CV **25**, not 23. With 200 customers, the hold-out misses by more than 0.05 in **56** percent of cases, not 51. And the hold-out PR-AUC gap fell from 0.151 to **0.100**.
 
-## 4. Scores run slightly low (1.5 min)
-**[1]** On average, all scores are **too low**. Tuning on the same folds adds **0.018**. TabPFN has **no tuning**.
+## 4. On average, scores are too low (1.5 min)
+**[1]** On average, all scores are **below** the truth. Tuning adds **0.018**. TabPFN gets **no lift**.
 
-**[2]** The gap is the estimated score minus the true score. A negative gap means the score is too low. All nine averages are negative, from **minus 0.003 to minus 0.026**. In some settings the sign changes. For example, naive CV for XGBoost is too high with 200 customers and 5 percent positives. The tuning bonus is the difference between naive and nested CV: 0.018 for logistic regression and 0.017 for XGBoost.
+**[2]** The table shows the **reported score minus the true score**. All nine numbers are **negative**, so every method is a little too low. The **red** ones are the lowest in each row. In the LR row, naive CV is **0.018** higher than nested CV: that is the tuning lift. TabPFN has no tuning, so those two numbers are the same.
 
 ## 5. Noisy scores; nested CV ranks best (1.5 min)
 **[1]** One score from a small sample is **unreliable**. With 200 customers, **36 to 56 percent** of estimates miss by more than 0.05. Nested CV makes the **fewest** errors when choosing a model.
@@ -53,13 +53,13 @@ Two things are different. The average gaps are near zero, about the size of the 
 
 **[2]** First correction: last time I had a positive hold-out error of 0.022 that I could not explain. It came from the old sampling rule. Now it is about **zero**. Second: I said that training on less data explains only a small part of the gap. That is not true for every method. For the hold-out it explains **all** of it.
 
-The limits: the rules are simulated, the real-data check has one reference split, and for TabPFN the split of the gap uses only 3 seeds. Thank you. I would be glad to hear your suggestions.
+There are three limits. First, churn comes from **rules I made**, not from real customer behaviour. Second, on the real data I used only **one test set** as the truth. Third, when I looked at where the gap comes from, I repeated TabPFN only **3 times** instead of 20, because it was very slow. So that part is less certain for TabPFN. Thank you. I would be glad to hear your suggestions.
 
 ---
 
 ## Discussion: questions to ask
 1. "Should I add more real datasets or reference splits, or is this enough?"
-2. "TabPFN has only 3 seeds in one analysis. A full run takes days. Is it worth it?"
+2. "In one part of the study I repeated TabPFN only 3 times instead of 20. Doing all 20 takes days. Is it worth it?"
 3. "What should I do first before the final report?"
 
 **When you get a suggestion:** write it down, then repeat it: "So you suggest that I..., is that right?" Do not promise right away: "Thank you. I will check how much work it is and tell you."

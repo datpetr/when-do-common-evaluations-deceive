@@ -8,11 +8,24 @@
 <li>Largest: <b>nested CV</b></li>
 </ul>
 <div class="vis fragment" data-fragment-index="2">
-<p class="ctitle">Size of own error (AUC)</p>
+<div class="chead">
+<p class="htitle">Own error by method</p>
+<p class="hsub">LR and XGBoost · closer to 0 is better</p>
+</div>
+<div style="display:flex; flex-direction:column;">
 <div class="chart">
-<div class="brow"><p class="blab" style="width:260px;">Naive CV</p><div class="bar " style="width:90px;"></div><p class="bval">0.003</p></div>
-<div class="brow"><p class="blab" style="width:260px;">Nested CV</p><div class="bar r" style="width:420px;"></div><p class="bval">0.014</p></div>
+<div class="brow"><p class="blab" style="width:260px;">Nested CV</p><div class="bar r" style="width:339px;"></div><p class="bval">0.014</p></div>
+<div class="brow"><p class="blab" style="width:260px;">Naive CV</p><div class="bar " style="width:73px;"></div><p class="bval">0.003</p></div>
 <div class="brow"><p class="blab" style="width:260px;">Hold-out</p><div class="bar " style="width:5px;"></div><p class="bval">0.000</p></div>
+</div>
+<div style="margin-left:280px; margin-top:18px; width:365px; height:4px; background:#1B2A41;"></div>
+<div class="xticks" style="margin-left:221px; width:484px;">
+<div class="xt" style="width:121px;"><div class="xm"></div><p class="xn">0</p></div>
+<div class="xt" style="width:121px;"><div class="xm"></div><p class="xn">0.005</p></div>
+<div class="xt" style="width:121px;"><div class="xm"></div><p class="xn">0.010</p></div>
+<div class="xt" style="width:121px;"><div class="xm"></div><p class="xn">0.015</p></div>
+</div>
+<p class="xtitle" style="margin-left:221px; width:484px;">Size of own error (AUC)</p>
 </div>
 </div>
 </div>

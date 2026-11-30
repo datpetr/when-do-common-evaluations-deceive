@@ -8,18 +8,18 @@
 <li>Scope is <b>limited</b></li>
 </ul>
 <div class="vis fragment" data-fragment-index="2">
-<p class="ctitle">Corrected</p>
+<p class="htitle" style="font-size:36px;">Two corrected claims</p>
 <div class="tiles">
 <div class="tile hi"><x-icon name="Wrench"></x-icon><p>Hold-out error</p><p class="s">was +0.022, now about 0</p></div>
 <div class="tile hi"><x-icon name="Chart"></x-icon><p>Training size</p><p class="s">explains all hold-out gap</p></div>
 </div>
-<p class="ctitle" style="margin-top:6px;">Limits</p>
+<p class="htitle" style="font-size:36px; margin-top:6px;">Three limits</p>
 <div class="tiles">
 <div class="tile"><x-icon name="Code"></x-icon><p>Simulated</p><p class="s">rules only</p></div>
-<div class="tile"><x-icon name="Database"></x-icon><p>Real data</p><p class="s">one split only</p></div>
-<div class="tile"><x-icon name="Warning"></x-icon><p>TabPFN</p><p class="s">3 seeds only</p></div>
+<div class="tile"><x-icon name="Database"></x-icon><p>Real data</p><p class="s">one test set</p></div>
+<div class="tile"><x-icon name="Warning"></x-icon><p>TabPFN</p><p class="s">3 repeats only</p></div>
 </div>
 </div>
 </div>
-<aside>About 1.5 minutes. In one sentence: the main conclusions held after I fixed a sampling bias: one small-sample estimate can be far from the truth, tuning on the scoring folds raises it, and nested CV compares the models most reliably; real data showed the same main patterns, but not the same size of the average gaps. Two earlier explanations changed. The positive hold-out error of 0.022 that I could not explain came from the old skipping rule; it is now about zero. And I had said that training on less data explains only a small part of the gap: that depends on the estimator and the model. Limits: the results depend on the simulated rules, the real-data check has one reference split, and the split of the gap has only 3 seeds for TabPFN.</aside>
+<aside>About 1.5 minutes. In one sentence: the main conclusions held after I fixed a sampling bias: one small-sample estimate can be far from the truth, tuning on the scoring folds raises it, and nested CV compares the models most reliably; real data showed the same main patterns, but not the same size of the average gaps. Two earlier explanations changed. The positive hold-out error of 0.022 that I could not explain came from the old skipping rule; it is now about zero. And I had said that training on less data explains only a small part of the gap: that depends on the estimator and the model. There are three limits: churn comes from rules I made, not from real customer behaviour; on the real data I used only one test set as the truth; and where I split the gap into its causes, I repeated TabPFN only 3 times instead of 20.</aside>
 </section>
