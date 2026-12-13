@@ -96,32 +96,31 @@ Logistic Regression, XGBoost and TabPFN on Imbalanced Binary Data\par}
 \begin{list}{}{\setlength{\leftmargin}{0.55in}\setlength{\rightmargin}{0.55in}\setlength{\topsep}{0pt}}
 \item[]\small\justifying\setlength{\parindent}{0pt}
 A model's observed performance is an estimate obtained from limited
-data. It can be asked how far common estimates are from the true
-population parameter for logistic regression (LR), XGBoost and TabPFN on
-imbalanced binary data. In a simulation with real Telco variables and
-churn drawn from hand-written probability rules, the true performance is
-known exactly. We compare cross-validation that tunes and scores on the
-same folds (naive CV), nested CV and a 70/30 hold-out over 108
-conditions (sample sizes of 200 to 1,000, 0 to 200 irrelevant columns,
-positive rates of 5\% to 50\%; 80 replications each). Observed AUC was
-on average below the true AUC, mostly by one to three points, and tuning
-on the scoring folds added about 0.017 to 0.018 AUC for LR and XGBoost.
-A single estimate missed by far more than the average bias: at
-\(n=200\), 36\% of CV, 40\% of nested CV and 56\% of hold-out AUC
-estimates were off by more than 0.05. The observed best of three models
-was not the truly best one in 39\% of replications with naive CV, 36\%
-with the hold-out and 25\% with nested CV. Training on less data costs
-0.005 to 0.016 AUC, which explains most of the pessimism of naive CV and
-of the hold-out but only a quarter to a half of that of nested CV; the
-estimator error of the hold-out is about zero. PR-AUC was optimistic at
-low positive rates and small \(n\). The conclusions held under other
-weightings of the rule and under a truth based on a fitted logistic
-regression. On two real datasets (Taiwan credit default and Telco churn)
-the tuning inflation, the spread of single estimates and the advantage
-of nested CV in model choice reappeared, while the signs of the mean
-gaps agreed only on Telco. The simulation results are conditional on the
-simulated rules, and the real-data check rests on one reference split
-per dataset.
+data. We ask how far common estimates are from the true performance for
+logistic regression (LR), XGBoost and TabPFN on imbalanced binary data.
+In a simulation with real Telco variables and churn drawn from
+hand-written probability rules, the true performance is known exactly.
+We compare cross-validation that tunes and scores on the same folds
+(naive CV), nested CV and a 70/30 hold-out over 108 conditions (sample
+sizes of 200 to 1,000, 0 to 200 irrelevant columns, positive rates of
+5\% to 50\%; 80 replications each). Observed AUC was on average below
+the true AUC, mostly by one to three points, and tuning on the scoring
+folds added about 0.017 to 0.018 AUC for LR and XGBoost. A single
+estimate missed by far more than the average bias: at \(n=200\), 36\% of
+CV, 40\% of nested CV and 56\% of hold-out AUC estimates were off by
+more than 0.05. The observed best of three models was not the truly best
+one in 39\% of replications with naive CV, 36\% with the hold-out and
+25\% with nested CV. Training on less data costs 0.005 to 0.016 AUC,
+which explains most of the pessimism of naive CV and of the hold-out but
+only a quarter to a half of that of nested CV; the estimator error of
+the hold-out is about zero. PR-AUC was optimistic at low positive rates
+and small \(n\). The conclusions held under other weightings of the rule
+and under a truth based on a fitted logistic regression. On two real
+datasets (Taiwan credit default and Telco churn) the tuning inflation,
+the spread of single estimates and the advantage of nested CV in model
+choice reappeared, while the signs of the mean gaps agreed only on
+Telco. The simulation results are conditional on the simulated rules,
+and the real-data check rests on one reference split per dataset.
 
 \vspace{6pt}
 \noindent{\bfseries Keywords:} performance
@@ -431,17 +430,17 @@ tech support under another contract, and 0 for everyone else. The other
 17 of the 23 real columns, and the noise columns introduced below, carry
 no signal in any version.
 
-An earlier version of the study used a logistic regression fitted to the
-Telco churn labels as the truth. We replaced it for three reasons. When
-the truth is a logistic regression, a logistic regression is the correct
-model and the comparison with XGBoost and TabPFN is tilted before any
-data are drawn. A fitted truth also ties the simulation to the real
-data, which weakens any later comparison with them. And a fitted formula
-is not needed for the research questions: they require only that the
-true probability is known and that the settings cover a relevant range.
-The weights of the hand-written rule are design values, not estimates.
-No truth is neutral between model families, so we use three versions and
-report the results of the earlier truth separately (\sref{sec:robust}).
+We do not use a logistic regression fitted to the Telco churn labels as
+the main truth, for three reasons. When the truth is a logistic
+regression, a logistic regression is the correct model and the
+comparison with XGBoost and TabPFN is tilted before any data are drawn.
+A fitted truth also ties the simulation to the real data, which weakens
+any later comparison with them. And a fitted formula is not needed for
+the research questions: they require only that the true probability is
+known and that the settings cover a relevant range. The weights of the
+hand-written rule are design values, not estimates. No truth is neutral
+between model families, so we use three versions and report the results
+under the fitted truth separately (\sref{sec:robust}).
 
 \subsection{Design}\label{sec:design}
 
@@ -560,10 +559,17 @@ score, the log loss, F1 and accuracy. F1 and accuracy use the training
 prevalence as the threshold. ROC-AUC, PR-AUC, the Brier score and the
 log loss are primary; F1 and accuracy depend on a threshold and are very
 noisy when positives are few, so they are secondary. The \emph{gap} of
-an estimate is \emph{observed minus true}. For AUC, PR-AUC, F1 and
-accuracy a negative gap means that the evaluation is pessimistic; for
-the Brier score and the log loss, where lower is better, a positive gap
-means that it is pessimistic.
+an estimate is \emph{observed minus true}: for a metric \(M\),
+replication \(r\) and estimator \(e\),
+
+\[g_{r,e}=\hat{M}_{r,e}-M_r,\]
+
+where \(\hat{M}_{r,e}\) is the estimate from the \(n\) training
+customers and \(M_r\) the true performance of the final model. One
+\emph{AUC point} is 0.01. For AUC, PR-AUC, F1 and accuracy a negative
+gap means that the evaluation is pessimistic; for the Brier score and
+the log loss, where lower is better, a positive gap means that it is
+pessimistic.
 
 \subsection{Real-data check}\label{sec:real-methods}
 
@@ -581,32 +587,35 @@ and metrics are applied as in the simulation. The \emph{reference score}
 of a model is the score of the final model, trained on all \(n\) rows,
 on the reference set, and the gap is the observed estimate minus this
 score. The reference score is itself an estimate: its standard error
-(Hanley-McNeil) is about 0.007 AUC for credit and 0.011 for Telco, and
-the same reference noise is shared by all replications of a model and
-sample size, so it shifts the mean gaps but adds little to their spread.
-Samples of different seeds overlap, because the pools are small (21,000
-and 4,930 rows, of which one seed uses 1,700, that is 8\% and 34\%), so
-the 80 replications are not independent and the standard errors are too
-small, more so for Telco. There are 240 replications per model on each
-dataset. The reference ranking of the models, and hence the rate of
-wrong model choice, is noisy for the same reason. The size effect and
-the estimator error cannot be separated on real data, since the true
-performance of the fold models is unknown.
+(Hanley and McNeil, 1982) is about 0.007 AUC for credit and 0.011 for
+Telco, and the same reference noise is shared by all replications of a
+model and sample size, so it shifts the mean gaps but adds little to
+their spread. Samples of different seeds overlap, because the pools are
+small (21,000 and 4,930 rows, of which one seed uses 1,700, that is 8\%
+and 34\%), so the 80 replications are not independent and the standard
+errors are too small, more so for Telco. There are 240 replications per
+model on each dataset. The reference ranking of the models, and hence
+the rate of wrong model choice, is noisy for the same reason. The size
+effect and the estimator error cannot be separated on real data, since
+the true performance of the fold models is unknown.
 
 \subsection{Analysis}\label{sec:analysis}
 
 The gap is computed per replication and averaged with equal weight per
-replication, with standard errors that treat replications as
-independent. To see which factors move the AUC gap, we regress it on the
-model, \(\log(n/500)\), the number of noise columns,
-\(\log(\text{rate}/0.25)\) and the rule, with standard errors clustered
-by seed; the same regression is run for the PR-AUC, Brier-score and
-log-loss gaps. To describe the spread of a single estimate we report the
-standard deviation of the gap and the share of estimates with an
-absolute gap above 0.05. For model choice, the three models are ranked
-by AUC under each estimator and by true AUC in every replication, and we
-report how often the observed best model is not the true best one; ties
-are broken at random.
+replication, over replications. The runs of one seed share customers, so
+all standard errors and 95\% intervals are clustered by seed: for a mean
+over \(N\) replications from \(G\) seeds,
+\(\mathrm{SE}^2=\frac{G}{G-1}\sum_{s=1}^{G}\left(\sum_{r\in s}(g_r-\bar{g})\right)^2/N^2\).
+To see which factors move the AUC gap, we regress it by ordinary least
+squares on the model, \(\log(n/500)\), the number of noise columns,
+\(\log(\text{rate}/0.25)\) and the rule, main effects only, again with
+standard errors clustered by seed; the same regression is run for the
+PR-AUC, Brier-score and log-loss gaps. To describe the spread of a
+single estimate we report the standard deviation of the gap and the
+share of estimates with an absolute gap above 0.05. For model choice,
+the three models are ranked by AUC under each estimator and by true AUC
+in every replication, and we report how often the observed best model is
+not the true best one; ties are broken at random.
 
 Two robustness analyses follow the same procedure. In the
 \emph{sensitivity check}, three variants of the rule change its weights
@@ -631,28 +640,28 @@ The analysis is descriptive, and we report no significance tests.
 \subsection{Computing environment}\label{sec:compute}
 
 All runs used the same code and configuration, with package versions
-pinned: Python 3.12.13, scikit-learn 1.9.1, XGBoost 3.4.1, TabPFN 9.2.0
-and PyTorch 2.14.1. The XGBoost results of the main run were produced on
-a Lenovo Legion 5 laptop (Ryzen 5 4600H, GTX 1650 Ti); all other runs,
-including TabPFN and the same-size and real-data checks, used a MacBook
-Pro with an Apple M5 chip (10 CPU cores, 10-core GPU) and 32 GB of
-memory. LR and XGBoost ran on the CPU in parallel single-threaded
-processes. Rerunning the same replications on the MacBook reproduced LR
-and TabPFN exactly, whereas XGBoost agreed only on average (mean
-difference below 0.001 AUC), so the results of the two machines are
-statistically but not bitwise equivalent. TabPFN ran in one process on
-the GPU through the PyTorch MPS backend. The logged wall-clock time of a
-replication, with all three estimators, averaged about 100 s for LR and
-XGBoost together (52, 103 and 139 s at \(n=200\), 500 and 1000) and
-about 17 s for TabPFN (12, 16 and 23 s). TabPFN was therefore faster in
-total here, although a single fit is more expensive, because it has no
-tuning step and used the GPU, whereas the tuning of LR and XGBoost
-multiplies the number of fits inside naive CV, nested CV and the
-hold-out. The times come from different machines and hardware, and LR
-and XGBoost are timed together, so they describe this study and are not
-a benchmark of the three models; the ranking would not hold for larger
-tables. Every replication was appended to a results file as soon as it
-finished, and a manifest of the result files, with hashes and
+pinned in a lock file: scikit-learn 1.9.1, XGBoost 3.4.1, TabPFN 9.2.0
+and PyTorch 2.14.1 (Python 3.12.13 on the MacBook). The XGBoost results
+of the main run were produced on a Lenovo Legion 5 laptop (Ryzen 5
+4600H, GTX 1650 Ti); all other runs, including TabPFN and the same-size
+and real-data checks, used a MacBook Pro with an Apple M5 chip (10 CPU
+cores, 10-core GPU) and 32 GB of memory. LR and XGBoost ran on the CPU
+in parallel single-threaded processes. Rerunning the same replications
+on the MacBook reproduced LR and TabPFN exactly, whereas XGBoost agreed
+only on average (mean difference below 0.001 AUC), so the results of the
+two machines are statistically but not bitwise equivalent. TabPFN ran in
+one process on the GPU through the PyTorch MPS backend. The logged
+wall-clock time of a replication, with all three estimators, averaged
+about 100 s for LR and XGBoost together (52, 103 and 139 s at \(n=200\),
+500 and 1000) and about 17 s for TabPFN (12, 16 and 23 s). TabPFN was
+therefore faster in total here, although a single fit is more expensive,
+because it has no tuning step and used the GPU, whereas the tuning of LR
+and XGBoost multiplies the number of fits inside naive CV, nested CV and
+the hold-out. The times come from different machines and hardware, and
+LR and XGBoost are timed together, so they describe this study and are
+not a benchmark of the three models; the ranking would not hold for
+larger tables. Every replication was appended to a results file as soon
+as it finished, and a manifest of the result files, with hashes and
 provenance, is kept with the data.
 
 \section{Results}\label{sec:results}
@@ -712,21 +721,22 @@ Observed AUC was on average below the true AUC for all three models
 and \(-0.026\), that is mostly one to three AUC points. Nested CV was
 the most pessimistic estimator for LR and XGBoost, and for TabPFN the
 hold-out was less pessimistic than the 5-fold CV (\(-0.011\) against
-\(-0.017\)). The sign is not uniform across conditions: tuned XGBoost
-with naive CV was slightly optimistic at \(n=200\) (\(+0.0013\)) and at
-a positive rate of 5\% (\(+0.0010\)).
+\(-0.017\)). The gap is not the same in all conditions: for tuned
+XGBoost with naive CV it was close to zero at \(n=200\) (\(+0.0013\),
+standard error 0.003) and at a positive rate of 5\% (\(+0.0010\),
+0.002).
 
 \begin{table}[t]
 \centering\footnotesize\setlength{\tabcolsep}{3pt}
-\caption{Mean AUC gap (observed minus true), with standard errors in parentheses.}
+\caption{Mean AUC gap (observed minus true), with standard errors clustered by seed in parentheses.}
 \label{tbl:gap}
 \begin{tabular}{lrrr}
 \toprule
 Model & Naive CV & Nested CV & Hold-out \\
 \midrule
-LR & \(-0.0079\) (0.0005) & \(-0.0260\) (0.0006) & \(-0.0128\) (0.0008) \\
-XGBoost & \(-0.0033\) (0.0005) & \(-0.0205\) (0.0006) & \(-0.0164\) (0.0008) \\
-TabPFN & \(-0.0166\) (0.0005) & \(-0.0166\) (0.0005) & \(-0.0105\) (0.0007) \\
+LR & \(-0.0079\) (0.0012) & \(-0.0260\) (0.0011) & \(-0.0128\) (0.0015) \\
+XGBoost & \(-0.0033\) (0.0011) & \(-0.0205\) (0.0012) & \(-0.0164\) (0.0015) \\
+TabPFN & \(-0.0166\) (0.0012) & \(-0.0166\) (0.0012) & \(-0.0105\) (0.0016) \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -748,14 +758,14 @@ to \(-0.0146\) at 50\%. The regression of the gap on the factors
 for all three estimators, and the effect is about two and a half times
 as large for the hold-out. Lower positive rates deepen it for all three
 estimators, most for nested CV. A larger \(n\) reduces it clearly for
-nested CV, weakly for the hold-out and not significantly for naive CV,
-where the tuning effect and the training-size effect (\sref{sec:decomp})
-both shrink with \(n\) and offset each other. The rule changes the gap
-by at most 0.002.
+nested CV, weakly for the hold-out and with no clear effect for naive
+CV, where the tuning effect and the training-size effect
+(\sref{sec:decomp}) both shrink with \(n\) and offset each other. The
+rule changes the gap by at most 0.002.
 
 \begin{table*}[t]
 \centering\footnotesize\setlength{\tabcolsep}{3pt}
-\caption{Regression of the AUC gap on the factors (OLS, standard errors clustered by seed in parentheses). A positive coefficient means a smaller pessimism.}
+\caption{Regression of the AUC gap on the factors (OLS, standard errors clustered by seed in parentheses). The intercept is the gap of LR under the additive rule at \(n=500\), a 25\% rate and no irrelevant columns; where the gap is negative, a positive coefficient means less pessimism.}
 \label{tbl:reg}
 \begin{tabular}{>{\raggedright\arraybackslash}p{\dimexpr 0.2826\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.2391\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.2391\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.2391\linewidth-2\tabcolsep\relax}}
 \toprule
@@ -776,25 +786,26 @@ Irrelevant columns / 100 & \(-0.0019\) (0.0005) & \(-0.0018\) (0.0005) & \(-0.00
 All estimators score the same samples, so the differences between
 estimators can be compared in pairs (\tref{tbl:paired}). Naive CV scores
 \(+0.018\) AUC higher than nested CV for LR and \(+0.017\) higher for
-XGBoost, with a standard error of 0.0003, and the same as nested CV for
-TabPFN. The hold-out is more pessimistic than naive CV for LR
-(\(-0.005\)) and XGBoost (\(-0.013\)), and less pessimistic for TabPFN
-(\(+0.006\)); against nested CV it is less pessimistic for all three.
-The true AUC of TabPFN exceeds that of LR by \(+0.0290\) (standard error
-0.0003) and that of XGBoost by \(+0.0276\) (0.0004), whereas XGBoost
-exceeds LR by only \(+0.0014\) (0.0004).
+XGBoost, with standard errors of 0.0004 and 0.0003, and the same as
+nested CV for TabPFN. The hold-out is more pessimistic than naive CV for
+LR (\(-0.005\)) and XGBoost (\(-0.013\)), and less pessimistic for
+TabPFN (\(+0.006\)); against nested CV it is less pessimistic for all
+three. The true AUC of TabPFN exceeds that of LR by \(+0.0290\)
+(standard error 0.0003) and that of XGBoost by \(+0.0276\) (0.0008),
+whereas XGBoost exceeds LR by only \(+0.0014\) (0.0008), which is not
+clearly different from zero.
 
 \begin{table*}[t]
 \centering\footnotesize\setlength{\tabcolsep}{3pt}
-\caption{Paired differences between the estimators in the AUC gap, per replication (mean, standard error in parentheses; 8,640 replications per model).}
+\caption{Paired differences between the estimators in the AUC gap, per replication (mean, standard error clustered by seed in parentheses; 8,640 replications per model).}
 \label{tbl:paired}
 \begin{tabular}{lrrr}
 \toprule
 Difference of the AUC gaps & LR & XGBoost & TabPFN \\
 \midrule
-Naive CV \(-\) nested CV & \(+0.0181\) (0.0003) & \(+0.0172\) (0.0003) & \(0\) \\
-Hold-out \(-\) naive CV & \(-0.0049\) (0.0006) & \(-0.0131\) (0.0007) & \(+0.0061\) (0.0006) \\
-Hold-out \(-\) nested CV & \(+0.0133\) (0.0007) & \(+0.0041\) (0.0007) & \(+0.0061\) (0.0006) \\
+Naive CV \(-\) nested CV & \(+0.0181\) (0.0004) & \(+0.0172\) (0.0003) & \(0\) \\
+Hold-out \(-\) naive CV & \(-0.0049\) (0.0011) & \(-0.0131\) (0.0011) & \(+0.0061\) (0.0012) \\
+Hold-out \(-\) nested CV & \(+0.0133\) (0.0011) & \(+0.0041\) (0.0011) & \(+0.0061\) (0.0012) \\
 \bottomrule
 \end{tabular}
 \end{table*}
@@ -807,14 +818,13 @@ a 50\% rate. At \(n=1000\) all 24 mean gaps of the table lie between
 \(-0.001\) and \(-0.026\). The sign is not uniform. The one clearly
 optimistic cell is tuned XGBoost with naive CV at \(n=200\) and a 5\%
 rate (\(+0.014\)), where the inflation from tuning on the scoring folds
-exceeds the pessimism of the estimator. The small positive averages
-reported above for \(n=200\) and for a 5\% rate therefore come mostly
-from this one cell. Standard errors of a cell range from 0.0005 to
-0.0051.
+exceeds the pessimism of the estimator. The averages near zero reported
+above for \(n=200\) and for a 5\% rate therefore come mostly from this
+one cell. Standard errors of a cell range from 0.0014 to 0.0084.
 
 \begin{table*}[t]
 \centering\footnotesize\setlength{\tabcolsep}{3pt}
-\caption{Mean AUC gap (observed minus true) by sample size and positive rate, for each model and estimator, pooled over the noise columns and the three rules (960 replications per cell and model). For TabPFN, naive and nested CV coincide. Reproduce with \texttt{uv\ run\ manage.py\ bycond\ current}.}
+\caption{Mean AUC gap (observed minus true) by sample size and positive rate, for each model and estimator, pooled over the noise columns and the three rules (960 replications per cell and model). For TabPFN, naive and nested CV coincide.}
 \label{tbl:bycond}
 \begin{tabular}{lrrrrrrrr}
 \toprule
@@ -850,12 +860,11 @@ taken days; its numbers are therefore reported pooled over the grid and
 are indicative only. The observed values and the true values of the
 final models reproduce the main results exactly for LR and TabPFN; for
 XGBoost they agree on average (mean difference below 0.001) but not
-replication by replication (\sref{sec:validity}). The 480 replications
-of an earlier run of eight of these conditions are reproduced exactly.
+replication by replication (\sref{sec:validity}).
 
 \begin{table}[t]
 \centering\footnotesize\setlength{\tabcolsep}{3pt}
-\caption{Mean AUC gap split into the training-size effect and the estimator error (all 108 conditions; 2,160 replications per model for LR and XGBoost, 324 for TabPFN on 3 seeds). Standard errors are 0.001 to 0.002 for the gap and the error of LR and XGBoost, 0.0001 to 0.0006 for their size effect, and 0.002 to 0.003 for TabPFN.}
+\caption{Mean AUC gap split into the training-size effect and the estimator error (all 108 conditions; 2,160 replications per model for LR and XGBoost, 324 for TabPFN on 3 seeds). Standard errors, clustered by seed, are 0.002 to 0.003 for the gap and the error of LR and XGBoost, 0.0001 to 0.0008 for their size effect, and about 0.005 for TabPFN (only three seeds).}
 \label{tbl:split}
 \begin{tabular}{llrrr}
 \toprule
@@ -890,24 +899,24 @@ CV for LR (\(-0.006\) of \(-0.024\)) and for half of it for XGBoost
 mostly error of the estimator itself (\(-0.019\) for LR, \(-0.009\) for
 XGBoost), and it is concentrated at low positive rates (\(-0.025\) at
 5\% against \(-0.006\) at 50\%, LR and XGBoost pooled); we have not
-tested why. Our earlier reading of the nested-CV gap as mostly a
-training-size effect is not supported.
+tested why.
 
 The estimator error of naive CV is close to zero for LR (\(-0.001\)) and
 positive for XGBoost (\(+0.007\)): the models were tuned on the scoring
 folds, so naive CV overstates what they can do. For LR and XGBoost
 together this error is \(+0.013\) at \(n=200\), \(-0.006\) at \(n=500\)
-and \(+0.002\) at \(n=1000\), so the sign of the naive-CV error depends
-on the sample size (\fref{fig:split}). The estimator error of the
-hold-out is close to zero for both models (\(-0.001\) for LR, \(+0.001\)
-for XGBoost), and the small hold-out is not systematically optimistic:
-at \(n=200\) it is \(+0.005\) (standard error 0.003), at \(n=500\)
-\(-0.004\) and at \(n=1000\) \(0.000\). The negative gap of the hold-out
-is therefore a training-size effect: the model it scores is trained on
-70\% of the sample, and the estimate is unbiased for that model, but
-noisy (\sref{sec:spread}). For TabPFN, on three seeds, the CV error is
-\(-0.002\) (standard error 0.002) and the hold-out error \(+0.006\)
-(0.003), neither clearly different from zero. For PR-AUC the hold-out
+and \(+0.002\) at \(n=1000\) (standard errors 0.005, 0.003 and 0.002),
+which suggests that the sign of the naive-CV error depends on the sample
+size (\fref{fig:split}). The estimator error of the hold-out is close to
+zero for both models (\(-0.001\) for LR, \(+0.001\) for XGBoost), and
+the small hold-out is not systematically optimistic: at \(n=200\) it is
+\(+0.005\) (standard error 0.005), at \(n=500\) \(-0.004\) and at
+\(n=1000\) \(0.000\). The negative gap of the hold-out is therefore a
+training-size effect: the model it scores is trained on 70\% of the
+sample, and the estimate shows no detectable bias for that model, but it
+is noisy (\sref{sec:spread}). For TabPFN, on three seeds, the CV error
+is \(-0.002\) (standard error 0.004) and the hold-out error \(+0.006\)
+(0.006), neither clearly different from zero. For PR-AUC the hold-out
 error is \(+0.032\) for LR, \(+0.035\) for XGBoost and \(+0.043\) for
 TabPFN, which is the upward bias of average precision on few positives
 (\sref{sec:metrics-res}, \fref{fig:apbias}).
@@ -943,7 +952,7 @@ effect in AUC (RQ2).
 \toprule
 Model & Nested-CV gap & Naive \(-\) nested, AUC & Naive \(-\) nested, PR-AUC \\
 \midrule
-LR & \(-0.0260\) & \(+0.0181\) (0.0003) & \(+0.0161\) \\
+LR & \(-0.0260\) & \(+0.0181\) (0.0004) & \(+0.0161\) \\
 XGBoost & \(-0.0205\) & \(+0.0172\) (0.0003) & \(+0.0111\) \\
 TabPFN & \(-0.0166\) & 0 & 0 \\
 \bottomrule
@@ -1089,12 +1098,9 @@ rate the hold-out gap is \(+0.100\) at \(n=200\), \(+0.049\) at
 \(n=500\) and \(+0.032\) at \(n=1000\), and the naive-CV gap is
 \(+0.036\), \(+0.011\) and \(+0.006\). The samples have a positive rate
 of 5.0\% in every condition, at \(n=200\) because the number of
-positives is fixed at 10 (\sref{sec:design}); an earlier version that
-skipped draws with fewer than 10 positives kept samples with 6.2\%
-positives and gave a hold-out gap of \(+0.151\) at this condition,
-because PR-AUC rises with the prevalence of the sample. The hold-out is
-optimistic at all three sample sizes. All three models behave alike
-(RQ3).
+positives is fixed at 10 (\sref{sec:design}), so the prevalence of the
+sample does not inflate these gaps. The hold-out is optimistic at all
+three sample sizes. All three models behave alike (RQ3).
 
 \begin{table}[t]
 \centering\footnotesize\setlength{\tabcolsep}{3pt}
@@ -1139,7 +1145,7 @@ rate contains 3 positives, and its observed PR-AUC gap is \(+0.100\); at
 biases of \(+0.070\) and \(+0.045\) are of the same order as the
 observed \(+0.049\) and \(+0.032\). With the true probability as the
 score the bias is smaller (\(+0.024\) with 3 or 4 positives, \(+0.014\)
-with 10 to 19). Reproduce with \texttt{uv\ run\ manage.py\ ap\_bias}.
+with 10 to 19).
 
 \begin{figure}
 \centering
@@ -1264,7 +1270,7 @@ Nested CV gap & \(-0.026\) / \(-0.021\) / \(-0.017\) & \(-0.001\) / \(-0.004\) /
 Hold-out gap & \(-0.013\) / \(-0.016\) / \(-0.011\) & \(+0.007\) / \(-0.004\) / \(-0.005\) & \(0.000\) / \(-0.007\) / \(-0.005\) \\
 Tuning effect at \(n=200\) (LR / XGBoost) & \(+0.033\) / \(+0.028\) & \(+0.019\) / \(+0.024\) & \(+0.027\) / \(+0.015\) \\
 Tuning effect at \(n=1000\) & \(+0.008\) / \(+0.008\) & \(+0.004\) / \(+0.006\) & \(+0.007\) / \(+0.002\) \\
-SD of the AUC gap at \(n=200\) (naive / nested / hold-out) & 0.072 / 0.074 / 0.102 & 0.060 / 0.059 / 0.087 & 0.038 / 0.040 / 0.069 \\
+SD of the AUC gap at \(n=200\) (naive / nested / hold-out) & 0.072 / 0.074 / 0.102 & 0.059 / 0.059 / 0.087 & 0.038 / 0.040 / 0.069 \\
 Off by more than 0.05 at \(n=200\) (\%) & 36 / 40 / 56 & 39 / 39 / 53 & 21 / 30 / 46 \\
 Best of three wrong, all \(n\) (\%) & 38.9 / 25.3 / 35.7 & 45.8 / 32.1 / 47.7 & 65.0 / 34.2 / 56.7 \\
 \bottomrule
@@ -1335,14 +1341,14 @@ trained on less data than the final model explains only part of it,
 of naive CV and of the hold-out, but only a quarter to a half of that of
 nested CV, whose rest is error of the estimator. Tuning on the scoring
 folds pushes the estimate the other way by about 0.017 to 0.018 AUC for
-LR and XGBoost. The estimator error of the hold-out is about zero: it is
-unbiased for the model it scores, which is trained on 70\% of the
-sample, but noisy (\tref{tbl:split}). PR-AUC under imbalance is
-optimistic, particularly for the hold-out. The familiar statement that
-cross-validation is optimistic is therefore incomplete. The direction of
-the error depends on the metric, on the estimator and on the conditions:
-for tuned XGBoost with naive CV the sign even changes with the sample
-size and the positive rate (RQ1, RQ2).
+LR and XGBoost. The estimator error of the hold-out is about zero: it
+shows no detectable bias for the model it scores, which is trained on
+70\% of the sample, but noisy (\tref{tbl:split}). PR-AUC under imbalance
+is optimistic, particularly for the hold-out. The familiar statement
+that cross-validation is optimistic is therefore incomplete. The
+direction of the error depends on the metric, on the estimator and on
+the conditions: for tuned XGBoost with naive CV the sign even changes
+with the sample size and the positive rate (RQ1, RQ2).
 
 \textbf{Nested CV and the choice of a model.} Nested CV was the most
 pessimistic estimator of AUC for LR and XGBoost, yet it picked the wrong
@@ -1417,13 +1423,14 @@ real-data check supports the direction of the findings, not their size.
 The sizes of the simulation results are conditional on the rules.
 
 \textbf{Consistency of the decomposition with the other results.} The
-split of the gap into a training-size effect and an estimator error is
-consistent with the earlier findings. The error of naive CV exceeds that
-of nested CV by \(+0.018\) for LR and \(+0.015\) for XGBoost, which is
-the tuning effect measured from the difference of the two estimators
-(\(+0.018\) and \(+0.017\)). The error of naive CV for LR and XGBoost
-together is positive at \(n=200\) (\(+0.013\)), which is the reason why
-the gap of naive CV changes sign with the sample size
+split of the gap into a training-size effect and an estimator error
+agrees with the main results. The error of naive CV exceeds that of
+nested CV by \(+0.018\) for LR and \(+0.015\) for XGBoost, close to the
+tuning effect measured as the difference of the two estimators
+(\(+0.018\) and \(+0.017\)), as expected, since their fold models are
+trained on the same share of the data. The error of naive CV for LR and
+XGBoost together is positive at \(n=200\) (\(+0.013\), standard error
+0.005), which is why the gap of naive CV can be positive at small \(n\)
 (\fref{fig:split}). The error of the hold-out is about zero, so its gap
 is a size effect plus the large spread found in \sref{sec:spread}: it
 does not have a bias to explain beyond the training size. The negative
@@ -1454,22 +1461,9 @@ therefore mixes a training-size effect with the error of the estimator.
 We separated the two parts on the whole grid with 20 seeds for LR and
 XGBoost and 3 seeds for TabPFN (\sref{sec:decomp}), so the split is less
 precise than the main results, and for TabPFN it can only be read pooled
-over the grid. The XGBoost replications of this check agree with the
-main results only on average, not one by one (differences of up to 0.22
-AUC in single replications), which is consistent with the main XGBoost
-run having been made on a different machine (\sref{sec:compute}); the
-study assumes the statistical behavior is the same, and the mean
-differences below 0.001 support this. The 960 replications of \(n=200\)
-at 5\% were produced on the MacBook, whereas the XGBoost replications of
-the other conditions come from the Legion. On the 96 replications of
-this condition that share their sample with the earlier run, LR and
-TabPFN reproduce exactly, while XGBoost differs from replication to
-replication (median absolute difference 0.010 AUC, 90th percentile
-0.064) but with mean differences between \(-0.005\) and \(+0.001\) AUC
-(standard errors 0.002 to 0.008), which shows no bias between the
-machines. The truth is a hand-written rule of five facts whose weights
-and cut-offs are our own design values; it is much simpler than real
-churn and supports conclusions about estimators under controlled
+over the grid. The truth is a hand-written rule of five facts whose
+weights and cut-offs are our own design values; it is much simpler than
+real churn and supports conclusions about estimators under controlled
 conditions, not about how customers churn. The threshold of F1 and
 accuracy is the prevalence of the whole training sample, which includes
 the held-out labels, a small leak that affects only these two secondary
@@ -1480,22 +1474,26 @@ predictions of five fold models lowers the pooled AUC compared with the
 average of the five fold AUCs: for plain LR without tuning (1,080
 samples) by \(0.0044\) (standard error 0.0002), by 0.007 at \(n=200\)
 and 0.0065 at a 5\% positive rate, so pooling explains a small part of
-the pessimism of CV and none of the differences between the estimators
-(\texttt{uv\ run\ manage.py\ pooled\_auc}).
+the pessimism of CV and none of the differences between the estimators.
 
 \textbf{Internal validity.} All results come from one version of the
 code and one set of package versions, with TabPFN at its default
-settings. The number of positives is fixed at 10 for \(n=200\) at a 5\%
-rate in every analysis (\sref{sec:design}); the cell was re-run for the
-main design, the sensitivity variants, the same-size experiment and the
-alternative truth, and no result file uses the earlier skipping of
-draws. XGBoost is tuned by a small random search (8 of 96 combinations),
-which limits the selection optimism it can show. LR and XGBoost evaluate
-a similar number of candidates, so the number of tuned hyperparameters
-is not separated from the size of the search. The customers are split
-into training and truth pools once, with one seed, so all replications
-share the same 2,113 truth customers and any peculiarity of that pool
-affects every gap alike; other splits were not examined.
+settings. XGBoost is tuned by a small random search (8 of 96
+combinations), which limits the selection optimism it can show. LR and
+XGBoost evaluate a similar number of candidates, so the number of tuned
+hyperparameters is not separated from the size of the search. The
+customers are split into training and truth pools once, with one seed,
+so all replications share the same 2,113 truth customers and any
+peculiarity of that pool affects every gap alike; other splits were not
+examined. Two machines were used (\sref{sec:compute}). LR and TabPFN
+reproduce exactly between them, but XGBoost does not: in single
+replications AUC differs by up to 0.22. The 960 replications of
+\(n=200\) at 5\% come from the MacBook and the XGBoost replications of
+the other conditions from the Legion. On 96 replications of one
+condition run on both machines, the median absolute difference of
+XGBoost is 0.010 AUC and the 90th percentile 0.064, with mean
+differences between \(-0.005\) and \(+0.001\) AUC (standard errors 0.002
+to 0.008), so we see no bias between the machines.
 
 \textbf{External validity.} The study uses one set of covariates (7,043
 telecom customers), one family of rules, sample sizes up to 1,000 and
@@ -1519,10 +1517,14 @@ the covariates are shared. Other datasets, other reference splits and
 other models were not examined.
 
 \textbf{Statistical conclusion validity.} Replications are draws from
-one finite pool and are not fully independent, and the four noise levels
-of one seed share customers and labels. The standard errors of the
-tables treat replications as independent and are therefore somewhat too
-small; the regression clusters by seed. We report no significance tests.
+one finite pool and are not independent: the runs of one seed share
+customers across conditions and models. Standard errors are therefore
+clustered by seed; treating all replications as independent would make
+those of the main table about half as large. Clustering does not capture
+the dependence that comes from the shared finite pools, so the standard
+errors may still be somewhat too small. For TabPFN in the split of the
+gap, three seeds are too few for a reliable standard error. We report no
+significance tests and make no correction for the number of comparisons.
 The sensitivity check covers 24 of the 108 conditions with 40 of the 80
 seeds, so only differences above about 0.005 can be interpreted. At
 \(n=200\) and a 5\% positive rate the number of positives is fixed at 10
@@ -1617,6 +1619,10 @@ L. Grinsztajn, E. Oyallon, and G. Varoquaux. Why do tree-based models
 still outperform deep learning on typical tabular data? In
 \emph{Advances in Neural Information Processing Systems}, volume 35,
 2022.
+
+J. A. Hanley and B. J. McNeil. The meaning and use of the area under a
+receiver operating characteristic (ROC) curve. \emph{Radiology},
+143(1):29--36, 1982.
 
 N. Hollmann et al.~Accurate predictions on small data with a tabular
 foundation model. \emph{Nature}, 637(8045):319--326, 2025.

@@ -6,7 +6,7 @@ matplotlib.use("pdf")
 import matplotlib.pyplot as plt
 
 from config import CFG
-from scripts.analyze import EST, MODELS, load
+from scripts.analyze import EST, MODELS, load, seed_sem
 
 DESCRIPTION = "Draw the paper figures into paper/figures/ (args: current | v2)"
 F = CFG.figures  # every setting of the figures lives in config.toml, section [figures]
@@ -35,7 +35,7 @@ def gap_by_n(w, path):
         x = auc[auc.model == m]
         for e in EST:
             g = x.groupby("n")[e + "_gap"]
-            mean, se = g.mean().reindex(NS), (g.std() / np.sqrt(g.count())).reindex(NS)
+            mean, se = g.mean().reindex(NS), g.agg(lambda s: seed_sem(s, x.seed)).reindex(NS)
             # small horizontal offsets: for TabPFN naive and nested CV are identical and would otherwise hide each other
             ax.errorbar(np.arange(3) + DODGE[e], mean, yerr=1.96 * se, color=COLOR[e], marker=MARK[e], ms=F.marker_size, lw=F.line_width, capsize=1.5, elinewidth=0.6)
         ax.axhline(0, color="0.4", lw=0.5)
@@ -126,7 +126,7 @@ def tuning_inflation(w, path):
     for ax, by, levels, lab in [(axes[0], "n", NS, "$n$"), (axes[1], "rate", F.rates, "positive rate")]:
         for m in MODELS:
             g = auc[auc.model == m].groupby(by).sel
-            mean, se = g.mean().reindex(levels), (g.std() / np.sqrt(g.count())).reindex(levels)
+            mean, se = g.mean().reindex(levels), g.agg(lambda s: seed_sem(s, auc.seed)).reindex(levels)
             ax.errorbar(range(3), mean, yerr=1.96 * se, color=col[m], marker="o", ms=F.marker_size, lw=F.line_width, capsize=1.5, elinewidth=0.6, label=m)
         ax.axhline(0, color="0.4", lw=0.5)
         ax.set_xticks(range(3), [f"{int(l * 100)}%" if by == "rate" else l for l in levels])
@@ -165,7 +165,7 @@ def real_gap(frames, path):
             ax.axhspan(-1.96 * se, 1.96 * se, color="0.88", lw=0, zorder=0)
         for e in EST:
             g = auc.groupby("n")[e + "_gap"]
-            mean, sem = g.mean().reindex(NS), (g.std() / np.sqrt(g.count())).reindex(NS)
+            mean, sem = g.mean().reindex(NS), g.agg(lambda s: seed_sem(s, auc.seed)).reindex(NS)
             ax.errorbar(np.arange(3) + DODGE[e], mean, yerr=1.96 * sem, color=COLOR[e], marker=MARK[e], ms=F.marker_size, lw=F.line_width, capsize=1.5, elinewidth=0.6)
         ax.axhline(0, color="0.4", lw=0.5)
         ax.set_title(DATA[k][0], fontsize=7)
@@ -184,7 +184,7 @@ def real_tuning(frames, path):
     for ax, m in zip(axes, ["LR", "XGB"]):
         for k, auc in frames.items():
             x = auc[auc.model == m].assign(sel=lambda d: d.naive_cv - d.nested_cv).groupby("n").sel
-            mean, sem = x.mean().reindex(NS), (x.std() / np.sqrt(x.count())).reindex(NS)
+            mean, sem = x.mean().reindex(NS), x.agg(lambda s: seed_sem(s, auc.seed)).reindex(NS)
             ax.errorbar(range(3), mean, yerr=1.96 * sem, color=DATA[k][1], marker="o", ms=F.marker_size, lw=F.line_width, capsize=1.5, elinewidth=0.6, label=DATA[k][0])
         ax.axhline(0, color="0.4", lw=0.5)
         ax.set_title({"LR": "LR", "XGB": "XGBoost"}[m], fontsize=F.title_size)
@@ -237,7 +237,7 @@ def true_performance(w, path):
     for ax, n in zip(axes, NS):
         for m in MODELS:
             g = auc[(auc.n == n) & (auc.model == m)].groupby("n_noise")["true"]
-            mean, sem = g.mean().reindex(levels), (g.std() / np.sqrt(g.count())).reindex(levels)
+            mean, sem = g.mean().reindex(levels), g.agg(lambda s: seed_sem(s, auc.seed)).reindex(levels)
             ax.errorbar(range(len(levels)), mean, yerr=1.96 * sem, color=F.color[m], marker="o", ms=F.marker_size, lw=F.line_width, capsize=1.5, elinewidth=0.6, label=m)
         ax.axhline(CFG.truth.ceiling_auc, color="0.6", lw=0.5, ls="--")
         ax.set_title(f"$n={n}$", fontsize=F.title_size)
@@ -260,7 +260,7 @@ def size_split(path):
     for ax, e in zip(axes, EST):
         g = x.groupby("n")
         size, err, tot = g[e + " size"].mean().reindex(NS), g[e + " error"].mean().reindex(NS), g[e + " total"].mean().reindex(NS)
-        se = (g[e + " total"].std() / np.sqrt(g[e + " total"].count())).reindex(NS)
+        se = g[e + " total"].agg(lambda s: seed_sem(s, x.seed)).reindex(NS)
         xs = np.arange(3)
         ax.bar(xs - 0.2, size, 0.38, color="0.65", label="training-size effect")
         ax.bar(xs + 0.2, err, 0.38, color=COLOR[e], label="estimator error")
@@ -284,7 +284,7 @@ def prauc_gap(w, path):
     for ax, rate in zip(axes, F.rates):
         for e in EST:
             g = pr[pr.rate == rate].groupby("n")[e + "_gap"]
-            mean, sem = g.mean().reindex(NS), (g.std() / np.sqrt(g.count())).reindex(NS)
+            mean, sem = g.mean().reindex(NS), g.agg(lambda s: seed_sem(s, pr.seed)).reindex(NS)
             ax.errorbar(np.arange(3) + DODGE[e], mean, yerr=1.96 * sem, color=COLOR[e], marker=MARK[e], ms=F.marker_size, lw=F.line_width, capsize=1.5, elinewidth=0.6)
         ax.plot(range(3), auc[auc.rate == rate].groupby("n").holdout_gap.mean().reindex(NS), color="0.5", ls=":", lw=1.0)
         ax.axhline(0, color="0.4", lw=0.5)

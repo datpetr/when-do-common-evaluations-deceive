@@ -1,7 +1,7 @@
 """AUC gap (observed minus true) by sample size and positive rate, for each model and estimator; prints markdown, redirect with > to save."""
 import sys
 
-from scripts.analyze import EST, MODELS, load, md
+from scripts.analyze import EST, MODELS, load, md, seed_sem
 
 DESCRIPTION = "AUC gap by condition: n x positive rate (args: current | v2; redirect > file.md to save)"
 
@@ -12,7 +12,7 @@ def main(design="current", metric="auc"):
     g["n"] = g["n"].astype(int)
     g["rate"] = (g["rate"] * 100).round().astype(int)
     cells = g.groupby(["n", "rate", "model"])[[e + "_gap" for e in EST]].mean()
-    se = g.groupby(["n", "rate", "model"])[[e + "_gap" for e in EST]].sem()
+    se = g.groupby(["n", "rate", "model"])[[e + "_gap" for e in EST]].agg(lambda s: seed_sem(s, g.seed))
     count = g.groupby(["n", "rate", "model"]).size()
     wide = cells.unstack("model")
     wide.columns = [f"{m} {e.replace('_gap', '')}" for e, m in wide.columns]

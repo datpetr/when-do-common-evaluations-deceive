@@ -18,6 +18,8 @@ T. G. Dietterich. Approximate statistical tests for comparing supervised classif
 
 L. Grinsztajn, E. Oyallon, and G. Varoquaux. Why do tree-based models still outperform deep learning on typical tabular data? In *Advances in Neural Information Processing Systems*, volume 35, 2022.
 
+J. A. Hanley and B. J. McNeil. The meaning and use of the area under a receiver operating characteristic (ROC) curve. *Radiology*, 143(1):29–36, 1982.
+
 N. Hollmann et al. Accurate predictions on small data with a tabular foundation model. *Nature*, 637(8045):319–326, 2025.
 
 S. Kapoor and A. Narayanan. Leakage and the reproducibility crisis in machine-learning-based science. *Patterns*, 4(9):100804, 2023. doi: 10.1016/j.patter.2023.100804.

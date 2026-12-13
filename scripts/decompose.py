@@ -29,8 +29,9 @@ def load(files):
     return w
 
 
-def cell(s):
-    return f"{s.mean():+.4f} ({s.sem():.4f})" if len(s) > 1 else f"{s.mean():+.4f}"
+def cell(s, seed):
+    from scripts.analyze import seed_sem
+    return f"{s.mean():+.4f} ({seed_sem(s, seed):.4f})" if len(s) > 1 else f"{s.mean():+.4f}"
 
 
 def table(w, metric, by="model", models=None):
@@ -42,7 +43,7 @@ def table(w, metric, by="model", models=None):
         for e in PAIRS:
             if by == "model" and key not in MODELS:
                 continue
-            rows.append([str(key), e, cell(g[e + " total"]), cell(g[e + " size"]), cell(g[e + " error"])])
+            rows.append([str(key), e, *[cell(g[f"{e} {part}"], x.seed) for part in ("total", "size", "error")]])
     return "\n".join(["| " + " | ".join(r) + " |" for r in rows[:1]] + ["|" + "---|" * 5] + ["| " + " | ".join(r) + " |" for r in rows[1:]]) + "\n"
 
 

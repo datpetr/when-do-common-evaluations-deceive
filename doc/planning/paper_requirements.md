@@ -46,8 +46,7 @@ Status: 2026-11-24 (final pass of the draft report, due 2026-12-07). A tick mean
 - [x] Update the proposal-level documents to the new generator (2026-12-13: `data_preparation_and_generation.md` rewritten, `simulation_plan.md` marked as superseded)
 - [ ] Rotate the TabPFN key (it was shared in a chat)
 - [x] Push the local commits (pushed up to 8f1239d on 2026-11-22; later commits are local until pushed)
-- [ ] Give the XGBoost version of the Legion 5 (Ryzen 5 4600H, GTX 1650 Ti), which produced the XGBoost part of `results_new_lrxgb.csv`; add it to Methods 3.8 if it is not 3.4.1 (2026-12-13: `uv.lock` pinned 3.4.1 from 2026-10-19, before the run, so it is very likely 3.4.1; not confirmed on the Legion)
-- [x] Results manifest with file hashes, coverage, header check, config and environment (`data/results/MANIFEST.md`, regenerate with `uv run manage.py manifest`)
+- [x] (2026-12-13, checked on the Legion: 3.4.1 installed) Give the XGBoost version of the Legion 5 (Ryzen 5 4600H, GTX 1650 Ti), which produced the XGBoost part of `results_new_lrxgb.csv`; add it to Methods 3.8 if it is not 3.4.1- [x] Results manifest with file hashes, coverage, header check, config and environment (`data/results/MANIFEST.md`, regenerate with `uv run manage.py manifest`)
 - [x] The machine of every result file is recorded in `data/results/provenance.csv` (MacBook Pro M5, 32 GB; the XGBoost part of `results_new_lrxgb.csv` came from the Legion 5, corrected 2026-11-07) and shown in `MANIFEST.md`. Edit `provenance.csv` if this ever changes, then rerun `uv run manage.py manifest`.
 
 ## Same-size experiment (2026-11-07)

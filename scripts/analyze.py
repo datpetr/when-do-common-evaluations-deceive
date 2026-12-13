@@ -51,6 +51,12 @@ def gaps(w, metric, by=()):
     return g.reindex(MODELS, level=0)
 
 
+def seed_sem(s, seed):
+    """Standard error of the mean, clustered by seed: runs of one seed share customers, so they are not independent."""
+    u = (s - s.mean()).groupby(seed.loc[s.index]).sum()
+    return np.sqrt((u ** 2).sum() * len(u) / (len(u) - 1)) / len(s) if len(u) > 1 else np.nan
+
+
 def ols_clustered(y, X, groups):
     """OLS with cluster-robust (CR0) standard errors."""
     XtX_inv = np.linalg.inv(X.T @ X)
@@ -72,9 +78,10 @@ def main(design="current"):
            f"- Kept per condition (n=200, rate=0.05): {reps.query('n == 200 and rate == 0.05').groupby(KEY[:-1]).size().describe()[['min', 'mean', 'max']].round(1).to_dict()}\n"]
 
     auc = w[w.metric == "auc"]
-    g = auc.groupby("model")[[e + "_gap" for e in EST]].agg(["mean", "sem"]).reindex(MODELS)
-    tab = pd.DataFrame({e: [f"{m:+.4f} ({s:.4f})" for m, s in zip(g[(e + "_gap", "mean")], g[(e + "_gap", "sem")])] for e in EST}, index=g.index)
-    out += ["## 2. AUC gap by model (mean, SE)\n", md(tab)]
+    g = auc.groupby("model")[[e + "_gap" for e in EST]]
+    mean, se = g.mean().reindex(MODELS), g.agg(lambda s: seed_sem(s, auc.seed)).reindex(MODELS)
+    tab = pd.DataFrame({e: [f"{m:+.4f} ({s:.4f})" for m, s in zip(mean[e + "_gap"], se[e + "_gap"])] for e in EST}, index=mean.index)
+    out += ["## 2. AUC gap by model (mean, SE clustered by seed)\n", md(tab)]
     for by in ["n", "rate", "n_noise", "boundary"]:
         out += [f"### AUC gap by {by}\n", md(gaps(w, "auc", [by]))]
 
@@ -83,7 +90,7 @@ def main(design="current"):
     pr = w[(w.metric == "prauc") & w.model.isin(["LR", "XGB"])].assign(sel=lambda x: x.naive_cv - x.nested_cv)
     dec = pd.DataFrame({"training-size effect (nested gap)": tuned.groupby("model").nested_cv_gap.mean(),
                         "selection optimism AUC (naive - nested)": tuned.groupby("model").sel.mean(),
-                        "SE": tuned.groupby("model").sel.sem(),
+                        "SE": tuned.groupby("model").sel.agg(lambda s: seed_sem(s, tuned.seed)),
                         "selection optimism PR-AUC": pr.groupby("model").sel.mean()})
     out += [md(dec), "### Selection optimism (AUC) by n and by rate\n",
             md(pd.concat([tuned.pivot_table(index="model", columns="n", values="sel"),
