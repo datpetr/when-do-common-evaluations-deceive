@@ -603,7 +603,9 @@ the true performance of the fold models is unknown.
 
 The gap is computed per replication and averaged with equal weight per
 replication, over replications. The runs of one seed share customers, so
-all standard errors and 95\% intervals are clustered by seed: for a mean
+the standard errors and 95\% intervals of the main, split, robustness
+and real-data results are clustered by seed (the two small experiments
+on mechanisms described below use simple standard errors): for a mean
 over \(N\) replications from \(G\) seeds,
 \(\mathrm{SE}^2=\frac{G}{G-1}\sum_{s=1}^{G}\left(\sum_{r\in s}(g_r-\bar{g})\right)^2/N^2\).
 To see which factors move the AUC gap, we regress it by ordinary least
