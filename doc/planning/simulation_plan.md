@@ -2,6 +2,8 @@
 
 Project: *When Do Common Evaluations Deceive?* (STAT499). Status: pre-plan, not yet implemented.
 
+> **Superseded (2026-12-13).** Kept as the record of the proposal stage. The study as run differs: churn comes from a hand-written rule, not a fitted logistic regression; samples are drawn without replacement from a 70% training pool and scored on a 30% truth pool; n is 200, 500 and 1000; there are 108 conditions with 80 replications. The current design is in `paper/sections/methods.md` and [data_preparation_and_generation.md](data_preparation_and_generation.md).
+
 ## 1. Goal
 
 Measure the gap between **observed** performance (CV / hold-out) and **true** performance for LR, XGBoost and TabPFN, under controlled conditions. This needs data where the true performance is known exactly. Real Telco cannot provide that: each customer has one noisy label, and the true P(churn | x) is unknown.

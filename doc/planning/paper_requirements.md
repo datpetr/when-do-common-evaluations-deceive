@@ -43,10 +43,10 @@ Status: 2026-11-24 (final pass of the draft report, due 2026-12-07). A tick mean
 - [x] Figures for the sensitivity and robustness results (Figure 10), the true AUC by model and noise (Figure 1), the size split (Figure 3), the PR-AUC gap (Figure 8) and the bias of average precision (Figure 9)
 
 ## Other
-- [ ] Update the proposal-level documents (`doc/planning/simulation_plan.md`, `doc/planning/data_preparation_and_generation.md`) to the new generator
+- [x] Update the proposal-level documents to the new generator (2026-12-13: `data_preparation_and_generation.md` rewritten, `simulation_plan.md` marked as superseded)
 - [ ] Rotate the TabPFN key (it was shared in a chat)
 - [x] Push the local commits (pushed up to 8f1239d on 2026-11-22; later commits are local until pushed)
-- [ ] Give the XGBoost version of the Legion 5 (Ryzen 5 4600H, GTX 1650 Ti), which produced the XGBoost part of `results_new_lrxgb.csv`; add it to Methods 3.8 if it is not 3.4.1
+- [ ] Give the XGBoost version of the Legion 5 (Ryzen 5 4600H, GTX 1650 Ti), which produced the XGBoost part of `results_new_lrxgb.csv`; add it to Methods 3.8 if it is not 3.4.1 (2026-12-13: `uv.lock` pinned 3.4.1 from 2026-10-19, before the run, so it is very likely 3.4.1; not confirmed on the Legion)
 - [x] Results manifest with file hashes, coverage, header check, config and environment (`data/results/MANIFEST.md`, regenerate with `uv run manage.py manifest`)
 - [x] The machine of every result file is recorded in `data/results/provenance.csv` (MacBook Pro M5, 32 GB; the XGBoost part of `results_new_lrxgb.csv` came from the Legion 5, corrected 2026-11-07) and shown in `MANIFEST.md`. Edit `provenance.csv` if this ever changes, then rerun `uv run manage.py manifest`.
 
@@ -60,7 +60,7 @@ Status: 2026-11-24 (final pass of the draft report, due 2026-12-07). A tick mean
 ## Known issues and TODO (found in the review of 2026-11-03)
 
 1. **Damaged CSV headers.** The three `data/results/sensitivity_*_tabpfn.csv` files had lost the first four column names (`model,estimator,metric,value`). They were repaired by hand on 2026-11-03; the cause is unknown.
-   - [ ] Find the cause (how the files were copied or merged between machines, or an interrupted append).
+   - [x] Find the cause: closed as not determinable (2026-12-13). The files entered git already repaired, so there is no damaged copy to examine; the header checks below guard against a repeat.
    - [x] A header check now exists in `scripts/manifest.py`, which reports a damaged header.
    - [x] `scripts/analyze.py` now fails loudly on a damaged header (missing column names)
 2. **Analysis code outside the repository.** The tables of `sensitivity_2026-11-03.md` came from an ad-hoc script that is not in `scripts/`.
@@ -75,7 +75,7 @@ Status: 2026-11-24 (final pass of the draft report, due 2026-12-07). A tick mean
    - [x] Noise columns: the loss in true AUC from 0 to 200 columns shrinks with n (LR 0.075, 0.049, 0.037; XGBoost 0.059, 0.028, 0.015; TabPFN about 0), which agrees with the hypothesis (paper Section 4.1, Figure 1); not tested beyond that.
 5. **The sensitivity check is small.** 24 of 108 conditions and 40 of 80 seeds: the standard error of a hold-out gap is about 0.002-0.003, so only differences above about 0.005 mean anything. The variants change weights, not the five ingredients (except `sparse`, which drops two).
    - [ ] Optionally extend to all 108 conditions and 80 seeds, and add a variant with different ingredients or cut-offs.
-6. **The noise of the hold-out gap per replication** has not been analysed (standard deviation of the gap by estimator, and how it falls with n).
+6. **The noise of the hold-out gap per replication** has not been analysed (standard deviation of the gap by estimator, and how it falls with n). Done since: paper Section 4.4, table `tbl:spread`.
 7. **Repository hygiene**
    - [x] `config.toml` is gitignored; `config.example.toml` is in sync (it has `[sensitivity]` and `[figures]`)
    - [ ] The untracked `config.toml.mac-old` is a backup copy and is not committed.
@@ -84,6 +84,6 @@ Status: 2026-11-24 (final pass of the draft report, due 2026-12-07). A tick mean
 - [x] Numbers: every decimal in the paper text and tables was matched against the regenerated `analyze`, `spread`, `bycond`, `sensitivity`, `decompose`, `real` and regression outputs (all found; the three pooled PR-AUC values of `tbl:prauc` were recomputed)
 - [x] References: Yeh and Lien (2009) and the UCI dataset page added and cited for the Taiwan credit data (checked by web search)
 - [x] Abstract shortened to about 300 words
-- [ ] Read the whole paper once more for style and typographic details (typographic quotes, units, hyphenation)
+- [x] Read the whole paper once more for style and typographic details (2026-12-13: typo and five wordings fixed, clipped axis label of Figure 2 fixed)
 - [ ] Confirm the author block, affiliation line and whether a title page or student ID is required for the draft report
 - [ ] Archive DOI (Zenodo or similar) for the final report

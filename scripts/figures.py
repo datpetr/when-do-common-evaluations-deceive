@@ -42,7 +42,7 @@ def gap_by_n(w, path):
         ax.set_title(m, fontsize=F.title_size)
         ax.set_xticks(range(3), NS)
         ax.set_xlabel("$n$")
-    axes[0].set_ylabel("mean AUC gap (observed $-$ true)")
+    axes[0].set_ylabel("mean AUC gap")
     fig.tight_layout(rect=(0, 0.08, 1, 1), w_pad=0.6)
     legend(fig)
     fig.savefig(path)
