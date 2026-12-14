@@ -359,6 +359,31 @@ The regression of the PR-AUC gap on the same factors as for AUC (\sref{sec:analy
 
 *Alternative weights.* In the three variants of the rule (960 replications per model each, the same number as the main design in these conditions), TabPFN was the truly best model in 83% to 86% of replications (83% in the same conditions of the main design). The tuning effect was $+0.025$ to $+0.026$ for LR and $+0.020$ to $+0.021$ for XGBoost (main design $+0.026$ and $+0.021$). The best of three models was wrong in 31% to 37% of replications with nested CV, 48% to 52% with naive CV and 41% to 44% with the hold-out (main design 35%, 50% and 44%). The hold-out PR-AUC gap at a 5% rate was $+0.063$ to $+0.070$ (main design $+0.064$). In the $n=200$, 5% cell the hold-out AUC gap is negative for every model in every variant ($-0.011$ to $-0.037$), as in the main design ($-0.016$ to $-0.030$). The reversed variant, which gave the lowest true AUCs of the three, gave XGBoost its best showing: it was the truly best model in 12.5% of replications. These differences between variants are at the level of the sampling noise of the subset, about 0.002 to 0.003 for a hold-out gap, so only differences larger than about 0.005 should be interpreted (\fref{fig:robust}). The $n=200$, 5% cell of the variants was re-run with the number of positives fixed at 10, like the main design (\sref{sec:design}), so the variants and the main-design values quoted here use the same sampling rule.
 
+\tref{tbl:variants} gives the three variants one by one, and \tref{tbl:robust-summary} summarizes which findings held under each check.
+
+| Finding | Main | Equal | Reversed | Sparse |
+|----------------------------|------|------|------|------|
+| TabPFN is truly best (%) | 83.4 | 82.6 | 82.8 | 85.8 |
+| Tuning effect, AUC, LR | $+0.026$ | $+0.025$ | $+0.026$ | $+0.026$ |
+| Tuning effect, AUC, XGBoost | $+0.021$ | $+0.020$ | $+0.021$ | $+0.020$ |
+| Wrong best model, naive CV (%) | 50.0 | 49.6 | 51.9 | 47.8 |
+| Wrong best model, nested CV (%) | 35.1 | 35.0 | 37.2 | 31.3 |
+| Wrong best model, hold-out (%) | 43.9 | 42.7 | 43.6 | 40.8 |
+| Hold-out PR-AUC gap, 5% rate | $+0.064$ | $+0.070$ | $+0.063$ | $+0.063$ |
+
+: The three weight variants against the main design, on the same 24 conditions and seeds 0 to 39 (960 replications per model and column). {#tbl:variants .wide}
+
+| Finding | Weight variants | Fitted-LR truth | Real data |
+|----------------------------|-------------|-------------|-------------|
+| Tuning on the scoring folds inflates AUC | held | held | held |
+| Nested CV picks the wrong model least often | held | held | held |
+| Hold-out PR-AUC is optimistic | held | held | held |
+| Mean AUC gaps are mostly negative | held | held | held on Telco only |
+| Hold-out picks better than naive CV | held | reversed | mixed |
+| Single estimates often miss by more than 0.05 | not computed | not computed | held |
+
+: Main findings under the three checks. {#tbl:robust-summary .wide}
+
 ## Real data {#sec:real}
 
 The real-data check (RQ5) uses the same models, estimators and metrics on the Taiwan credit default data (30,000 clients, 22.1% defaults) and, as a secondary check, on the Telco churn data (\sref{sec:real-methods}). The true performance is replaced by the reference score of the final model on a held-out 30% of the rows, which is itself noisy: its standard error is about 0.007 AUC for credit and 0.011 for Telco. A mean gap of that size cannot be interpreted on its own, and the check is one of direction, not a replication of the simulation numbers (\tref{tbl:real}).

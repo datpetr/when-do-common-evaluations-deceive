@@ -8,8 +8,8 @@ Done so far: three weight variants (24 conditions, seeds 0-39), a fitted-LR trut
 
 ### 1. Writing only, no new runs (do first)
 - [ ] Open the "Robustness" section (`paper/sections/results.md`) with what is being tested and why: each of our own choices could drive the results
-- [ ] Add a table for the three weight variants (they are only described in text)
-- [ ] Add one summary table: finding (tuning inflation, spread, wrong choice, PR-AUC) against check (weights, fitted-LR truth, real data): held / moved
+- [x] Add a table for the three weight variants (they are only described in text)
+- [x] Add one summary table: finding (tuning inflation, spread, wrong choice, PR-AUC) against check (weights, fitted-LR truth, real data): held / moved
 - [ ] Say what moved: LR is truly best more often under the fitted-LR truth; naive CV and hold-out swap order in model choice
 - [ ] Say what was not tested: best possible AUC, choice of facts and cut-offs, correlated or discrete noise columns, number of folds, hold-out fraction, size of the XGBoost search
 
