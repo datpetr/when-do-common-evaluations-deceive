@@ -1254,14 +1254,14 @@ LR is the truly best model in & 3.9\% & 12.7\% \\
 \pandocbounded{\includegraphics[keepaspectratio,alt={Mean AUC gap of
 each model and estimator in the main design, under the fitted-LR truth
 and in the three variants of the rule (equal, reversed, sparse; 24
-conditions, seeds 0 to 39). The cells keep their order and sign across
-the designs, except naive CV of XGBoost, which is near zero or positive
-in all of them.}]{figures/fig_robust.pdf}}
+conditions, seeds 0 to 39). The signs agree across the designs except
+for naive CV: XGBoost is near zero or positive, and LR turns slightly
+positive with the reversed weights.}]{figures/fig_robust.pdf}}
 \caption{Mean AUC gap of each model and estimator in the main design,
 under the fitted-LR truth and in the three variants of the rule (equal,
-reversed, sparse; 24 conditions, seeds 0 to 39). The cells keep their
-order and sign across the designs, except naive CV of XGBoost, which is
-near zero or positive in all of them.}\label{fig:robust}
+reversed, sparse; 24 conditions, seeds 0 to 39). The signs agree across
+the designs except for naive CV: XGBoost is near zero or positive, and
+LR turns slightly positive with the reversed weights.}\label{fig:robust}
 \end{figure}
 
 \emph{Alternative weights.} In the three variants of the rule (960
