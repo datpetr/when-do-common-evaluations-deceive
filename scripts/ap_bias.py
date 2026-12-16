@@ -76,17 +76,17 @@ def figure(df, path):
     from scripts.figures import F, style
     style()
     fig, axes = plt.subplots(1, 2, figsize=(F.width, F.heights["tuning"]), sharey=True)
-    for ax, (score, title) in zip(axes, [("true p", "true probability as score"), ("degraded", "degraded score (AUC about 0.78)")]):
-        b = binned(df, score)
-        x = np.arange(len(b))
-        ax.errorbar(x - 0.05, b["AP bias"], yerr=1.96 * b["SE (AP)"], color=F.color["wrong"], marker="o", ms=F.marker_size, lw=F.line_width, capsize=1.5, elinewidth=0.6, label="average precision")
-        ax.errorbar(x + 0.05, b["AUC bias"], yerr=1.96 * b["SE (AUC)"], color=F.color["naive_cv"], marker="s", ms=F.marker_size, lw=F.line_width, capsize=1.5, elinewidth=0.6, label="ROC-AUC")
+    for ax, (col, se, title) in zip(axes, [("AP bias", "SE (AP)", "average precision"), ("AUC bias", "SE (AUC)", "ROC-AUC")]):
+        for score, label, color, marker in [("true p", "true probability as score", "#0b5e41", "o"), ("degraded", "weaker score (AUC 0.78)", F.color["holdout"], "^")]:
+            b = binned(df, score)
+            x = np.arange(len(b))
+            ax.plot(x, b[col], color=color, marker=marker, ms=F.marker_size, lw=F.line_width, label=label)
         ax.axhline(0, color="0.4", lw=0.5)
-        ax.set_xticks(x, [k.replace("100+", "100+") for k in b.index], fontsize=5.5, rotation=45)
-        ax.set_title(title, fontsize=F.title_size - 1)
+        ax.set_xticks(x, list(b.index), fontsize=F.font_size - 2, rotation=45)
+        ax.set_title(title, fontsize=F.title_size)
         ax.set_xlabel("positives in the set")
-    axes[0].set_ylabel("sample minus population")
-    axes[0].legend(frameon=False, fontsize=6)
+    axes[0].set_ylabel("sample $-$ population")
+    axes[1].legend(frameon=False, loc="upper right")
     fig.tight_layout()
     fig.savefig(path)
     plt.close(fig)

@@ -59,8 +59,9 @@ function Table(tbl)
 
   local out = {}
   local env = wide and 'table*' or 'table'
-  table.insert(out, '\\begin{' .. env .. '}[t]')
-  table.insert(out, '\\centering\\footnotesize\\setlength{\\tabcolsep}{3pt}')
+  table.insert(out, '\\begin{' .. env .. '}' .. '[tp]')
+  local size = tbl.attr.classes:includes('tight') and '\\scriptsize\\setlength{\\tabcolsep}{2pt}' or '\\footnotesize\\setlength{\\tabcolsep}{3pt}'
+  table.insert(out, '\\centering' .. size)
   local caption = render(tbl.caption.long)
   if caption ~= '' then table.insert(out, '\\caption{' .. caption .. '}') end
   if tbl.attr.identifier ~= '' then table.insert(out, '\\label{' .. tbl.attr.identifier .. '}') end

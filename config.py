@@ -69,26 +69,25 @@ def _default(d):
 class Figures:
     """Settings of scripts/figures.py (paper figures). Every key has a default, so an older config.toml without [figures] still loads."""
     width: float = 3.45                # inches, one column of the paper
-    font_size: float = 7
-    title_size: float = 7.5
-    marker_size: float = 3
-    line_width: float = 0.9
+    font_size: float = 8
+    title_size: float = 8
+    marker_size: float = 3.5
+    line_width: float = 1.1
     n_levels: list[int] = field(default_factory=lambda: [200, 500, 1000])
     rates: list[float] = field(default_factory=lambda: [0.05, 0.25, 0.5])
     cut: float = 0.05                  # "an estimate is off by more than this" (AUC)
     spread_n: int = 200                # sample size of the single-estimate spread figure
     dodge: float = 0.09                # horizontal offset between the three estimators
     ylim_misses: list[float] = field(default_factory=lambda: [0, 80])
-    xlim_choice: list[float] = field(default_factory=lambda: [-0.12, 0.25])
-    ylim_choice: list[float] = field(default_factory=lambda: [-0.4, 0.4])
-    heights: dict = _default({"gap": 1.85, "misses": 1.85, "spread": 2.0, "choice": 1.75, "tuning": 1.75,
+    heights: dict = _default({"gap": 1.85, "misses": 1.85, "spread": 2.0, "tuning": 1.75,
                               "real_gap": 1.9, "real_tuning": 1.75, "real_spread": 1.85})
-    color: dict = _default({"naive_cv": "#1f6fb4", "nested_cv": "#c8372d", "holdout": "#3a8f4b", "LR": "#1f6fb4", "XGB": "#c8372d",
-                            "TabPFN": "0.4", "wrong": "#c8372d", "sim": "0.25", "credit": "#d98200", "telco": "#7a4ea3"})
-    marker: dict = _default({"naive_cv": "o", "nested_cv": "s", "holdout": "^"})
+    # one colour and one marker per thing, in every figure: estimators, models; anything else is black or grey
+    color: dict = _default({"naive_cv": "#2a78d6", "nested_cv": "#eb6834", "holdout": "#1baf7a",
+                            "LR": "#4a3aa7", "XGB": "#d55181", "TabPFN": "#c98500"})
+    marker: dict = _default({"naive_cv": "o", "nested_cv": "s", "holdout": "^", "LR": "D", "XGB": "v", "TabPFN": "P"})
     label: dict = _default({"naive_cv": "naive CV", "nested_cv": "nested CV", "holdout": "hold-out",
                             "sim": "Simulation", "credit": "Taiwan credit", "telco": "Telco churn",
-                            "sim_short": "sim.", "credit_short": "credit", "telco_short": "Telco"})
+                            "sim_short": "simulation", "credit_short": "credit", "telco_short": "Telco"})
     reference_rows: dict = _default({"credit": [1991, 7009], "telco": [561, 1552]})  # positives, negatives of the reference sets (doc/results/real_data/real_*)
 
 

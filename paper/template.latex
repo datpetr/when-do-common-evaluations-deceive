@@ -38,7 +38,13 @@
 \setlength{\tabcolsep}{4pt}
 \renewcommand{\arraystretch}{1.08}
 \providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
-\def\fps@figure{tbp}
+% journal convention: figures and tables sit at the top of a column or page, close to the text that cites them
+\def\fps@figure{tp}
+\setcounter{topnumber}{4}
+\setcounter{totalnumber}{4}
+\setcounter{dbltopnumber}{3}
+\renewcommand{\dbltopfraction}{0.9}
+\renewcommand{\dblfloatpagefraction}{0.8}
 \def\fps@table{tbp}
 \setcounter{secnumdepth}{3}
 \setcounter{topnumber}{3}
