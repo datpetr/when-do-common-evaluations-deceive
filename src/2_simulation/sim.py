@@ -71,12 +71,12 @@ class Generator:
         lo, hi = 0.01, 30.0
         for _ in range(40):
             mid = (lo + hi) / 2
-            lo, hi = (mid, hi) if bayes_auc(expit(mid * s + shift_for(mid))) < CFG.truth.ceiling_auc else (lo, mid)
+            lo, hi = (mid, hi) if bayes_auc(expit(mid * s + shift_for(mid))) < self.T.ceiling_auc else (lo, mid)
         self.strength = (lo + hi) / 2
         self.shift = shift_for(self.strength)
         q = self.p(self.X)  # a coarse rule (few distinct scores) can make the targets unreachable: fail instead of silently missing them
-        assert abs(q.mean() - rate) < 1e-3 and abs(bayes_auc(q) - CFG.truth.ceiling_auc) < 1e-3, \
-            f"{self.boundary}: cannot reach rate {rate} and ceiling AUC {CFG.truth.ceiling_auc} (got {q.mean():.3f}, {bayes_auc(q):.3f})"
+        assert abs(q.mean() - rate) < 1e-3 and abs(bayes_auc(q) - self.T.ceiling_auc) < 1e-3, \
+            f"{self.boundary}: cannot reach rate {rate} and ceiling AUC {self.T.ceiling_auc} (got {q.mean():.3f}, {bayes_auc(q):.3f})"
 
     @staticmethod
     def _noise(X, n_noise, rng):
