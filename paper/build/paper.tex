@@ -40,6 +40,8 @@
 \providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
 % journal convention: figures and tables sit at the top of a column or page, close to the text that cites them
 \def\fps@figure{tp}
+% a formula in running text is never split over two lines
+\AtBeginDocument{\binoppenalty=10000 \relpenalty=10000 \setlength{\emergencystretch}{3em}}
 \setcounter{topnumber}{4}
 \setcounter{totalnumber}{4}
 \setcounter{dbltopnumber}{3}
@@ -411,17 +413,19 @@ High monthly charges & above the median & 0.3 \\
 \end{tabular}
 \end{table}
 
-The score is passed through the logistic function,
-\(p(x)=\operatorname{expit}(s\cdot\mathrm{score}(x)+b)\), and the label
-is drawn as \(y\sim\text{Bernoulli}(p(x))\). Two constants are set once
-per condition by bisection on the whole Telco pool: the \emph{shift}
-\(b\) gives the target mean of \(p(x)\), which is the \emph{positive
-rate}, and the \emph{strength} \(s\) multiplies all points until the
-best possible AUC, the AUC of \(p(x)\) itself, which no model can
-exceed, equals 0.85. The best possible AUC is therefore the same in
-every condition, so differences between conditions do not come from
-signal strength. The code stops with an error if the target rate and the
-best possible AUC are not reached within 0.001.
+The score is passed through the logistic function, and the label is
+drawn from the resulting probability:
+
+\[p(x)=\operatorname{expit}(s\cdot\mathrm{score}(x)+b),\qquad y\sim\text{Bernoulli}(p(x)).\]
+
+Two constants are set once per condition by bisection on the whole Telco
+pool: the \emph{shift} \(b\) gives the target mean of \(p(x)\), which is
+the \emph{positive rate}, and the \emph{strength} \(s\) multiplies all
+points until the best possible AUC, the AUC of \(p(x)\) itself, which no
+model can exceed, equals 0.85. The best possible AUC is therefore the
+same in every condition, so differences between conditions do not come
+from signal strength. The code stops with an error if the target rate
+and the best possible AUC are not reached within 0.001.
 
 We use three versions of the rule. In the \emph{additive} version the
 points just add up. The \emph{interaction} version adds 0.8 points for
@@ -611,7 +615,9 @@ the standard errors and 95\% intervals of the main, split, robustness
 and real-data results are clustered by seed (the two small experiments
 on mechanisms described below use simple standard errors): for a mean
 over \(N\) replications from \(G\) seeds,
-\(\mathrm{SE}^2=\frac{G}{G-1}\sum_{s=1}^{G}\left(\sum_{r\in s}(g_r-\bar{g})\right)^2/N^2\).
+
+\[\mathrm{SE}^2=\frac{G}{G-1}\sum_{s=1}^{G}\left(\sum_{r\in s}(g_r-\bar{g})\right)^2/N^2.\]
+
 To see which factors move the AUC gap, we regress it by ordinary least
 squares on the model, \(\log(n/500)\), the number of irrelevant columns,
 \(\log(\text{rate}/0.25)\) and the rule, main effects only, again with

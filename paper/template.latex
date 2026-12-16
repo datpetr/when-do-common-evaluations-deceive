@@ -40,6 +40,8 @@
 \providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
 % journal convention: figures and tables sit at the top of a column or page, close to the text that cites them
 \def\fps@figure{tp}
+% a formula in running text is never split over two lines
+\AtBeginDocument{\binoppenalty=10000 \relpenalty=10000 \setlength{\emergencystretch}{3em}}
 \setcounter{topnumber}{4}
 \setcounter{totalnumber}{4}
 \setcounter{dbltopnumber}{3}
