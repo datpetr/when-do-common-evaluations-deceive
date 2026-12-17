@@ -1,6 +1,6 @@
 # Results {#sec:results}
 
-All three models completed 8640 replications over the 108 conditions, and the replications are the same for every model, so the models can be compared on identical data. Gaps are *observed minus true*, averaged with equal weight per replication (\sref{sec:analysis}). "Naive CV" is the cross-validation in which tuning and scoring share the same folds; for TabPFN, which is not tuned, it equals nested CV. The Appendix holds the detailed tables (A1 to A7).
+All three models completed 8640 replications over the 108 conditions, and the replications are the same for every model, so the models can be compared on identical data. Gaps are *observed minus true*, averaged with equal weight per replication (\sref{sec:analysis}). "Naive CV" is the cross-validation in which tuning and scoring share the same folds; for TabPFN, which is not tuned, it equals nested CV. The Appendix holds the detailed tables (A1 to A4).
 
 ## True performance of the models {#sec:true-perf}
 
@@ -120,7 +120,7 @@ The difference is clearest for TabPFN against LR, where nested CV is wrong about
 
 Rare positives make wrong choices more frequent (\fref{fig:choice}). A larger sample does not always help: naive CV is wrong less often at $n=500$ than at $n=1000$.
 
-The order of the estimators does not depend on the shape of the rule (\tref{tbl:choice-rule}): nested CV is wrong least often and naive CV most often under each of the three rules; the margin between the hold-out and naive CV is largest under the if-then rule (RQ4).
+The order of the estimators does not depend on the shape of the rule: nested CV is wrong least often (24% to 26% under the three rules) and naive CV most often (38% to 41%, against 31% to 38% for the hold-out); the margin between the hold-out and naive CV is largest under the if-then rule (RQ4).
 
 | Comparison | Naive CV | Nested CV | Hold-out |
 |---|---|---|---|
@@ -135,7 +135,7 @@ The order of the estimators does not depend on the shape of the rule (\tref{tbl:
 
 ## PR-AUC and the other metrics {#sec:metrics-res}
 
-Unlike ROC-AUC, PR-AUC is overstated by the hold-out, for all three models (mean gap $+0.023$ to $+0.029$). The mean gaps of naive and nested CV are close to zero. The optimism of the hold-out is largest with small samples and rare positives. At a 5% rate it is $+0.100$ at $n=200$ and $+0.032$ at $n=1000$ (\tref{tbl:prauc}, \fref{fig:prauc}). The samples in these conditions have a positive rate of exactly 5% (\sref{sec:design}), so the sample's positive rate is not the cause. All three models behave alike (RQ3).
+Unlike ROC-AUC, PR-AUC is overstated by the hold-out, for all three models (mean gap $+0.023$ to $+0.029$). The mean gaps of naive and nested CV are close to zero. The optimism of the hold-out is largest with small samples and rare positives. At a 5% rate it is $+0.100$ at $n=200$ and $+0.032$ at $n=1000$ (\fref{fig:prauc}). The samples in these conditions have a positive rate of exactly 5% (\sref{sec:design}), so the sample's positive rate is not the cause. All three models behave alike (RQ3).
 
 ![Mean PR-AUC gap by sample size, one panel per positive rate (averaged over models). The gap of the hold-out is positive and large where positives are rare, and it falls as $n$ grows.](figures/fig_prauc.pdf){#fig:prauc}
 
@@ -151,7 +151,7 @@ A regression of the PR-AUC gap on the same factors (\sref{sec:analysis}) confirm
 
 ## Robustness {#sec:robust}
 
-*Alternative truth.* We replaced the hand-written rule with a logistic regression fitted to the churn labels. The main findings held (\tref{tbl:robust}). LR is truly best more often, which is expected when the truth is a logistic regression. One thing changed: naive CV and the hold-out swap places in model choice, so these two should not be ranked against each other. Both remain clearly worse than nested CV.
+*Alternative truth.* We replaced the hand-written rule with a logistic regression fitted to the churn labels. The main findings held. The nine mean AUC gaps range from $-0.002$ to $-0.026$ (main design $-0.003$ to $-0.026$), the tuning effect is $+0.018$ for LR and $+0.019$ for XGBoost (main design $+0.018$ and $+0.017$), nested CV picks the wrong best model in 24% of the replications (main design 25%), and 36%, 40% and 55% of the estimates at $n=200$ are off by more than 0.05 (main design 36%, 40% and 56%). LR is truly best more often (13%, against 4%), which is expected when the truth is a logistic regression. One thing changed: naive CV and the hold-out swap places in model choice, so these two should not be ranked against each other. Both remain clearly worse than nested CV.
 
 ![Mean AUC gap of each model and estimator in the main design (coloured dot) and under one check per panel (black square). The first panel uses the fitted-LR truth on all conditions; the other four use the same 24 conditions and seeds 0 to 39 as the main design. The dot and the square of a row are shifted up and down only to keep them apart. The signs agree except for naive CV: XGBoost is near zero or positive, and LR turns slightly positive with the reversed weights.](figures/fig_robust.pdf){#fig:robust}
 

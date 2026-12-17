@@ -6,7 +6,7 @@
 
 # Appendix: supplementary tables {-}
 
-These tables give the detailed numbers behind the results in the main text. They are numbered A1 to A7.
+These tables give the detailed numbers behind the results in the main text. They are numbered A1 to A4.
 
 | Term | Naive CV | Nested CV | Hold-out |
 |-------------|-----------|-----------|-----------|
@@ -42,35 +42,6 @@ These tables give the detailed numbers behind the results in the main text. They
 | 1000, 5% | $-0.008$ | $-0.022$ | $-0.012$ | $-0.007$ | $-0.026$ | $-0.019$ | $-0.015$ | $-0.008$ |
 
 : Mean AUC gap (observed minus true) by sample size and positive rate, for each model and estimator, averaged over the irrelevant columns and the three rules (960 replications per entry and model). For TabPFN, naive and nested CV coincide. {#tbl:bycond .wide}
-
-| Rule | Naive CV | Nested CV | Hold-out |
-|---|---|---|---|
-| Additive | 40.9 | **26.2** | 38.4 |
-| Interaction | 37.8 | **25.6** | 37.5 |
-| If-then | 38.1 | **24.1** | 31.3 |
-
-: Percentage of replications in which the observed best of the three models is not the true best, by rule (2880 replications per rule). Bold: lowest in the row. {#tbl:choice-rule .here}
-
-| $n$ | Naive CV | Nested CV | Hold-out |
-|---|---|---|---|
-| 200 | $+0.0358$ | $+0.0225$ | $+0.0996$ |
-| 500 | $+0.0109$ | $+0.0030$ | $+0.0490$ |
-| 1000 | $+0.0062$ | $+0.0006$ | $+0.0315$ |
-
-: Mean PR-AUC gap at a 5% positive rate (averaged over models). {#tbl:prauc .here}
-
-| Finding | Main design | Alternative truth |
-|----------------------|---------|---------|
-| Range of the nine mean AUC gaps | $-0.003$ to $-0.026$ | $-0.002$ to $-0.026$ |
-| Tuning effect, AUC (LR / XGBoost) | $+0.018$ / $+0.017$ | $+0.018$ / $+0.019$ |
-| Nested CV: best of three wrong | 25.3% | 24.4% |
-| Naive CV / hold-out: best of three wrong | 38.9% / 35.7% | 35.5% / 37.7% |
-| Hold-out PR-AUC gap, range over models | $+0.023$ to $+0.029$ | $+0.019$ to $+0.024$ |
-| True AUC of TabPFN | 0.828 | 0.823 |
-| LR is the truly best model in | 3.9% | 12.7% |
-| Off by $>0.05$, $n=200$ (%) | 36 / 40 / 56 | 36 / 40 / 55 |
-
-: Main findings under the main design and under the alternative truth (a logistic regression fitted to the churn labels). Both designs fix the number of positives at 10 for $n=200$ at a 5% rate. {#tbl:robust .here}
 
 | Finding | Main | Equal | Reversed | Sparse | Weak |
 |----------------------|----------|----------|----------|----------|----------|

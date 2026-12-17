@@ -725,7 +725,7 @@ compared on identical data. Gaps are \emph{observed minus true},
 averaged with equal weight per replication (\sref{sec:analysis}).
 ``Naive CV'' is the cross-validation in which tuning and scoring share
 the same folds; for TabPFN, which is not tuned, it equals nested CV. The
-Appendix holds the detailed tables (A1 to A7).
+Appendix holds the detailed tables (A1 to A4).
 
 \subsection{True performance of the models}\label{sec:true-perf}
 
@@ -1065,10 +1065,11 @@ Rare positives make wrong choices more frequent (\fref{fig:choice}). A
 larger sample does not always help: naive CV is wrong less often at
 \(n=500\) than at \(n=1000\).
 
-The order of the estimators does not depend on the shape of the rule
-(\tref{tbl:choice-rule}): nested CV is wrong least often and naive CV
-most often under each of the three rules; the margin between the
-hold-out and naive CV is largest under the if-then rule (RQ4).
+The order of the estimators does not depend on the shape of the rule:
+nested CV is wrong least often (24\% to 26\% under the three rules) and
+naive CV most often (38\% to 41\%, against 31\% to 38\% for the
+hold-out); the margin between the hold-out and naive CV is largest under
+the if-then rule (RQ4).
 
 \begin{table}[tp]
 \centering\scriptsize\setlength{\tabcolsep}{2pt}
@@ -1105,10 +1106,10 @@ Unlike ROC-AUC, PR-AUC is overstated by the hold-out, for all three
 models (mean gap \(+0.023\) to \(+0.029\)). The mean gaps of naive and
 nested CV are close to zero. The optimism of the hold-out is largest
 with small samples and rare positives. At a 5\% rate it is \(+0.100\) at
-\(n=200\) and \(+0.032\) at \(n=1000\) (\tref{tbl:prauc},
-\fref{fig:prauc}). The samples in these conditions have a positive rate
-of exactly 5\% (\sref{sec:design}), so the sample's positive rate is not
-the cause. All three models behave alike (RQ3).
+\(n=200\) and \(+0.032\) at \(n=1000\) (\fref{fig:prauc}). The samples
+in these conditions have a positive rate of exactly 5\%
+(\sref{sec:design}), so the sample's positive rate is not the cause. All
+three models behave alike (RQ3).
 
 \begin{figure}
 \centering
@@ -1163,11 +1164,17 @@ gaps are positive for all estimators and largest for the hold-out.
 \subsection{Robustness}\label{sec:robust}
 
 \emph{Alternative truth.} We replaced the hand-written rule with a
-logistic regression fitted to the churn labels. The main findings held
-(\tref{tbl:robust}). LR is truly best more often, which is expected when
-the truth is a logistic regression. One thing changed: naive CV and the
-hold-out swap places in model choice, so these two should not be ranked
-against each other. Both remain clearly worse than nested CV.
+logistic regression fitted to the churn labels. The main findings held.
+The nine mean AUC gaps range from \(-0.002\) to \(-0.026\) (main design
+\(-0.003\) to \(-0.026\)), the tuning effect is \(+0.018\) for LR and
+\(+0.019\) for XGBoost (main design \(+0.018\) and \(+0.017\)), nested
+CV picks the wrong best model in 24\% of the replications (main design
+25\%), and 36\%, 40\% and 55\% of the estimates at \(n=200\) are off by
+more than 0.05 (main design 36\%, 40\% and 56\%). LR is truly best more
+often (13\%, against 4\%), which is expected when the truth is a
+logistic regression. One thing changed: naive CV and the hold-out swap
+places in model choice, so these two should not be ranked against each
+other. Both remain clearly worse than nested CV.
 
 \begin{figure}
 \centering
@@ -1687,7 +1694,7 @@ tables}\label{appendix-supplementary-tables}
 \addcontentsline{toc}{section}{Appendix: supplementary tables}
 
 These tables give the detailed numbers behind the results in the main
-text. They are numbered A1 to A7.
+text. They are numbered A1 to A4.
 
 \begin{table}[!htbp]
 \centering\footnotesize\setlength{\tabcolsep}{3pt}
@@ -1744,56 +1751,6 @@ Hold-out \(-\) nested CV & \(+0.0133\) (0.0011) & \(+0.0041\) (0.0011) & \(+0.00
 \bottomrule
 \end{tabular}
 \end{table*}
-
-\begin{table}[!htbp]
-\centering\footnotesize\setlength{\tabcolsep}{3pt}
-\caption{Percentage of replications in which the observed best of the three models is not the true best, by rule (2880 replications per rule). Bold: lowest in the row.}
-\label{tbl:choice-rule}
-\begin{tabular}{lrrr}
-\toprule
-Rule & Naive CV & Nested CV & Hold-out \\
-\midrule
-Additive & 40.9 & \textbf{26.2} & 38.4 \\
-Interaction & 37.8 & \textbf{25.6} & 37.5 \\
-If-then & 38.1 & \textbf{24.1} & 31.3 \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\begin{table}[!htbp]
-\centering\footnotesize\setlength{\tabcolsep}{3pt}
-\caption{Mean PR-AUC gap at a 5\% positive rate (averaged over models).}
-\label{tbl:prauc}
-\begin{tabular}{lrrr}
-\toprule
-\(n\) & Naive CV & Nested CV & Hold-out \\
-\midrule
-200 & \(+0.0358\) & \(+0.0225\) & \(+0.0996\) \\
-500 & \(+0.0109\) & \(+0.0030\) & \(+0.0490\) \\
-1000 & \(+0.0062\) & \(+0.0006\) & \(+0.0315\) \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\begin{table}[!htbp]
-\centering\footnotesize\setlength{\tabcolsep}{3pt}
-\caption{Main findings under the main design and under the alternative truth (a logistic regression fitted to the churn labels). Both designs fix the number of positives at 10 for \(n=200\) at a 5\% rate.}
-\label{tbl:robust}
-\begin{tabular}{>{\raggedright\arraybackslash}p{\dimexpr 0.5500\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.2250\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.2250\linewidth-2\tabcolsep\relax}}
-\toprule
-Finding & Main design & Alternative truth \\
-\midrule
-Range of the nine mean AUC gaps & \(-0.003\) to \(-0.026\) & \(-0.002\) to \(-0.026\) \\
-Tuning effect, AUC (LR / XGBoost) & \(+0.018\) / \(+0.017\) & \(+0.018\) / \(+0.019\) \\
-Nested CV: best of three wrong & 25.3\% & 24.4\% \\
-Naive CV / hold-out: best of three wrong & 38.9\% / 35.7\% & 35.5\% / 37.7\% \\
-Hold-out PR-AUC gap, range over models & \(+0.023\) to \(+0.029\) & \(+0.019\) to \(+0.024\) \\
-True AUC of TabPFN & 0.828 & 0.823 \\
-LR is the truly best model in & 3.9\% & 12.7\% \\
-Off by \(>0.05\), \(n=200\) (\%) & 36 / 40 / 56 & 36 / 40 / 55 \\
-\bottomrule
-\end{tabular}
-\end{table}
 
 \begin{table}[!htbp]
 \centering\scriptsize\setlength{\tabcolsep}{2pt}
