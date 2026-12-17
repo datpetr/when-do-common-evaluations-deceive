@@ -5,7 +5,7 @@ running-title: 'When Do Common Evaluations Deceive?'
 running-right: 'STAT499 research project · December 2026 – draft'
 author-block: 'Petr Datsenko\textsuperscript{1}'
 affiliation-block: '\textsuperscript{1}Middle East Technical University'
-keywords: ['performance estimation', 'cross-validation', 'nested cross-validation', 'hold-out', 'imbalanced classification', 'simulation study']
+keywords: ['performance estimation', 'cross-validation', 'nested cross-validation', 'imbalanced classification', 'simulation study']
 ---
 
 # Paper structure

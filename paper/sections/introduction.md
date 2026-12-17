@@ -16,6 +16,22 @@ We study this in a semi-synthetic simulation. The covariates are the 7043 real c
 - **RQ4** How far is a single estimate typically from the truth, and how often does an estimator pick the wrong model?
 - **RQ5** Do the main patterns appear on real data, where the truth is replaced by the score on a large reference set?
 
+## Hypotheses {#sec:hyp}
+
+The literature suggests the following expectations, one for each research question. The study is descriptive: it reports the size and direction of each effect and does not test the hypotheses with significance tests (\sref{sec:analysis}).
+
+- **H1** Naive CV is optimistic for the tuned models, so its gap is positive. The hold-out is pessimistic, because it trains on only 70% of the sample. Gaps are larger with smaller samples, more irrelevant columns and fewer positives.
+- **H2** The tuning effect is positive for LR and XGBoost, larger for XGBoost because it has more settings to tune, and zero for TabPFN.
+- **H3** PR-AUC and the threshold-based metrics are biased more and vary more than ROC-AUC when positives are rare.
+- **H4** At small sample sizes a single estimate is often far from the truth, the hold-out varies the most, and nested CV picks the wrong model least often.
+- **H5** The same patterns appear on real data, in the same direction.
+
+## Scope {#sec:scope}
+
+The study covers binary classification with three models (LR, XGBoost, TabPFN), three estimators (naive CV, nested CV, hold-out) and six metrics. The sample sizes are 200, 500 and 1000 customers, the positive rates 50%, 25% and 5%, and all simulated customers come from one dataset (Telco churn). The real-data check adds the Taiwan credit default data. It does not cover other kinds of data, other tuning or splitting schemes (for example repeated CV), regression or more than two classes, and sample sizes beyond 1000.
+
+## Contributions and outline
+
 We make the following contributions:
 
 1. A simulation design with exactly known true performance: real covariates, hand-written churn rules with a fixed best possible AUC of 0.85, a truth pool (customers set aside to compute true performance) disjoint from the training customers, and 8640 replications for each of the three models (\sref{sec:methods}).

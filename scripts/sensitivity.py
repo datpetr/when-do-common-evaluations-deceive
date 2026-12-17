@@ -40,7 +40,7 @@ def load(name, rerun=True):
         d = analyze.load("current")[0] if rerun else read(analyze.FILES["current"])
     else:
         d = read([RES / f"sensitivity_{name}_{s}.csv" for s in ("lrxgb", "tabpfn")])
-        if rerun:
+        if rerun and name in VARIANTS:  # the weak-signal run was made with the fixed count from the start
             new = read([RES / f"sensitivity_{name}_n200_r5_{s}.csv" for s in ("lrxgb", "tabpfn")])
             assert ((new.n == CELL[0]) & (new.rate == CELL[1])).all(), "the replacement files must contain only the re-run cell"
             d = pd.concat([d[~((d.n == CELL[0]) & (d.rate == CELL[1]))], new])

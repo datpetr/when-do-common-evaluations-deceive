@@ -217,7 +217,7 @@ A regression of the PR-AUC gap on the same factors (\sref{sec:analysis}) confirm
 
 : Main findings under the main design and under the alternative truth (a logistic regression fitted to the churn labels). Both designs fix the number of positives at 10 for $n=200$ at a 5% rate. {#tbl:robust}
 
-![Mean AUC gap of each model and estimator in the main design (coloured dot) and under each check (black symbol). Left: the fitted-LR truth, all conditions. Right: the three variants of the rule and the main design, both on the same 24 conditions and seeds 0 to 39. The signs agree except for naive CV: XGBoost is near zero or positive, and LR turns slightly positive with the reversed weights.](figures/fig_robust.pdf){#fig:robust}
+![Mean AUC gap of each model and estimator in the main design (coloured dot) and under one check per panel (black square). The first panel uses the fitted-LR truth on all conditions; the other four use the same 24 conditions and seeds 0 to 39 as the main design. The dot and the square of a row are shifted up and down only to keep them apart. The signs agree except for naive CV: XGBoost is near zero or positive, and LR turns slightly positive with the reversed weights.](figures/fig_robust.pdf){#fig:robust}
 
 *Alternative weights.* We changed the weights of the rule in three ways and repeated 24 conditions. Each variant is compared with the main design on the same 24 conditions (\tref{tbl:variants}, \fref{fig:robust}). The findings held. Differences smaller than about 0.005 should not be interpreted, because this subset is small.
 

@@ -5,13 +5,13 @@ running-title: 'When Do Common Evaluations Deceive?'
 running-right: 'STAT499 research project · December 2026 – draft'
 author-block: 'Petr Datsenko\textsuperscript{1}'
 affiliation-block: '\textsuperscript{1}Middle East Technical University'
-keywords: ['performance estimation', 'cross-validation', 'nested cross-validation', 'hold-out', 'imbalanced classification', 'simulation study']
+keywords: ['performance estimation', 'cross-validation', 'nested cross-validation', 'imbalanced classification', 'simulation study']
 abstract: |
-  A model's observed performance is only an estimate from limited data. We ask how far it is from the true performance (the performance on new data) for logistic regression (LR), XGBoost and TabPFN (a pretrained model that needs no tuning). We simulate churn labels for real customers, so the true performance is known exactly. Over 108 conditions, with samples of 200 to 1000 customers, we compare three estimators: naive cross-validation (CV), which tunes and scores on the same folds; nested CV, which repeats the tuning inside each training part; and a 70/30 hold-out.
+  A model's observed performance is only an estimate. We ask how far it is from the true performance (on new data) for logistic regression (LR), XGBoost and TabPFN (a pretrained model that needs no tuning). We simulate churn labels for real customers, so the true performance is known exactly. Over 108 conditions with 200 to 1000 customers per sample, we compare three estimators: naive cross-validation (CV), which tunes and scores on the same folds; nested CV, which repeats the tuning inside each training part; and a 70/30 hold-out.
 
-  Three findings stand out. First, the average error is small: observed AUC was 0.003 to 0.026 below the true AUC, although naive CV scored 0.017 to 0.018 higher than nested CV for the tuned models. Second, a single estimate is often far off: at a sample size of 200, the share of estimates wrong by more than 0.05 AUC was 36% to 56%. Third, nested CV picked the wrong best model least often (25% of replications, against 39% for naive CV and 36% for the hold-out). For PR-AUC the error can go the other way: with 5% positives, the hold-out overstated it by 0.03 to 0.10.
+  First, the average error is small: observed AUC was 0.003 to 0.026 below the true AUC, although naive CV scored 0.017 to 0.018 higher than nested CV for the tuned models. Second, a single estimate is often far off: with 200 customers, 36% to 56% of the estimates were wrong by more than 0.05 AUC. Third, nested CV picked the wrong best model least often (25%, against 39% for naive CV and 36% for the hold-out). With 5% positives, the hold-out overstated PR-AUC by 0.03 to 0.10.
 
-  These patterns reappeared on two real datasets, but the average errors did not all have the same sign. The results rest on simulated rules and a limited real-data check.
+  These patterns reappeared on two real datasets, with some sign differences. The results rest on simulated rules and a limited real-data check.
 ---
 
 # Introduction {#sec:intro}
@@ -31,6 +31,22 @@ We study this in a semi-synthetic simulation. The covariates are the 7043 real c
 - **RQ3** How do the gaps differ between metrics, in particular ROC-AUC, PR-AUC and the probability metrics under imbalance?
 - **RQ4** How far is a single estimate typically from the truth, and how often does an estimator pick the wrong model?
 - **RQ5** Do the main patterns appear on real data, where the truth is replaced by the score on a large reference set?
+
+## Hypotheses {#sec:hyp}
+
+The literature suggests the following expectations, one for each research question. The study is descriptive: it reports the size and direction of each effect and does not test the hypotheses with significance tests (\sref{sec:analysis}).
+
+- **H1** Naive CV is optimistic for the tuned models, so its gap is positive. The hold-out is pessimistic, because it trains on only 70% of the sample. Gaps are larger with smaller samples, more irrelevant columns and fewer positives.
+- **H2** The tuning effect is positive for LR and XGBoost, larger for XGBoost because it has more settings to tune, and zero for TabPFN.
+- **H3** PR-AUC and the threshold-based metrics are biased more and vary more than ROC-AUC when positives are rare.
+- **H4** At small sample sizes a single estimate is often far from the truth, the hold-out varies the most, and nested CV picks the wrong model least often.
+- **H5** The same patterns appear on real data, in the same direction.
+
+## Scope {#sec:scope}
+
+The study covers binary classification with three models (LR, XGBoost, TabPFN), three estimators (naive CV, nested CV, hold-out) and six metrics. The sample sizes are 200, 500 and 1000 customers, the positive rates 50%, 25% and 5%, and all simulated customers come from one dataset (Telco churn). The real-data check adds the Taiwan credit default data. It does not cover other kinds of data, other tuning or splitting schemes (for example repeated CV), regression or more than two classes, and sample sizes beyond 1000.
+
+## Contributions and outline
 
 We make the following contributions:
 
@@ -395,7 +411,7 @@ A regression of the PR-AUC gap on the same factors (\sref{sec:analysis}) confirm
 
 : Main findings under the main design and under the alternative truth (a logistic regression fitted to the churn labels). Both designs fix the number of positives at 10 for $n=200$ at a 5% rate. {#tbl:robust}
 
-![Mean AUC gap of each model and estimator in the main design (coloured dot) and under each check (black symbol). Left: the fitted-LR truth, all conditions. Right: the three variants of the rule and the main design, both on the same 24 conditions and seeds 0 to 39. The signs agree except for naive CV: XGBoost is near zero or positive, and LR turns slightly positive with the reversed weights.](figures/fig_robust.pdf){#fig:robust}
+![Mean AUC gap of each model and estimator in the main design (coloured dot) and under one check per panel (black square). The first panel uses the fitted-LR truth on all conditions; the other four use the same 24 conditions and seeds 0 to 39 as the main design. The dot and the square of a row are shifted up and down only to keep them apart. The signs agree except for naive CV: XGBoost is near zero or positive, and LR turns slightly positive with the reversed weights.](figures/fig_robust.pdf){#fig:robust}
 
 *Alternative weights.* We changed the weights of the rule in three ways and repeated 24 conditions. Each variant is compared with the main design on the same 24 conditions (\tref{tbl:variants}, \fref{fig:robust}). The findings held. Differences smaller than about 0.005 should not be interpreted, because this subset is small.
 
@@ -498,6 +514,18 @@ Two things differ. The mean AUC gaps are not mostly negative on credit: naive CV
 We measured how far common estimates of classifier performance are from the exact truth, for logistic regression, XGBoost and TabPFN, in a simulation with real covariates and known churn probabilities. Whether a reported result can be trusted depends on what is meant: on average the estimates are close to the truth, with mean AUC gaps of 0.003 to 0.026, but a single estimate is often far from it. At $n=200$, the share of AUC estimates that were off by more than 0.05 was 36% for naive cross-validation, 40% for nested cross-validation and 56% for the hold-out. At $n=1000$ the share is still 5% to 14%.
 
 Naive cross-validation, which tunes on the scoring folds, scored 0.017 to 0.018 AUC higher than nested cross-validation for LR and XGBoost; for the untuned TabPFN the two give the same value. This favors tuned models in comparisons, and naive cross-validation named the wrong best model in 39% of the replications, the hold-out in 36% and nested cross-validation in 25%. Scoring the models actually trained showed that training on less data lowers the true AUC by 0.005 to 0.016. For LR and XGBoost, this loss is about as large as the whole gap of the hold-out, or larger, but only a quarter to a half of the gap of nested CV, and the hold-out shows no detectable estimator bias. PR-AUC was overstated under imbalance, mostly by the hold-out and at small samples. The main conclusions held under alternative weightings of the rule and under a truth based on a fitted logistic regression. On two real datasets the tuning effect, the large spread of single estimates and the advantage of nested CV in model choice reappeared, whereas the values of the mean gaps did not carry over.
+
+\tref{tbl:hyp} compares the hypotheses of \sref{sec:hyp} with the results. One was supported and four only partly. The main reasons are that naive CV was not optimistic on average and that the tuning effect was not larger for XGBoost than for LR.
+
+| | Result | Supported? |
+|----|----------------------------------|----------|
+| H1 | Naive CV was not optimistic on average: its mean gap was $-0.0033$ to $-0.0166$, and all nine mean gaps were negative. The hold-out was pessimistic ($-0.0105$ to $-0.0164$). Gaps were larger with smaller samples, more irrelevant columns and rarer positives, but the effect of sample size was not clear for naive CV. | Partly |
+| H2 | The tuning effect was positive for LR ($+0.018$) and XGBoost ($+0.017$) and zero for TabPFN. It was not larger for XGBoost. | Partly |
+| H3 | The hold-out overstated PR-AUC, by $+0.100$ at $n=200$ and a 5% positive rate, and ROC-AUC showed no such bias. The gaps of F1 and accuracy were small (below 0.015). The spread of PR-AUC was not compared with that of ROC-AUC. | Partly |
+| H4 | At $n=200$, 36% (naive CV), 40% (nested CV) and 56% (hold-out) of the estimates were off by more than 0.05. The standard deviation of the gap was 0.10 for the hold-out and 0.07 for CV. Nested CV picked the wrong best model least often (25%, against 39% and 36%). | Yes |
+| H5 | The tuning effect, the large spread of single estimates and the advantage of nested CV in model choice reappeared. The mean gaps did not: naive CV was optimistic for LR and XGBoost on the credit data. | Partly |
+
+: The hypotheses of \sref{sec:hyp} and what the results show. {#tbl:hyp}
 
 The study has clear limits: simulated rules, covariates from one dataset, sample sizes up to 1000, and a real-data check on two datasets with one reference split each. The next steps are to run the split of the gap for TabPFN on all seeds, to add more real datasets and reference splits, and to extend the range of rules and sample sizes.
 

@@ -272,30 +272,43 @@ def prauc_gap(w, path):
 
 
 def robustness(path):
-    """Mean AUC gap of the eight model-estimator cells: main design against each check, always on matching conditions."""
+    """Mean AUC gap of the eight model-estimator cells: main design (coloured dot) against one check per panel, always on matching conditions."""
     from scripts.analyze import load as aload
-    from scripts.sensitivity import VARIANTS, load as sload
+    from scripts.sensitivity import load as sload
     cells = [(m, e) for m in MODELS for e in EST if not (m == "TabPFN" and e == "nested_cv")]
-    panels = [("other truth\n(all conditions)", aload("current")[1], {"fitted-LR truth": (aload("v2")[1], "x")}),
-              ("other weights\n(same 24 conditions)", sload("base"), {v: (sload(v), mk) for v, mk in zip(VARIANTS, ["+", "1", "|"])})]
-    fig, axes = plt.subplots(1, 2, figsize=(F.width, F.heights["spread"] + 0.7), sharey=True, sharex=True)
-    handles = {}
-    for ax, (title, main, checks) in zip(axes, panels):
+    main_all, main24 = aload("current")[1], sload("base")
+    panels = [("fitted-LR truth\n(all conditions)", main_all, aload("v2")[1]), ("equal weights\n(24 conditions)", main24, sload("equal")),
+              ("reversed weights\n(24 conditions)", main24, sload("reversed")), ("sparse weights\n(24 conditions)", main24, sload("sparse")),
+              ("weak signal, AUC 0.75\n(24 conditions)", main24, sload("weak"))]
+    fig, axes = plt.subplots(3, 2, figsize=(F.width, 5.9), sharex=True, sharey=True)
+    short = {"LR": "LR", "XGB": "XGB", "TabPFN": "TabPFN"}
+    names = [f"{short[m]} {'CV' if m == 'TabPFN' and e == 'naive_cv' else LABEL[e]}" for m, e in cells]
+    for ax, (title, main, check) in zip(axes.flat, panels):
+        for y in range(0, len(cells), 2):
+            ax.axhspan(y - 0.5, y + 0.5, color="0.95", zorder=0)
         for y, (m, e) in enumerate(cells):
-            a = main[(main.metric == "auc") & (main.model == m)]
-            ax.scatter(a[e + "_gap"].mean(), y, color=COLOR[e], s=28, zorder=2)
-        for name, (w, mk) in checks.items():
-            a = w[w.metric == "auc"]
-            handles[name] = ax.scatter([a[a.model == m][e + "_gap"].mean() for m, e in cells], range(len(cells)), color="black", marker=mk, s=26, lw=0.8, zorder=3)
-        ax.axvline(0, color="0.4", lw=0.5)
+            a, b = (d[(d.metric == "auc") & (d.model == m)][e + "_gap"].mean() for d in (main, check))
+            ax.scatter(a, y - 0.15, color=COLOR[e], s=30, zorder=3)
+            ax.scatter(b, y + 0.15, color="black", marker="s", s=24, zorder=3)
+        ax.axvline(0, color="0.4", lw=0.6)
         ax.set_title(title, fontsize=F.title_size - 1)
+    for ax in axes.flat:
+        ax.tick_params(labelbottom=True)
+        ax.set_xlim(-0.034, 0.013)
+        ax.set_xticks([-0.03, -0.02, -0.01, 0.0, 0.01], ["$-$0.03", "$-$0.02", "$-$0.01", "0", "0.01"])
+    for ax in (axes[1, 0], axes[1, 1], axes[2, 0]):
         ax.set_xlabel("observed $-$ true AUC")
-    names = [f"{NAME[m]}, {'CV' if m == 'TabPFN' and e == 'naive_cv' else LABEL[e]}" for m, e in cells]
-    axes[0].set_yticks(range(len(cells)), names)
-    axes[0].invert_yaxis()
-    dot = plt.Line2D([], [], color="0.55", marker="o", lw=0)
-    fig.legend([dot, *handles.values()], ["main design (coloured dot)", *handles], loc="lower center", ncol=2, frameon=False, handletextpad=0.3)
-    fig.tight_layout(rect=(0, 0.14, 1, 1), w_pad=0.6)
+    axes[0, 0].set_yticks(range(len(cells)), names)
+    axes[0, 0].set_ylim(len(cells) - 0.5, -0.5)
+    for ax in axes[:, 1]:
+        ax.tick_params(labelleft=False)
+    for ax in axes[:, 0]:
+        ax.set_yticks(range(len(cells)), names)
+    leg = axes[2, 1]
+    leg.axis("off")
+    hs = [plt.Line2D([], [], color=COLOR[e], marker="o", lw=0) for e in EST] + [plt.Line2D([], [], color="black", marker="s", lw=0)]
+    leg.legend(hs, [f"main design, {LABEL[e]}" for e in EST] + ["the same under the check"], loc="center", frameon=False, handletextpad=0.3, fontsize=F.font_size - 1.5)
+    fig.tight_layout(w_pad=0.4, h_pad=0.6)
     fig.savefig(path)
     plt.close(fig)
 
