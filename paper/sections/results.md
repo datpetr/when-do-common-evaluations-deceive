@@ -221,33 +221,35 @@ A regression of the PR-AUC gap on the same factors (\sref{sec:analysis}) confirm
 
 *Alternative weights.* We changed the weights of the rule in three ways and repeated 24 conditions. Each variant is compared with the main design on the same 24 conditions (\tref{tbl:variants}, \fref{fig:robust}). The findings held. Differences smaller than about 0.005 should not be interpreted, because this subset is small.
 
-\tref{tbl:variants} gives the three variants one by one, and \tref{tbl:robust-summary} summarizes which findings held under each check.
+*Weaker signal.* We lowered the best possible AUC from 0.85 to 0.75 and repeated the same 24 conditions. The mean true AUC falls to 0.70 for LR, 0.67 for XGBoost and 0.71 for TabPFN (0.80, 0.79 and 0.82 in the main design). The findings held. The mean gaps hardly change, but a single estimate becomes less reliable. At $n=200$, the share of estimates off by more than 0.05 rises from 44% to 54% for naive CV, from 47% to 55% for nested CV and from 62% to 67% for the hold-out; at $n=1000$ it rises from 6%, 9% and 17% to 12%, 16% and 27%. Model choice is also harder: nested CV picks the wrong best model in 44% of the replications instead of 35%, and TabPFN is truly best in 74% instead of 83%. Naive CV for XGBoost turns positive ($+0.009$), in line with the unstable sign of naive CV noted above.
 
-| Finding | Main | Equal | Reversed | Sparse |
-|----------------------------|------|------|------|------|
-| TabPFN is truly best (%) | 83.4 | 82.6 | 82.8 | 85.8 |
-| Tuning effect, AUC, LR | $+0.026$ | $+0.025$ | $+0.026$ | $+0.026$ |
-| Tuning effect, AUC, XGBoost | $+0.021$ | $+0.020$ | $+0.021$ | $+0.020$ |
-| Wrong best model, naive CV (%) | 50.0 | 49.6 | 51.9 | 47.8 |
-| Wrong best model, nested CV (%) | 35.1 | 35.0 | 37.2 | 31.3 |
-| Wrong best model, hold-out (%) | 43.9 | 42.7 | 43.6 | 40.8 |
-| Hold-out PR-AUC gap, 5% rate | $+0.064$ | $+0.070$ | $+0.063$ | $+0.063$ |
-| Off by $>0.05$, $n=200$, naive CV (%) | 44.1 | 40.8 | 41.0 | 40.6 |
-| Off by $>0.05$, $n=200$, nested CV (%) | 46.7 | 45.5 | 42.6 | 43.3 |
-| Off by $>0.05$, $n=200$, hold-out (%) | 61.9 | 59.7 | 58.1 | 62.3 |
+\tref{tbl:variants} gives the three weight variants and the weaker signal one by one, and \tref{tbl:robust-summary} summarizes which findings held under each check.
 
-: The three weight variants against the main design, on the same 24 conditions and seeds 0 to 39 (960 replications per model and column). {#tbl:variants}
+| Finding | Main | Equal | Reversed | Sparse | Weak |
+|----------------------|----------|----------|----------|----------|----------|
+| TabPFN is truly best (%) | 83.4 | 82.6 | 82.8 | 85.8 | 73.6 |
+| Tuning effect, AUC, LR | $+0.026$ | $+0.025$ | $+0.026$ | $+0.026$ | $+0.022$ |
+| Tuning effect, AUC, XGBoost | $+0.021$ | $+0.020$ | $+0.021$ | $+0.020$ | $+0.027$ |
+| Wrong best model, naive CV (%) | 50.0 | 49.6 | 51.9 | 47.8 | 52.1 |
+| Wrong best model, nested CV (%) | 35.1 | 35.0 | 37.2 | 31.3 | 43.5 |
+| Wrong best model, hold-out (%) | 43.9 | 42.7 | 43.6 | 40.8 | 48.0 |
+| Hold-out PR-AUC gap, 5% rate | $+0.064$ | $+0.070$ | $+0.063$ | $+0.063$ | $+0.063$ |
+| Off by $>0.05$, $n=200$, naive CV (%) | 44.1 | 40.8 | 41.0 | 40.6 | 53.7 |
+| Off by $>0.05$, $n=200$, nested CV (%) | 46.7 | 45.5 | 42.6 | 43.3 | 54.7 |
+| Off by $>0.05$, $n=200$, hold-out (%) | 61.9 | 59.7 | 58.1 | 62.3 | 67.3 |
 
-| Finding | Weights | Fitted truth | Real data |
-|----------------------------|-------------|-------------|-------------|
-| Tuning effect positive | held | held | held |
-| Nested CV wrong least often | held | held | held |
-| Hold-out PR-AUC optimistic | held | held | held |
-| Mean AUC gaps negative | held | held | Telco only |
-| Hold-out beats naive CV | held | reversed | mixed |
-| Often off by $>0.05$ | held | held | held |
+: The three weight variants and the weaker signal (best possible AUC 0.75) against the main design, on the same 24 conditions and seeds 0 to 39 (960 replications per model and column). {#tbl:variants .tight}
 
-: Which findings held under the three checks: other rule weights, the fitted-LR truth and real data. {#tbl:robust-summary}
+| Finding | Weights | Weak signal | Fitted truth | Real data |
+|----------------------|-----------|-----------|-----------|-----------|
+| Tuning effect positive | held | held | held | held |
+| Nested CV wrong least often | held | held | held | held |
+| Hold-out PR-AUC optimistic | held | held | held | held |
+| Mean AUC gaps negative | held | held | held | Telco only |
+| Hold-out beats naive CV | held | held | reversed | mixed |
+| Often off by $>0.05$ | held | held | held | held |
+
+: Which findings held under the four checks: other rule weights, a weaker signal, the fitted-LR truth and real data. {#tbl:robust-summary .tight}
 
 | Finding | Simulation | Credit | Telco |
 |---|---|---|---|
