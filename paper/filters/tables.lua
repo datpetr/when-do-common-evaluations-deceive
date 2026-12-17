@@ -59,7 +59,8 @@ function Table(tbl)
 
   local out = {}
   local env = wide and 'table*' or 'table'
-  table.insert(out, '\\begin{' .. env .. '}' .. '[tp]')
+  local place = tbl.attr.classes:includes('here') and '[!htbp]' or '[tp]'  -- {.here}: appendix tables stay where they are written
+  table.insert(out, '\\begin{' .. env .. '}' .. place)
   local size = tbl.attr.classes:includes('tight') and '\\scriptsize\\setlength{\\tabcolsep}{2pt}' or '\\footnotesize\\setlength{\\tabcolsep}{3pt}'
   table.insert(out, '\\centering' .. size)
   local caption = render(tbl.caption.long)

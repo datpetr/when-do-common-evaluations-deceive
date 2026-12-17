@@ -21,3 +21,4 @@ Order of the paper. Each bullet is a file under `paper/`; `manage.py paper` join
 - sections/validity.md
 - sections/conclusion.md
 - sections/references.md
+- sections/appendix.md
