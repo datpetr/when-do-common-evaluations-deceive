@@ -1167,7 +1167,7 @@ gaps are positive for all estimators and largest for the hold-out.
 
 \subsection{Robustness}\label{sec:robust}
 
-\emph{Alternative truth.} We replaced the hand-written rule with a
+\textbf{Alternative truth.} We replaced the hand-written rule with a
 logistic regression fitted to the churn labels. The main findings held.
 The nine mean AUC gaps range from \(-0.002\) to \(-0.026\) (main design
 \(-0.003\) to \(-0.026\)), the tuning effect is \(+0.018\) for LR and
@@ -1180,23 +1180,24 @@ logistic regression. One thing changed: naive CV and the hold-out swap
 places in model choice, so these two should not be ranked against each
 other. Both remain clearly worse than nested CV.
 
-\emph{Alternative weights.} We changed the weights of the rule in three
-ways and repeated 24 conditions. Each variant is compared with the main
-design on the same 24 conditions (\tref{tbl:variants}). The findings
-held: across the three variants, TabPFN is truly best in 83\% to 86\% of
-the replications, the tuning effect is \(+0.025\) to \(+0.026\) for LR
-and \(+0.020\) to \(+0.021\) for XGBoost, and nested CV picks the wrong
-best model in 31\% to 37\% of them (35\% in the main design). At
-\(n=200\) the share of estimates off by more than 0.05 is 41\% for naive
-CV, 43\% to 46\% for nested CV and 58\% to 62\% for the hold-out (44\%,
-47\% and 62\% in the main design). Differences smaller than about 0.005
-should not be interpreted, because this subset is small.
+\textbf{Alternative weights.} We changed the weights of the rule in
+three ways and repeated 24 conditions. Each variant is compared with the
+main design on the same 24 conditions (\tref{tbl:variants}). The
+findings held: across the three variants, TabPFN is truly best in 83\%
+to 86\% of the replications, the tuning effect is \(+0.025\) to
+\(+0.026\) for LR and \(+0.020\) to \(+0.021\) for XGBoost, and nested
+CV picks the wrong best model in 31\% to 37\% of them (35\% in the main
+design). At \(n=200\) the share of estimates off by more than 0.05 is
+41\% for naive CV, 43\% to 46\% for nested CV and 58\% to 62\% for the
+hold-out (44\%, 47\% and 62\% in the main design). Differences smaller
+than about 0.005 should not be interpreted, because this subset is
+small.
 
-\emph{Weaker signal.} We lowered the best possible AUC from 0.85 to 0.75
-and repeated the same 24 conditions. The mean true AUC falls to 0.70 for
-LR, 0.67 for XGBoost and 0.71 for TabPFN (0.80, 0.79 and 0.82 in the
-main design). The findings held. The mean gaps hardly change, but a
-single estimate becomes less reliable. At \(n=200\), the share of
+\textbf{Weaker signal.} We lowered the best possible AUC from 0.85 to
+0.75 and repeated the same 24 conditions. The mean true AUC falls to
+0.70 for LR, 0.67 for XGBoost and 0.71 for TabPFN (0.80, 0.79 and 0.82
+in the main design). The findings held. The mean gaps hardly change, but
+a single estimate becomes less reliable. At \(n=200\), the share of
 estimates off by more than 0.05 rises from 44\% to 54\% for naive CV,
 from 47\% to 55\% for nested CV and from 62\% to 67\% for the hold-out;
 at \(n=1000\) it rises from 6\%, 9\% and 17\% to 12\%, 16\% and 27\%.
