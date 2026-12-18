@@ -991,12 +991,12 @@ drawn.}\label{fig:tuning}
 truth}\label{sec:spread}
 
 The average gap is small, but a single estimate can be far off
-(\tref{tbl:spread}, \fref{fig:spread}, \fref{fig:misses}). At \(n=200\),
-the standard deviation of the AUC gap is about 0.07 for naive and nested
-CV and 0.10 for the hold-out. This is much larger than the mean gap. The
-share of estimates that are off by more than 0.05 is 36\% for naive CV,
-40\% for nested CV and 56\% for the hold-out. More data helps: at
-\(n=1000\) these shares are 5\%, 7\% and 14\%.
+(\tref{tbl:spread}, \fref{fig:spread}). At \(n=200\), the standard
+deviation of the AUC gap is about 0.07 for naive and nested CV and 0.10
+for the hold-out. This is much larger than the mean gap. The share of
+estimates that are off by more than 0.05 is 36\% for naive CV, 40\% for
+nested CV and 56\% for the hold-out. More data helps: at \(n=1000\)
+these shares are 5\%, 7\% and 14\%.
 
 This spread is mostly random variation between replications, not a
 difference between conditions. The spread within one condition is
@@ -1004,17 +1004,6 @@ already 80\% to 85\% of the total spread. The hold-out varies the most,
 1.4 to 1.7 times as much as naive CV. Rare positives make every
 estimator much less precise: at a 5\% rate and \(n=200\), 62\% to 75\%
 of the estimates are off by more than 0.05 (RQ4).
-
-\begin{figure}
-\centering
-\pandocbounded{\includegraphics[keepaspectratio,alt={Share of AUC
-estimates that are off by more than 0.05, by sample size and positive
-rate (over all models, irrelevant columns and
-rules).}]{figures/fig_misses.pdf}}
-\caption{Share of AUC estimates that are off by more than 0.05, by
-sample size and positive rate (over all models, irrelevant columns and
-rules).}\label{fig:misses}
-\end{figure}
 
 \begin{table}[tp]
 \centering\footnotesize\setlength{\tabcolsep}{3pt}
@@ -1286,16 +1275,6 @@ effect is positive for LR and XGBoost at every sample size and shrinks
 with \(n\) (credit \(+0.019\) and \(+0.024\) at \(n=200\), \(+0.004\)
 and \(+0.006\) at \(n=1000\); \fref{fig:real-tuning}).
 
-\begin{figure}
-\centering
-\pandocbounded{\includegraphics[keepaspectratio,alt={Tuning effect
-(naive minus nested AUC) of LR and XGBoost by sample size, in the
-simulation and on the two real datasets.}]{figures/fig_real_tuning.pdf}}
-\caption{Tuning effect (naive minus nested AUC) of LR and XGBoost by
-sample size, in the simulation and on the two real
-datasets.}\label{fig:real-tuning}
-\end{figure}
-
 A single estimate at \(n=200\) is far from the reference: the standard
 deviation of the AUC gap is 0.06 for CV and 0.09 for the hold-out on
 credit, and 39\% to 53\% of the estimates miss by more than 0.05
@@ -1318,17 +1297,6 @@ Nested CV also picks the wrong model least often (32\% on credit and
 with the sample size (credit \(+0.038\) at \(n=200\), \(+0.023\) at
 \(n=500\), \(+0.011\) at \(n=1000\); Telco \(+0.024\), \(+0.015\),
 \(+0.004\)).
-
-\begin{figure}
-\centering
-\pandocbounded{\includegraphics[keepaspectratio,alt={Share of
-replications in which the observed best of the three models is not the
-best by the truth or the reference score, over all sample
-sizes.}]{figures/fig_real_choice.pdf}}
-\caption{Share of replications in which the observed best of the three
-models is not the best by the truth or the reference score, over all
-sample sizes.}\label{fig:real-choice}
-\end{figure}
 
 Two things differ. The mean AUC gaps are not mostly negative on credit:
 naive CV is optimistic for LR (\(+0.011\)) and XGBoost (\(+0.008\)), and
@@ -1701,14 +1669,19 @@ predictive accuracy of probability of default of credit card clients.
 \onecolumn
 \setlength{\intextsep}{4pt}\setlength{\floatsep}{4pt}\setlength{\textfloatsep}{4pt}
 \renewcommand{\thetable}{A\arabic{table}}
+\renewcommand{\thefigure}{A\arabic{figure}}
+\setcounter{figure}{0}
+\makeatletter\def\fps@figure{!htbp}\makeatother
 \setcounter{table}{0}
 
-\section*{Appendix: supplementary
-tables}\label{appendix-supplementary-tables}
-\addcontentsline{toc}{section}{Appendix: supplementary tables}
+\section*{Appendix: supplementary tables and
+figures}\label{appendix-supplementary-tables-and-figures}
+\addcontentsline{toc}{section}{Appendix: supplementary tables and
+figures}
 
-This appendix gives the detailed tables behind the results in the main
-text. Its tables are numbered A1 to A4.
+This appendix gives the detailed tables and two figures behind the
+results in the main text. Its tables and figures are numbered A1 to A4
+and A1 to A2.
 
 \subsection*{A.1 Regression of the gap on the
 factors}\label{a.1-regression-of-the-gap-on-the-factors}
@@ -1820,5 +1793,43 @@ Off by \(>0.05\), \(n=200\), hold-out (\%) & 61.9 & 59.7 & 58.1 & 62.3 & 67.3 \\
 \bottomrule
 \end{tabular}
 \end{table}
+
+\subsection*{A.5 Real data: tuning
+effect}\label{a.5-real-data-tuning-effect}
+\addcontentsline{toc}{subsection}{A.5 Real data: tuning effect}
+
+\fref{fig:real-tuning} compares the tuning effect (naive CV minus nested
+CV) of LR and XGBoost in the simulation and on the two real datasets
+(\sref{sec:real}).
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={Tuning effect
+(naive minus nested AUC) of LR and XGBoost by sample size, in the
+simulation and on the two real datasets.}]{figures/fig_real_tuning.pdf}}
+\caption{Tuning effect (naive minus nested AUC) of LR and XGBoost by
+sample size, in the simulation and on the two real
+datasets.}\label{fig:real-tuning}
+\end{figure}
+
+\subsection*{A.6 Real data: choice of the wrong
+model}\label{a.6-real-data-choice-of-the-wrong-model}
+\addcontentsline{toc}{subsection}{A.6 Real data: choice of the wrong
+model}
+
+\fref{fig:real-choice} compares how often each estimator picks the wrong
+best model in the simulation and on the two real datasets
+(\sref{sec:real}).
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={Share of
+replications in which the observed best of the three models is not the
+best by the truth or the reference score, over all sample
+sizes.}]{figures/fig_real_choice.pdf}}
+\caption{Share of replications in which the observed best of the three
+models is not the best by the truth or the reference score, over all
+sample sizes.}\label{fig:real-choice}
+\end{figure}
 
 \end{document}

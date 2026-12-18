@@ -3,12 +3,15 @@
 \onecolumn
 \setlength{\intextsep}{4pt}\setlength{\floatsep}{4pt}\setlength{\textfloatsep}{4pt}
 \renewcommand{\thetable}{A\arabic{table}}
+\renewcommand{\thefigure}{A\arabic{figure}}
+\setcounter{figure}{0}
+\makeatletter\def\fps@figure{!htbp}\makeatother
 \setcounter{table}{0}
 ```
 
-# Appendix: supplementary tables {-}
+# Appendix: supplementary tables and figures {-}
 
-This appendix gives the detailed tables behind the results in the main text. Its tables are numbered A1 to A4.
+This appendix gives the detailed tables and two figures behind the results in the main text. Its tables and figures are numbered A1 to A4 and A1 to A2.
 
 ## A.1 Regression of the gap on the factors {-}
 
@@ -75,3 +78,15 @@ This appendix gives the detailed tables behind the results in the main text. Its
 | Off by $>0.05$, $n=200$, hold-out (%) | 61.9 | 59.7 | 58.1 | 62.3 | 67.3 |
 
 : The three weight variants and the weaker signal (best possible AUC 0.75) against the main design, on the same 24 conditions and seeds 0 to 39 (960 replications per model and column). {#tbl:variants .tight .here}
+
+## A.5 Real data: tuning effect {-}
+
+\fref{fig:real-tuning} compares the tuning effect (naive CV minus nested CV) of LR and XGBoost in the simulation and on the two real datasets (\sref{sec:real}).
+
+![Tuning effect (naive minus nested AUC) of LR and XGBoost by sample size, in the simulation and on the two real datasets.](figures/fig_real_tuning.pdf){#fig:real-tuning}
+
+## A.6 Real data: choice of the wrong model {-}
+
+\fref{fig:real-choice} compares how often each estimator picks the wrong best model in the simulation and on the two real datasets (\sref{sec:real}).
+
+![Share of replications in which the observed best of the three models is not the best by the truth or the reference score, over all sample sizes.](figures/fig_real_choice.pdf){#fig:real-choice}
