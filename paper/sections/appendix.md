@@ -1,12 +1,18 @@
 ```{=latex}
 \clearpage
+\onecolumn
+\setlength{\intextsep}{4pt}\setlength{\floatsep}{4pt}\setlength{\textfloatsep}{4pt}
 \renewcommand{\thetable}{A\arabic{table}}
 \setcounter{table}{0}
 ```
 
 # Appendix: supplementary tables {-}
 
-These tables give the detailed numbers behind the results in the main text. They are numbered A1 to A4.
+This appendix gives the detailed tables behind the results in the main text. Its tables are numbered A1 to A4.
+
+## A.1 Regression of the gap on the factors {-}
+
+\tref{tbl:reg} gives the coefficients behind the effects of the sample size, the irrelevant columns, the positive rate and the rule on the AUC gap (\sref{sec:gap}).
 
 | Term | Naive CV | Nested CV | Hold-out |
 |-------------|-----------|-----------|-----------|
@@ -19,7 +25,11 @@ These tables give the detailed numbers behind the results in the main text. They
 | Irrelevant columns / 100 | $-0.0019$ (0.0005) | $-0.0018$ (0.0005) | $-0.0048$ (0.0008) |
 | $\log(\mathrm{rate}/0.25)$ | $+0.0034$ (0.0011) | $+0.0111$ (0.0011) | $+0.0044$ (0.0016) |
 
-: Regression of the AUC gap on the factors (OLS, standard errors clustered by seed in parentheses). The intercept is the gap of LR under the additive rule at $n=500$, a 25% rate and no irrelevant columns; where the gap is negative, a positive coefficient means less pessimism. {#tbl:reg .here}
+: Regression of the AUC gap on the factors (OLS, standard errors clustered by seed in parentheses). The intercept is the gap of LR under the additive rule at $n=500$, a 25% rate and no irrelevant columns; where the gap is negative, a positive coefficient means less pessimism. {#tbl:reg .tight .here}
+
+## A.2 Paired differences between the estimators {-}
+
+\tref{tbl:paired} gives the differences between the estimators on the same samples, including the tuning effect (\sref{sec:gap}).
 
 | Difference | LR | XGBoost | TabPFN |
 |---|---|---|---|
@@ -28,6 +38,10 @@ These tables give the detailed numbers behind the results in the main text. They
 | Hold-out $-$ nested CV | $+0.0133$ (0.0011) | $+0.0041$ (0.0011) | $+0.0061$ (0.0012) |
 
 : Paired differences between the estimators in the AUC gap, per replication (mean, standard error clustered by seed in parentheses; 8640 replications per model). {#tbl:paired .tight .here}
+
+## A.3 Gap by sample size and positive rate {-}
+
+\tref{tbl:bycond} gives the mean AUC gap for every combination of sample size and positive rate (\sref{sec:gap}).
 
 | $n$, rate | LR naive | LR nested | LR hold-out | XGB naive | XGB nested | XGB hold-out | TabPFN CV | TabPFN hold-out |
 |---|---|---|---|---|---|---|---|---|
@@ -41,7 +55,11 @@ These tables give the detailed numbers behind the results in the main text. They
 | 1000, 25% | $-0.004$ | $-0.009$ | $-0.007$ | $-0.004$ | $-0.007$ | $-0.007$ | $-0.008$ | $-0.005$ |
 | 1000, 5% | $-0.008$ | $-0.022$ | $-0.012$ | $-0.007$ | $-0.026$ | $-0.019$ | $-0.015$ | $-0.008$ |
 
-: Mean AUC gap (observed minus true) by sample size and positive rate, for each model and estimator, averaged over the irrelevant columns and the three rules (960 replications per entry and model). For TabPFN, naive and nested CV coincide. {#tbl:bycond .wide}
+: Mean AUC gap (observed minus true) by sample size and positive rate, for each model and estimator, averaged over the irrelevant columns and the three rules (960 replications per entry and model). For TabPFN, naive and nested CV coincide. {#tbl:bycond .tight .here}
+
+## A.4 Weight variants and weaker signal {-}
+
+\tref{tbl:variants} compares the three weight variants and the weaker signal with the main design on the same 24 conditions (\sref{sec:robust}).
 
 | Finding | Main | Equal | Reversed | Sparse | Weak |
 |----------------------|----------|----------|----------|----------|----------|

@@ -1,6 +1,6 @@
 # Results {#sec:results}
 
-All three models completed 8640 replications over the 108 conditions, and the replications are the same for every model, so the models can be compared on identical data. Gaps are *observed minus true*, averaged with equal weight per replication (\sref{sec:analysis}). "Naive CV" is the cross-validation in which tuning and scoring share the same folds; for TabPFN, which is not tuned, it equals nested CV. The Appendix holds the detailed tables (A1 to A4).
+All three models completed 8640 replications over the 108 conditions, and the replications are the same for every model, so the models can be compared on identical data. Gaps are *observed minus true*, averaged with equal weight per replication (\sref{sec:analysis}). "Naive CV" is the cross-validation in which tuning and scoring share the same folds; for TabPFN, which is not tuned, it equals nested CV.
 
 ## True performance of the models {#sec:true-perf}
 
@@ -32,18 +32,18 @@ On average, all three models look slightly worse than they are. All nine mean ga
 
 ![Mean AUC gap (observed minus true) by sample size for each model and estimator, averaged over the other factors. TabPFN is not tuned, so its naive and nested CV coincide; the two are drawn side by side. Standard errors of the overall means are in \tref{tbl:gap}.](figures/fig_gap.pdf){#fig:gap}
 
-The gap shrinks as the sample grows and as positives become more common. For nested CV with LR, for example, it goes from $-0.039$ at $n=200$ to $-0.012$ at $n=1000$. The regression in \tref{tbl:reg} shows which factors matter:
+The gap shrinks as the sample grows and as positives become more common. For nested CV with LR, for example, it goes from $-0.039$ at $n=200$ to $-0.012$ at $n=1000$. A regression of the gap on the factors and the model (\sref{sec:analysis}, \tref{tbl:reg}) shows which factors matter:
 
 - **Irrelevant columns** make the gap more negative, about two and a half times as much for the hold-out.
 - **Rare positives** also make it more negative, most of all for nested CV.
 - **Sample size** reduces the gap clearly for nested CV, weakly for the hold-out and not clearly for naive CV. For naive CV, the tuning effect and the training-size effect (\sref{sec:decomp}) both shrink with $n$ and cancel each other.
 - **The shape of the rule** changes the gap by at most 0.002.
 
-All estimators score the same samples, so we can compare them in pairs (\tref{tbl:paired}). Naive CV gives higher values than nested CV for LR and XGBoost. The hold-out gives lower values than naive CV for these two models and higher values for TabPFN. It gives higher values than nested CV for all three.
+All estimators score the same samples, so we can compare them in pairs (\tref{tbl:paired}). Naive CV gives higher values than nested CV for LR ($+0.018$) and XGBoost ($+0.017$). The hold-out gives lower values than naive CV for these two models ($-0.005$ and $-0.013$) and higher values for TabPFN ($+0.006$). It gives higher values than nested CV for all three ($+0.013$, $+0.004$ and $+0.006$). The standard errors are about 0.001.
 
 The models can be compared in the same way. The true AUC of TabPFN is about 0.03 higher than that of LR and of XGBoost. XGBoost is higher than LR by only 0.0014 (standard error 0.0008), which is not clearly different from zero.
 
-\tref{tbl:bycond} shows the gap for each sample size and positive rate. The pessimism is strongest with little data and rare positives. For LR with nested CV it is $-0.063$ at $n=200$ and a 5% rate, against $-0.005$ at $n=1000$ and a 50% rate. Only one entry is clearly optimistic: XGBoost with naive CV at $n=200$ and a 5% rate ($+0.014$). There the tuning effect is larger than the pessimism of the estimator. Standard errors of an entry range from 0.0014 to 0.0084.
+The gap depends on the sample size and the positive rate (\tref{tbl:bycond}). The pessimism is strongest with little data and rare positives. For LR with nested CV it is $-0.063$ at $n=200$ and a 5% rate, against $-0.005$ at $n=1000$ and a 50% rate. Only one combination of sample size and rate is clearly optimistic: XGBoost with naive CV at $n=200$ and a 5% rate ($+0.014$). There the tuning effect is larger than the pessimism of the estimator.
 
 ## Training size and the effect of tuning {#sec:decomp}
 
@@ -80,7 +80,7 @@ For TabPFN, with only three seeds, neither bias is clearly different from zero: 
 
 ![The total AUC gap (left) is the sum of the training-size effect (middle) and the estimator bias (right), shown by sample size and estimator (LR and XGBoost, all 108 conditions, seeds 0 to 19; standard errors are given under \tref{tbl:split}). The hold-out bias is close to zero at every $n$, nested CV has a negative bias, and the naive-CV bias is positive at $n=200$.](figures/fig_split.pdf){#fig:split}
 
-The *tuning effect* is the naive-CV estimate minus the nested-CV estimate. It is $+0.018$ AUC for LR, $+0.017$ for XGBoost and zero for TabPFN, which is not tuned (\tref{tbl:paired}). In PR-AUC it is $+0.016$ for LR and $+0.011$ for XGBoost. It is three to four times as large at $n=200$ as at $n=1000$, and it is larger when positives are rare (\fref{fig:tuning}). LR tunes one setting and XGBoost five, yet their effects are almost the same (RQ2).
+The *tuning effect* is the naive-CV estimate minus the nested-CV estimate. It is $+0.018$ AUC for LR, $+0.017$ for XGBoost and zero for TabPFN, which is not tuned. In PR-AUC it is $+0.016$ for LR and $+0.011$ for XGBoost. It is three to four times as large at $n=200$ as at $n=1000$, and it is larger when positives are rare (\fref{fig:tuning}). LR tunes one setting and XGBoost five, yet their effects are almost the same (RQ2).
 
 In naive CV, the tuning effect and the training-size effect partly cancel. This is why naive CV looks almost unbiased for XGBoost (gap $-0.003$), while nested CV looks pessimistic (gap $-0.021$).
 
@@ -153,13 +153,22 @@ A regression of the PR-AUC gap on the same factors (\sref{sec:analysis}) confirm
 
 *Alternative truth.* We replaced the hand-written rule with a logistic regression fitted to the churn labels. The main findings held. The nine mean AUC gaps range from $-0.002$ to $-0.026$ (main design $-0.003$ to $-0.026$), the tuning effect is $+0.018$ for LR and $+0.019$ for XGBoost (main design $+0.018$ and $+0.017$), nested CV picks the wrong best model in 24% of the replications (main design 25%), and 36%, 40% and 55% of the estimates at $n=200$ are off by more than 0.05 (main design 36%, 40% and 56%). LR is truly best more often (13%, against 4%), which is expected when the truth is a logistic regression. One thing changed: naive CV and the hold-out swap places in model choice, so these two should not be ranked against each other. Both remain clearly worse than nested CV.
 
-![Mean AUC gap of each model and estimator in the main design (coloured dot) and under one check per panel (black square). The first panel uses the fitted-LR truth on all conditions; the other four use the same 24 conditions and seeds 0 to 39 as the main design. The dot and the square of a row are shifted up and down only to keep them apart. The signs agree except for naive CV: XGBoost is near zero or positive, and LR turns slightly positive with the reversed weights.](figures/fig_robust.pdf){#fig:robust}
-
-*Alternative weights.* We changed the weights of the rule in three ways and repeated 24 conditions. Each variant is compared with the main design on the same 24 conditions (\tref{tbl:variants}, \fref{fig:robust}). The findings held. Differences smaller than about 0.005 should not be interpreted, because this subset is small.
+*Alternative weights.* We changed the weights of the rule in three ways and repeated 24 conditions. Each variant is compared with the main design on the same 24 conditions (\tref{tbl:variants}). The findings held: across the three variants, TabPFN is truly best in 83% to 86% of the replications, the tuning effect is $+0.025$ to $+0.026$ for LR and $+0.020$ to $+0.021$ for XGBoost, and nested CV picks the wrong best model in 31% to 37% of them (35% in the main design). At $n=200$ the share of estimates off by more than 0.05 is 41% for naive CV, 43% to 46% for nested CV and 58% to 62% for the hold-out (44%, 47% and 62% in the main design). Differences smaller than about 0.005 should not be interpreted, because this subset is small.
 
 *Weaker signal.* We lowered the best possible AUC from 0.85 to 0.75 and repeated the same 24 conditions. The mean true AUC falls to 0.70 for LR, 0.67 for XGBoost and 0.71 for TabPFN (0.80, 0.79 and 0.82 in the main design). The findings held. The mean gaps hardly change, but a single estimate becomes less reliable. At $n=200$, the share of estimates off by more than 0.05 rises from 44% to 54% for naive CV, from 47% to 55% for nested CV and from 62% to 67% for the hold-out; at $n=1000$ it rises from 6%, 9% and 17% to 12%, 16% and 27%. Model choice is also harder: nested CV picks the wrong best model in 44% of the replications instead of 35%, and TabPFN is truly best in 74% instead of 83%. Naive CV for XGBoost turns positive ($+0.009$), in line with the unstable sign of naive CV noted above.
 
-\tref{tbl:variants} gives the three weight variants and the weaker signal one by one, and \tref{tbl:robust-summary} summarizes which findings held under each check.
+\tref{tbl:robust-change} shows how far each check moves the eight mean AUC gaps (three models, with nested CV counted once for TabPFN), and \tref{tbl:robust-summary} summarizes which findings held under each check. The signs agree except where the gap is close to zero: naive CV for XGBoost under the equal weights, the reversed weights and the weaker signal, and naive CV for LR under the reversed weights.
+
+| Check | Largest change | Same sign |
+|-----------------|----------|----------|
+| Fitted-LR truth | 0.002 | 8 of 8 |
+| Equal weights | 0.006 | 7 of 8 |
+| Reversed weights | 0.008 | 6 of 8 |
+| Sparse weights | 0.003 | 8 of 8 |
+| Weaker signal | 0.010 | 7 of 8 |
+
+: Largest change in a mean AUC gap and the number of gaps (of 8) that keep their sign under each check, compared with the main design on the same conditions (all conditions for the fitted-LR truth, the same 24 conditions and seeds 0 to 39 for the others). {#tbl:robust-change .tight}
+
 
 | Finding | Weights | Weak signal | Fitted truth | Real data |
 |----------------------|-----------|-----------|-----------|-----------|

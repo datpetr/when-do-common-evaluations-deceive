@@ -33,6 +33,8 @@
 \setlist{nosep,leftmargin=1.4em,itemsep=2pt}
 \setlength{\parindent}{1em}
 \setlength{\parskip}{0pt}
+\raggedbottom% a column ends where its text ends: no stretched gaps
+\setlength{\floatsep}{9pt}\setlength{\textfloatsep}{9pt}\setlength{\intextsep}{9pt}% fixed gaps around floats, no stretch
 \setlength{\emergencystretch}{3em}
 \setlength{\columnsep}{0.22in}
 \setlength{\tabcolsep}{4pt}

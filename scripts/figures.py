@@ -272,7 +272,8 @@ def prauc_gap(w, path):
 
 
 def robustness(path):
-    """Mean AUC gap of the eight model-estimator cells: main design (coloured dot) against one check per panel, always on matching conditions."""
+    """Gap under the main design (x) against the gap under one check (y), one panel per check, one point per model-estimator pair.
+    A point on the diagonal means the check changes nothing; always on matching conditions."""
     from scripts.analyze import load as aload
     from scripts.sensitivity import load as sload
     cells = [(m, e) for m in MODELS for e in EST if not (m == "TabPFN" and e == "nested_cv")]
@@ -280,35 +281,32 @@ def robustness(path):
     panels = [("fitted-LR truth\n(all conditions)", main_all, aload("v2")[1]), ("equal weights\n(24 conditions)", main24, sload("equal")),
               ("reversed weights\n(24 conditions)", main24, sload("reversed")), ("sparse weights\n(24 conditions)", main24, sload("sparse")),
               ("weak signal, AUC 0.75\n(24 conditions)", main24, sload("weak"))]
-    fig, axes = plt.subplots(3, 2, figsize=(F.width, 5.9), sharex=True, sharey=True)
-    short = {"LR": "LR", "XGB": "XGB", "TabPFN": "TabPFN"}
-    names = [f"{short[m]} {'CV' if m == 'TabPFN' and e == 'naive_cv' else LABEL[e]}" for m, e in cells]
+    lo, hi = -0.034, 0.014
+    ticks = [-0.03, -0.01, 0.01]
+    tick_labels = ["$-$0.03", "$-$0.01", "0.01"]
+    fig, axes = plt.subplots(3, 2, figsize=(F.width, 5.3))
     for ax, (title, main, check) in zip(axes.flat, panels):
-        for y in range(0, len(cells), 2):
-            ax.axhspan(y - 0.5, y + 0.5, color="0.95", zorder=0)
-        for y, (m, e) in enumerate(cells):
+        ax.plot([lo, hi], [lo, hi], color="0.35", lw=0.8, zorder=1)
+        ax.axhline(0, color="0.8", lw=0.5, zorder=1)
+        ax.axvline(0, color="0.8", lw=0.5, zorder=1)
+        for m, e in cells:
             a, b = (d[(d.metric == "auc") & (d.model == m)][e + "_gap"].mean() for d in (main, check))
-            ax.scatter(a, y - 0.15, color=COLOR[e], s=30, zorder=3)
-            ax.scatter(b, y + 0.15, color="black", marker="s", s=24, zorder=3)
-        ax.axvline(0, color="0.4", lw=0.6)
+            ax.scatter(a, b, color=COLOR[e], marker=MARK[e], s=26, zorder=3, edgecolor="white", linewidth=0.4)
+        ax.set_xlim(lo, hi)
+        ax.set_ylim(lo, hi)
+        ax.set_aspect("equal")
+        ax.set_xticks(ticks, tick_labels)
+        ax.set_yticks(ticks, tick_labels)
         ax.set_title(title, fontsize=F.title_size - 1)
-    for ax in axes.flat:
-        ax.tick_params(labelbottom=True)
-        ax.set_xlim(-0.034, 0.013)
-        ax.set_xticks([-0.03, -0.02, -0.01, 0.0, 0.01], ["$-$0.03", "$-$0.02", "$-$0.01", "0", "0.01"])
-    for ax in (axes[1, 0], axes[1, 1], axes[2, 0]):
-        ax.set_xlabel("observed $-$ true AUC")
-    axes[0, 0].set_yticks(range(len(cells)), names)
-    axes[0, 0].set_ylim(len(cells) - 0.5, -0.5)
-    for ax in axes[:, 1]:
-        ax.tick_params(labelleft=False)
     for ax in axes[:, 0]:
-        ax.set_yticks(range(len(cells)), names)
+        ax.set_ylabel("gap under the check")
+    for ax in (axes[1, 0], axes[1, 1], axes[2, 0]):
+        ax.set_xlabel("gap, main design")
     leg = axes[2, 1]
     leg.axis("off")
-    hs = [plt.Line2D([], [], color=COLOR[e], marker="o", lw=0) for e in EST] + [plt.Line2D([], [], color="black", marker="s", lw=0)]
-    leg.legend(hs, [f"main design, {LABEL[e]}" for e in EST] + ["the same under the check"], loc="center", frameon=False, handletextpad=0.3, fontsize=F.font_size - 1.5)
-    fig.tight_layout(w_pad=0.4, h_pad=0.6)
+    hs = [plt.Line2D([], [], color=COLOR[e], marker=MARK[e], lw=0, ms=F.marker_size + 1) for e in EST] + [plt.Line2D([], [], color="0.35", lw=0.8)]
+    leg.legend(hs, [LABEL[e] for e in EST] + ["same gap in both\n(the check changes nothing)"], loc="center", frameon=False, handletextpad=0.4, fontsize=F.font_size - 1.5, labelspacing=0.9)
+    fig.tight_layout(w_pad=0.6, h_pad=0.8)
     fig.savefig(path)
     plt.close(fig)
 
