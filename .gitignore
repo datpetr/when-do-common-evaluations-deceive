@@ -1,0 +1,12 @@
+# IDE, virtual environment, caches, logs
+.idea/
+venv/
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+*.log
+
+# local simulation design (config.example.toml is the tracked template)
+*.toml
+!*.example.toml
+!pyproject.toml
