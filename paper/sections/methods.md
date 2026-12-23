@@ -53,13 +53,17 @@ The number of positives of a sample is random, with one exception. Five-fold cro
 
 The three models differ in the number of settings that are tuned (\tref{tbl:models}). The inputs of LR are the cube root of TotalCharges and then standardized columns, with all preprocessing fitted inside the training folds only. XGBoost and TabPFN receive the encoded columns without these transforms. All other settings of the models keep their library defaults.
 
-| Model | Tuned settings | Search and selection |
-|---|---|---|
-| Logistic regression (L2 penalty) | penalty strength $C\in\{0.001,0.01,0.1,1,10\}$ | all 5 values; 5-fold stratified CV, ROC-AUC |
-| XGBoost (Chen and Guestrin, 2016) | max_depth $\{2,3,4,6\}$, learning_rate $\{0.03,0.1,0.3\}$, n_estimators $\{100,300\}$, subsample $\{0.7,1\}$, colsample_bytree $\{0.5,1\}$ (96 combinations) | random search, 8 draws; 5-fold stratified CV, ROC-AUC |
-| TabPFN (Hollmann et al., 2025; package version 9.2.0) | none (default settings) | none |
+| Model | Tuned setting | Values tried |
+|----------------|------------------|:---------------------|
+| LR (L2) | penalty strength $C$ | 0.001, 0.01, 0.1, 1, 10 |
+| XGBoost | max_depth | 2, 3, 4, 6 |
+| | learning_rate | 0.03, 0.1, 0.3 |
+| | n_estimators | 100, 300 |
+| | subsample | 0.7, 1 |
+| | colsample_bytree | 0.5, 1 |
+| TabPFN | none (defaults) | -- |
 
-: Models, tuned settings and search. {#tbl:models .wide}
+: Models and tuned settings. LR tries all 5 values and XGBoost 8 random draws of 96 combinations; both select by ROC-AUC in 5-fold stratified CV. {#tbl:models .here .grouped}
 
 ## Estimators of performance {#sec:estimators}
 

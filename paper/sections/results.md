@@ -22,11 +22,11 @@ On average, all three models look slightly worse than they are. All nine mean ga
 
 | Model | Naive CV | Nested CV | Hold-out |
 |---|---|---|---|
-| LR | $-0.0079$ (0.0012) | $-0.0260$ (0.0011) | $-0.0128$ (0.0015) |
-| XGBoost | $-0.0033$ (0.0011) | $-0.0205$ (0.0012) | $-0.0164$ (0.0015) |
-| TabPFN | $-0.0166$ (0.0012) | $-0.0166$ (0.0012) | $-0.0105$ (0.0016) |
+| LR | $-0.0079$ (0.0012) | $\mathbf{-0.0260}$ (0.0011) | $-0.0128$ (0.0015) |
+| XGBoost | $-0.0033$ (0.0011) | $\mathbf{-0.0205}$ (0.0012) | $-0.0164$ (0.0015) |
+| TabPFN | $\mathbf{-0.0166}$ (0.0012) | $\mathbf{-0.0166}$ (0.0012) | $-0.0105$ (0.0016) |
 
-: Mean AUC gap (observed minus true), with standard errors clustered by seed in parentheses. {#tbl:gap}
+: Mean AUC gap (observed minus true), with standard errors clustered by seed in parentheses. Bold: most pessimistic in the row. {#tbl:gap}
 
 ![Mean AUC gap (observed minus true) by sample size for each model and estimator, averaged over the other factors. TabPFN is not tuned, so its naive and nested CV coincide; the two are drawn side by side. Standard errors of the overall means are in \tref{tbl:gap}.](figures/fig_gap.pdf){#fig:gap}
 
@@ -46,15 +46,15 @@ Two effects pull in opposite directions: training on less data lowers an estimat
 | Model | Estimator | Gap | Training size | Estimator bias |
 |---|---|---|---|---|
 | LR | Naive CV | $-0.0061$ | $-0.0051$ | $-0.0010$ |
-| LR | Nested CV | $-0.0243$ | $-0.0056$ | $-0.0187$ |
+| LR | Nested CV | $-0.0243$ | $-0.0056$ | $\mathbf{-0.0187}$ |
 | LR | Hold-out | $-0.0111$ | $-0.0106$ | $-0.0005$ |
-| XGBoost | Naive CV | $-0.0007$ | $-0.0073$ | $+0.0066$ |
-| XGBoost | Nested CV | $-0.0177$ | $-0.0090$ | $-0.0087$ |
+| XGBoost | Naive CV | $-0.0007$ | $-0.0073$ | $\mathbf{+0.0066}$ |
+| XGBoost | Nested CV | $-0.0177$ | $-0.0090$ | $\mathbf{-0.0087}$ |
 | XGBoost | Hold-out | $-0.0148$ | $-0.0160$ | $+0.0011$ |
 | TabPFN (3 seeds) | CV | $-0.0064$ | $-0.0049$ | $-0.0015$ |
 | TabPFN (3 seeds) | Hold-out | $-0.0010$ | $-0.0072$ | $+0.0061$ |
 
-: Mean AUC gap split into the training-size effect and the estimator bias (all 108 conditions; 2160 replications per model for LR and XGBoost, 324 for TabPFN on 3 seeds). Standard errors, clustered by seed, are 0.002 to 0.003 for the gap and the estimator bias of LR and XGBoost, 0.0001 to 0.0008 for their training-size effect, and about 0.005 for TabPFN (only three seeds). {#tbl:split}
+: Mean AUC gap split into the training-size effect and the estimator bias (all 108 conditions; 2160 replications per model for LR and XGBoost, 324 for TabPFN on 3 seeds). Standard errors, clustered by seed, are 0.002 to 0.003 for the gap and the estimator bias of LR and XGBoost, 0.0001 to 0.0008 for their training-size effect, and about 0.005 for TabPFN (only three seeds). Bold: estimator biases of LR and XGBoost more than two standard errors from zero. {#tbl:split}
 
 Training on less data always lowers the true AUC, by 0.005 to 0.016 on average (\tref{tbl:split}). The loss is larger for the hold-out model (70% of the sample) than for the CV fold models (80%), and larger with small samples, rare positives and many irrelevant columns; for the hold-out model it is $-0.018$ at $n=200$ and $-0.007$ at $n=1000$. How much of the gap this loss explains depends on the estimator. Compare the columns *Gap* and *Training size* in \tref{tbl:split}:
 
@@ -82,15 +82,15 @@ This spread is mostly random variation between replications, not a difference be
 |---|---|---|---|---|
 | 200 | Naive CV | $-0.0092$ | 0.0718 | 35.7 |
 | 200 | Nested CV | $-0.0295$ | 0.0739 | 40.2 |
-| 200 | Hold-out | $-0.0166$ | 0.1022 | 55.6 |
+| 200 | Hold-out | $-0.0166$ | **0.1022** | **55.6** |
 | 500 | Naive CV | $-0.0126$ | 0.0373 | 14.1 |
 | 500 | Nested CV | $-0.0225$ | 0.0413 | 18.2 |
-| 500 | Hold-out | $-0.0156$ | 0.0581 | 29.4 |
+| 500 | Hold-out | $-0.0156$ | **0.0581** | **29.4** |
 | 1000 | Naive CV | $-0.0060$ | 0.0226 | 4.7 |
 | 1000 | Nested CV | $-0.0112$ | 0.0257 | 7.1 |
-| 1000 | Hold-out | $-0.0075$ | 0.0376 | 13.5 |
+| 1000 | Hold-out | $-0.0075$ | **0.0376** | **13.5** |
 
-: Spread of the AUC gap by sample size and estimator (over all models and conditions together): mean, standard deviation, and share of estimates with an absolute gap above 0.05. {#tbl:spread}
+: Spread of the AUC gap by sample size and estimator (over all models and conditions together): mean, standard deviation, and share of estimates with an absolute gap above 0.05. Bold: highest SD and share at each $n$. {#tbl:spread}
 
 ![AUC gap (observed minus true) of single estimates at $n=200$, by model and estimator. Box: middle half of the estimates; line: median; white dot: mean; whiskers: 5th to 95th percentile; grey band: $\pm0.05$.](figures/fig_spread.pdf){#fig:spread}
 
@@ -151,24 +151,24 @@ A regression of the PR-AUC gap on the same factors (\sref{sec:analysis}) confirm
 | Tuning effect positive | held | held | held | held |
 | Nested CV wrong least often | held | held | held | held |
 | Hold-out PR-AUC optimistic | held | held | held | held |
-| Mean AUC gaps negative | held | held | held | Telco only |
-| Hold-out beats naive CV | held | held | reversed | mixed |
+| Mean AUC gaps negative | held | held | held | **Telco only** |
+| Hold-out beats naive CV | held | held | **reversed** | **mixed** |
 | Often off by $>0.05$ | held | held | held | held |
 
-: Which findings held under the four checks: other rule weights, a weaker signal, the fitted-LR truth and real data. {#tbl:robust-summary .tight}
+: Which findings held under the four checks: other rule weights, a weaker signal, the fitted-LR truth and real data. Bold: findings that did not fully hold. {#tbl:robust-summary .tight}
 
 | Finding | Simulation | Credit | Telco |
 |---|---|---|---|
-| Naive CV gap (LR / XGBoost / TabPFN) | $-0.008$ / $-0.003$ / $-0.017$ | $+0.011$ / $+0.008$ / $-0.007$ | $-0.001$ / $-0.005$ / $-0.009$ |
+| Naive CV gap (LR / XGBoost / TabPFN) | $-0.008$ / $-0.003$ / $-0.017$ | $\mathbf{+0.011}$ / $\mathbf{+0.008}$ / $-0.007$ | $-0.001$ / $-0.005$ / $-0.009$ |
 | Nested CV gap | $-0.026$ / $-0.021$ / $-0.017$ | $-0.001$ / $-0.004$ / $-0.007$ | $-0.017$ / $-0.012$ / $-0.009$ |
-| Hold-out gap | $-0.013$ / $-0.016$ / $-0.011$ | $+0.007$ / $-0.004$ / $-0.005$ | $0.000$ / $-0.007$ / $-0.005$ |
+| Hold-out gap | $-0.013$ / $-0.016$ / $-0.011$ | $\mathbf{+0.007}$ / $-0.004$ / $-0.005$ | $0.000$ / $-0.007$ / $-0.005$ |
 | Tuning effect at $n=200$ (LR / XGBoost) | $+0.033$ / $+0.028$ | $+0.019$ / $+0.024$ | $+0.027$ / $+0.015$ |
 | Tuning effect at $n=1000$ | $+0.008$ / $+0.008$ | $+0.004$ / $+0.006$ | $+0.007$ / $+0.002$ |
 | SD of the AUC gap at $n=200$ (naive / nested / hold-out) | 0.072 / 0.074 / 0.102 | 0.059 / 0.059 / 0.087 | 0.038 / 0.040 / 0.069 |
 | Off by more than 0.05 at $n=200$ (%) | 36 / 40 / 56 | 39 / 39 / 53 | 21 / 30 / 46 |
-| Best of three wrong, all $n$ (%) | 38.9 / 25.3 / 35.7 | 45.8 / 32.1 / 47.7 | 65.0 / 34.2 / 56.7 |
+| Best of three wrong, all $n$ (%) | 38.9 / **25.3** / 35.7 | 45.8 / **32.1** / 47.7 | 65.0 / **34.2** / 56.7 |
 
-: Main findings in the simulation and on the two real datasets (240 replications per model on each real dataset). The gaps are observed minus true (simulation) or minus reference score (real data). {#tbl:real .wide}
+: Main findings in the simulation and on the two real datasets (240 replications per model on each real dataset). The gaps are observed minus true (simulation) or minus reference score (real data). Bold: positive mean gaps, and the lowest rate of wrong choice for each dataset. {#tbl:real .wide}
 
 ## Real data {#sec:real}
 

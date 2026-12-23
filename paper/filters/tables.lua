@@ -47,6 +47,7 @@ function Table(tbl)
       for _, row in ipairs(body_rows) do
         if not is_numeric(pandoc.utils.stringify(row.cells[i].contents)) then numeric = false; break end
       end
+      if spec[1] == 'AlignLeft' then numeric = false end  -- an explicit :--- in the markdown wins
       table.insert(cols, numeric and 'r' or 'l')
     end
   end
@@ -70,7 +71,12 @@ function Table(tbl)
   table.insert(out, '\\toprule')
   for _, row in ipairs(head_rows) do table.insert(out, line(row)) end
   if #head_rows > 0 then table.insert(out, '\\midrule') end
-  for _, row in ipairs(body_rows) do table.insert(out, line(row)) end
+  -- {.grouped}: extra space before each row that starts a new group (non-empty first cell)
+  local grouped = tbl.attr.classes:includes('grouped')
+  for i, row in ipairs(body_rows) do
+    if grouped and i > 1 and pandoc.utils.stringify(row.cells[1].contents) ~= '' then table.insert(out, '\\addlinespace[5pt]') end
+    table.insert(out, line(row))
+  end
   table.insert(out, '\\bottomrule')
   table.insert(out, '\\end{tabular}')
   table.insert(out, '\\end{' .. env .. '}')
