@@ -1090,15 +1090,17 @@ positives: the hold-out gap is about 0.04 higher at a 5\% rate than at
 \textbf{Alternative truth.} The main design uses a hand-written rule and
 not a logistic regression, because a logistic regression that generates
 the labels favors LR by construction: LR then has the same form as the
-truth. As a check, we replaced the rule with a logistic regression
-fitted to the churn labels. As expected, LR is then truly best more
-often (13\% of the replications, against 4\% in the main design). The
-main findings still held: the nine mean AUC gaps range from \(-0.002\)
-to \(-0.026\) (main design \(-0.003\) to \(-0.026\)), the tuning effect
-is \(+0.018\) for LR and \(+0.019\) for XGBoost, and nested CV picks the
-wrong best model in 24\% of the replications (main design 25\%). Naive
-CV and the hold-out swap places in model choice, so these two should not
-be ranked against each other; both remain clearly worse than nested CV.
+truth. For this reason the logistic truth is only a secondary check, and
+its advantage for LR is a limitation (\sref{sec:validity}). In it, we
+replaced the rule with a logistic regression fitted to the churn labels.
+As expected, LR is then truly best more often (13\% of the replications,
+against 4\% in the main design). The main findings still held: the nine
+mean AUC gaps range from \(-0.002\) to \(-0.026\) (main design
+\(-0.003\) to \(-0.026\)), the tuning effect is \(+0.018\) for LR and
+\(+0.019\) for XGBoost, and nested CV picks the wrong best model in 24\%
+of the replications (main design 25\%). Naive CV and the hold-out swap
+places in model choice, so these two should not be ranked against each
+other; both remain clearly worse than nested CV.
 
 \textbf{Alternative weights.} We changed the weights of the rule in
 three ways and repeated 24 conditions, each compared with the main
@@ -1349,6 +1351,10 @@ as an average over all conditions. The truth is a hand-written rule of
 five facts whose weights and cut-offs are our own design values; it is
 much simpler than real churn and supports conclusions about estimators
 under controlled conditions, not about how customers churn. The
+alternative truth, a logistic regression fitted to the churn labels, is
+closer to the real data but favors LR by construction. We therefore use
+it only as a secondary check, and it cannot show how the three models
+would compare under a realistic truth that favors none of them. The
 threshold of F1 and accuracy is the positive rate of the whole training
 sample, which includes the held-out labels, a small leak that affects
 only these two secondary metrics. The configuration is selected by
