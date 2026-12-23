@@ -86,8 +86,8 @@ def figure(df, path):
         ax.set_title(title, fontsize=F.title_size)
         ax.set_xlabel("positives in the set")
     axes[0].set_ylabel("sample $-$ population")
-    axes[1].legend(frameon=False, loc="upper right")
-    fig.tight_layout()
+    fig.legend(*axes[0].get_legend_handles_labels(), loc="lower center", ncol=2, frameon=False)  # one legend for both panels, as in the other figures
+    fig.tight_layout(rect=(0, 0.08, 1, 1))
     fig.savefig(path)
     plt.close(fig)
 
