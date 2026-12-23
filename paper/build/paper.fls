@@ -463,6 +463,7 @@ INPUT /usr/share/texmf-dist/tex/latex/newtx/t1ntxtt.fd
 INPUT /usr/share/texmf-dist/tex/latex/newtx/t1ntxtt.fd
 INPUT /usr/share/texmf-dist/tex/latex/newtx/t1ntxtt.fd
 INPUT /usr/share/texmf-dist/fonts/tfm/public/txfonts/t1xtt.tfm
+INPUT /usr/share/texmf-dist/fonts/tfm/public/txfonts/t1xtt.tfm
 INPUT /home/master/Documents/private/projects/when-do-common-evaluations-deceive/paper/figures/fig_real_tuning.pdf
 INPUT /home/master/Documents/private/projects/when-do-common-evaluations-deceive/paper/figures/fig_real_tuning.pdf
 INPUT /home/master/Documents/private/projects/when-do-common-evaluations-deceive/paper/figures/fig_real_tuning.pdf
