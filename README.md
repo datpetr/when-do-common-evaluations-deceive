@@ -67,4 +67,4 @@ The raw files are in `data/telco/` and `data/credit/`, with cleaned and encoded 
 
 ## Status
 
-The paper is a draft for the STAT499 final report. The repository is private; an archive with a DOI will be added with the final report.
+The paper is a draft for the STAT499 final report. An archive with a DOI will be added with the final report.
