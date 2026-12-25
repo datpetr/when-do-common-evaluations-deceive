@@ -20,7 +20,7 @@ Models for binary classification are developed in a competition for the best one
 
 A classifier is evaluated before it is used. The number that is reported, whether the accuracy, the area under the ROC curve (AUC) or another metric, is not the performance of the model on future data but an estimate of it, computed from the data at hand. The most common estimators are a single hold-out split, $k$-fold cross-validation (CV) and, when hyperparameters are tuned, CV in which the same folds select the settings and score the result. How far such an estimate can be from the truth, and under which conditions, matters well beyond the report: it decides which model is deployed and whether a reported improvement is real.
 
-Several features of practical problems make the estimate unreliable. Samples are often small, classes are imbalanced, many candidate variables carry no signal, and models differ in how many settings the analyst must choose: one for regularized logistic regression (LR), several for gradient-boosted trees such as XGBoost (Chen and Guestrin, 2016), and none for TabPFN, a pretrained transformer that predicts directly from the training table (Hollmann et al., 2025). Every chosen setting is a place where an estimate can become optimistic (higher than the true value), because scoring a model on the folds that selected its hyperparameters gives a biased estimate (Varma and Simon, 2006; Cawley and Talbot, 2010). Under class imbalance, accuracy and the ROC curve can look favorable while the minority class is poorly predicted (Saito and Rehmsmeier, 2015), and threshold-based metrics vary a lot when positives are few.
+Several features of practical problems make the estimate unreliable. Samples are often small, classes are imbalanced, many candidate variables carry no signal, and models differ in how many settings the analyst must choose: one for regularized logistic regression (LR), several for gradient-boosted trees such as XGBoost (Chen and Guestrin, 2016), and none for TabPFN, a pretrained transformer that predicts directly from the training table (Hollmann et al., 2025). Every chosen setting is a place where an estimate can become optimistic (higher than the true value), because scoring a model on the folds that selected its hyperparameters gives a biased estimate (Varma and Simon, 2006; Cawley and Talbot, 2010). Under class imbalance, accuracy and the ROC curve can look favorable while the minority class is poorly predicted (Saito and Rehmsmeier, 2015).
 
 These errors are hard to study on real data, because the true performance of a model is unknown there: a hold-out score is only another variable estimate. They can be measured when the data-generating process is known. In a simulation, the exact performance of a fitted model on new data can be computed from the known probabilities, and the distance between an estimate and that value can be studied directly, for each estimator and each condition. Existing work does not cover this setting (\sref{sec:bg-gap}).
 
@@ -67,13 +67,13 @@ This section introduces the estimators of performance (\sref{sec:bg-est}), the m
 
 The performance of a fitted model on new data can be estimated by holding out part of the data (hold-out), or by cross-validation, which rotates the held-out part so that every observation is predicted by a model that did not see it (Arlot and Celisse, 2010; Raschka, 2020). Each fold model is trained on a fraction of the data, so CV estimates the performance of models trained on that fraction rather than of the final model fitted to all the data; what exactly cross-validation estimates is itself subtle (Bates et al., 2024). The fraction makes CV pessimistic (below the true value) when the final model uses all the data.
 
-When hyperparameters are tuned on the same folds that score the result, the best of several variable scores is reported, and the estimate is optimistic. Varma and Simon (2006) showed that this bias can be large, and Cawley and Talbot (2010) described it as over-fitting in model selection. Nested CV, in which the whole tuning step is repeated inside each outer training part, is the recommended remedy (Varma and Simon, 2006; Raschka, 2020; scikit-learn developers, n.d.). Wainer and Cawley (2021) qualify this on 115 binary datasets: nested CV is often more than is needed to select a classifier: cheaper flat CV (here called naive CV) usually selects an algorithm of similar quality when the algorithms have few hyperparameters. The two effects work in opposite directions: training on a fraction of the data makes CV pessimistic, and selection makes it optimistic.
+When hyperparameters are tuned on the same folds that score the result, the best of several variable scores is reported, and the estimate is optimistic. Varma and Simon (2006) showed that this bias can be large, and Cawley and Talbot (2010) described it as over-fitting in model selection. Nested CV, in which the whole tuning step is repeated inside each outer training part, is the recommended remedy (Varma and Simon, 2006; Raschka, 2020; scikit-learn developers, n.d.). Wainer and Cawley (2021) qualify this on 115 binary datasets. Nested CV is often more than is needed to select a classifier: cheaper flat CV (here called naive CV) usually selects an algorithm of similar quality when the algorithms have few hyperparameters. The two effects work in opposite directions: training on a fraction of the data makes CV pessimistic, and selection makes it optimistic.
 
 Variability is a separate problem. Dietterich (1998) and Nadeau and Bengio (2003) showed that naive tests on CV results are over-confident, because folds overlap and estimates are correlated. Kapoor and Narayanan (2023) document how leakage, for example preprocessing fitted before the split, produces unreliable results in machine-learning-based science; all preprocessing is therefore fitted inside the training folds.
 
 ## Metrics under imbalance {#sec:bg-metrics}
 
-Under class imbalance, accuracy and ROC curves can look favorable while the minority class is poorly predicted; Saito and Rehmsmeier (2015) argue that the precision-recall plot is more informative than the ROC plot in this case. Metrics that need a threshold, such as accuracy and F1, also vary a lot when positives are few. The Brier score and the log loss measure the quality of the predicted probabilities and need no threshold. ROC-AUC and PR-AUC are therefore reported as ranking metrics, the Brier score and the log loss as probability metrics, and F1 and accuracy as threshold metrics.
+Under class imbalance, accuracy and ROC curves can look favorable while the minority class is poorly predicted; Saito and Rehmsmeier (2015) argue that the precision-recall plot is more informative than the ROC plot in this case. Metrics that need a threshold, such as accuracy and F1, also depend on where the threshold is set. The Brier score and the log loss measure the quality of the predicted probabilities and need no threshold. ROC-AUC and PR-AUC are therefore reported as ranking metrics, the Brier score and the log loss as probability metrics, and F1 and accuracy as threshold metrics.
 
 ## The models {#sec:bg-models}
 
@@ -282,17 +282,17 @@ This spread is mostly random variation between replications, not a difference be
 
 | $n$ | Estimator | Mean gap | SD | % off by $>0.05$ |
 |---|---|---|---|---|
-| 200 | Naive CV | $-0.0092$ | 0.0718 | 35.7 |
-| 200 | Nested CV | $-0.0295$ | 0.0739 | 40.2 |
-| 200 | Hold-out | $-0.0166$ | **0.1022** | **55.6** |
-| 500 | Naive CV | $-0.0126$ | 0.0373 | 14.1 |
-| 500 | Nested CV | $-0.0225$ | 0.0413 | 18.2 |
-| 500 | Hold-out | $-0.0156$ | **0.0581** | **29.4** |
-| 1000 | Naive CV | $-0.0060$ | 0.0226 | 4.7 |
-| 1000 | Nested CV | $-0.0112$ | 0.0257 | 7.1 |
-| 1000 | Hold-out | $-0.0075$ | **0.0376** | **13.5** |
+| 200 | Naive CV | $-0.0092$ | 0.0718 | 35.7 (1.2) |
+| 200 | Nested CV | $-0.0295$ | 0.0739 | 40.2 (1.4) |
+| 200 | Hold-out | $-0.0166$ | **0.1022** | **55.6** (1.1) |
+| 500 | Naive CV | $-0.0126$ | 0.0373 | 14.1 (0.8) |
+| 500 | Nested CV | $-0.0225$ | 0.0413 | 18.2 (1.0) |
+| 500 | Hold-out | $-0.0156$ | **0.0581** | **29.4** (1.1) |
+| 1000 | Naive CV | $-0.0060$ | 0.0226 | 4.7 (0.5) |
+| 1000 | Nested CV | $-0.0112$ | 0.0257 | 7.1 (0.6) |
+| 1000 | Hold-out | $-0.0075$ | **0.0376** | **13.5** (0.8) |
 
-: Spread of the AUC gap by sample size and estimator (over all models and conditions together): mean, standard deviation, and share of estimates with an absolute gap above 0.05. Bold: highest SD and share at each $n$. {#tbl:spread}
+: Spread of the AUC gap by sample size and estimator (over all models and conditions together): mean, standard deviation, and share of estimates with an absolute gap above 0.05 (standard error, clustered by seed, in brackets). Bold: highest SD and share at each $n$. {#tbl:spread}
 
 ![AUC gap (observed minus true) of single estimates at $n=200$, by model and estimator. Box: middle half of the estimates; line: median; white dot: mean; whiskers: 5th to 95th percentile; grey band: $\pm0.05$.](figures/fig_spread.pdf){#fig:spread}
 
@@ -304,12 +304,12 @@ Rare positives make wrong choices more frequent (\fref{fig:choice}), and a large
 
 | Comparison | Naive CV | Nested CV | Hold-out |
 |---|---|---|---|
-| Wrong best model | 38.9 | **25.3** | 35.7 |
-| TabPFN vs LR (95.8%) | 20.7 | **10.1** | 17.7 |
-| TabPFN vs XGBoost (92.6%) | 27.7 | **18.4** | 25.1 |
-| XGBoost vs LR (64.8%) | **30.9** | 31.4 | 34.8 |
+| Wrong best model | 38.9 (0.8) | **25.3** (0.8) | 35.7 (0.8) |
+| TabPFN vs LR (95.8%) | 20.7 (0.5) | **10.1** (0.4) | 17.7 (0.5) |
+| TabPFN vs XGBoost (92.6%) | 27.7 (1.1) | **18.4** (0.9) | 25.1 (0.9) |
+| XGBoost vs LR (64.8%) | **30.9** (0.6) | 31.4 (0.7) | 34.8 (0.7) |
 
-: Percentage of replications in which the estimator picks the wrong model, by AUC. In brackets: how often the first model of the pair is truly better. Bold: lowest in the row. {#tbl:choice .tight}
+: Percentage of replications in which the estimator picks the wrong model, by AUC. In brackets after a pair: how often the first model is truly better. In brackets after a value: its standard error, clustered by seed. Bold: lowest in the row. {#tbl:choice .tight}
 
 ![Share of replications in which the observed best of the three models is not the truly best one, by sample size (left) and by positive rate (right). Nested CV is wrong least often at every level.](figures/fig_choice.pdf){#fig:choice}
 
@@ -354,7 +354,7 @@ A regression of the PR-AUC gap on the same factors (\sref{sec:analysis}) confirm
 | Nested CV wrong least often | held | held | held | held |
 | Hold-out PR-AUC optimistic | held | held | held | held |
 | Mean AUC gaps negative | **mostly** | **mostly** | held | **Telco only** |
-| Hold-out beats naive CV | held | held | **reversed** | **mixed** |
+| Hold-out picks wrong less often than naive CV | held | held | **reversed** | **mixed** |
 | Often off by $>0.05$ | held | held | held | held |
 
 : Which findings held under the four checks: other rule weights, a weaker signal, the fitted-LR truth and real data. Bold: findings that did not fully hold. {#tbl:robust-summary .tight}

@@ -101,17 +101,22 @@ def main(design="current"):
     models = [m for m in MODELS if m in wide["true"].columns]
     best_true = wide["true"][models].idxmax(axis=1)
 
+    def clustered(x):  # SE of a percentage of replications, clustered by seed
+        x = pd.Series(np.asarray(x, float) * 100, index=wide.index)
+        return seed_sem(x, pd.Series(wide.index.get_level_values("seed"), index=wide.index))
+
     def wrong(e):  # ties (e.g. AUC = 1 on a tiny hold-out) broken at random, so a k-way tie containing the true best is right with prob 1/k
         top = wide[e][models].eq(wide[e][models].max(axis=1), axis=0)
         right = np.array([top.at[i, b] for i, b in best_true.items()]) / top.sum(axis=1).values
-        return [(1 - right).mean() * 100, (top.sum(axis=1) > 1).sum()]
+        return [(1 - right).mean() * 100, clustered(1 - right), (top.sum(axis=1) > 1).sum()]
     out += [md(pd.DataFrame({e: wrong(e) for e in EST}, index=pd.Index(
-        [f"observed best of {len(models)} is not the true best (%)", "replications with a tied best (count)"], name="")), "{:.1f}")]
+        [f"observed best of {len(models)} is not the true best (%)", "SE, clustered by seed", "replications with a tied best (count)"], name="")), "{:.1f}")]
     rows = {}
     for a, b in [("TabPFN", "LR"), ("TabPFN", "XGB"), ("XGB", "LR")]:
         if a in models and b in models:
             t = wide["true"][a] > wide["true"][b]
             rows[f"{a} vs {b} ({a} truly better {t.mean() * 100:.1f}%)"] = [((wide[e][a] > wide[e][b]) != t).mean() * 100 for e in EST]
+            rows[f"SE, {a} vs {b}"] = [clustered((wide[e][a] > wide[e][b]) != t) for e in EST]
     out += ["### Pairwise: % of replications where the estimator picks the truly worse model\n",
             md(pd.DataFrame(rows, index=EST).T.rename_axis("pair"), "{:.1f}")]
 

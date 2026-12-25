@@ -80,17 +80,17 @@ This spread is mostly random variation between replications, not a difference be
 
 | $n$ | Estimator | Mean gap | SD | % off by $>0.05$ |
 |---|---|---|---|---|
-| 200 | Naive CV | $-0.0092$ | 0.0718 | 35.7 |
-| 200 | Nested CV | $-0.0295$ | 0.0739 | 40.2 |
-| 200 | Hold-out | $-0.0166$ | **0.1022** | **55.6** |
-| 500 | Naive CV | $-0.0126$ | 0.0373 | 14.1 |
-| 500 | Nested CV | $-0.0225$ | 0.0413 | 18.2 |
-| 500 | Hold-out | $-0.0156$ | **0.0581** | **29.4** |
-| 1000 | Naive CV | $-0.0060$ | 0.0226 | 4.7 |
-| 1000 | Nested CV | $-0.0112$ | 0.0257 | 7.1 |
-| 1000 | Hold-out | $-0.0075$ | **0.0376** | **13.5** |
+| 200 | Naive CV | $-0.0092$ | 0.0718 | 35.7 (1.2) |
+| 200 | Nested CV | $-0.0295$ | 0.0739 | 40.2 (1.4) |
+| 200 | Hold-out | $-0.0166$ | **0.1022** | **55.6** (1.1) |
+| 500 | Naive CV | $-0.0126$ | 0.0373 | 14.1 (0.8) |
+| 500 | Nested CV | $-0.0225$ | 0.0413 | 18.2 (1.0) |
+| 500 | Hold-out | $-0.0156$ | **0.0581** | **29.4** (1.1) |
+| 1000 | Naive CV | $-0.0060$ | 0.0226 | 4.7 (0.5) |
+| 1000 | Nested CV | $-0.0112$ | 0.0257 | 7.1 (0.6) |
+| 1000 | Hold-out | $-0.0075$ | **0.0376** | **13.5** (0.8) |
 
-: Spread of the AUC gap by sample size and estimator (over all models and conditions together): mean, standard deviation, and share of estimates with an absolute gap above 0.05. Bold: highest SD and share at each $n$. {#tbl:spread}
+: Spread of the AUC gap by sample size and estimator (over all models and conditions together): mean, standard deviation, and share of estimates with an absolute gap above 0.05 (standard error, clustered by seed, in brackets). Bold: highest SD and share at each $n$. {#tbl:spread}
 
 ![AUC gap (observed minus true) of single estimates at $n=200$, by model and estimator. Box: middle half of the estimates; line: median; white dot: mean; whiskers: 5th to 95th percentile; grey band: $\pm0.05$.](figures/fig_spread.pdf){#fig:spread}
 
@@ -102,12 +102,12 @@ Rare positives make wrong choices more frequent (\fref{fig:choice}), and a large
 
 | Comparison | Naive CV | Nested CV | Hold-out |
 |---|---|---|---|
-| Wrong best model | 38.9 | **25.3** | 35.7 |
-| TabPFN vs LR (95.8%) | 20.7 | **10.1** | 17.7 |
-| TabPFN vs XGBoost (92.6%) | 27.7 | **18.4** | 25.1 |
-| XGBoost vs LR (64.8%) | **30.9** | 31.4 | 34.8 |
+| Wrong best model | 38.9 (0.8) | **25.3** (0.8) | 35.7 (0.8) |
+| TabPFN vs LR (95.8%) | 20.7 (0.5) | **10.1** (0.4) | 17.7 (0.5) |
+| TabPFN vs XGBoost (92.6%) | 27.7 (1.1) | **18.4** (0.9) | 25.1 (0.9) |
+| XGBoost vs LR (64.8%) | **30.9** (0.6) | 31.4 (0.7) | 34.8 (0.7) |
 
-: Percentage of replications in which the estimator picks the wrong model, by AUC. In brackets: how often the first model of the pair is truly better. Bold: lowest in the row. {#tbl:choice .tight}
+: Percentage of replications in which the estimator picks the wrong model, by AUC. In brackets after a pair: how often the first model is truly better. In brackets after a value: its standard error, clustered by seed. Bold: lowest in the row. {#tbl:choice .tight}
 
 ![Share of replications in which the observed best of the three models is not the truly best one, by sample size (left) and by positive rate (right). Nested CV is wrong least often at every level.](figures/fig_choice.pdf){#fig:choice}
 
@@ -152,7 +152,7 @@ A regression of the PR-AUC gap on the same factors (\sref{sec:analysis}) confirm
 | Nested CV wrong least often | held | held | held | held |
 | Hold-out PR-AUC optimistic | held | held | held | held |
 | Mean AUC gaps negative | **mostly** | **mostly** | held | **Telco only** |
-| Hold-out beats naive CV | held | held | **reversed** | **mixed** |
+| Hold-out picks wrong less often than naive CV | held | held | **reversed** | **mixed** |
 | Often off by $>0.05$ | held | held | held | held |
 
 : Which findings held under the four checks: other rule weights, a weaker signal, the fitted-LR truth and real data. Bold: findings that did not fully hold. {#tbl:robust-summary .tight}

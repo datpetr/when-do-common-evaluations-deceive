@@ -4,7 +4,7 @@ import sys
 import numpy as np
 import pandas as pd
 
-from scripts.analyze import EST, load
+from scripts.analyze import EST, load, seed_sem
 
 DESCRIPTION = "Spread of the gap: SD and share of large misses (args: current | v2; redirect > file.md to save)"
 CELL = ["model", "boundary", "rate", "n", "n_noise"]
@@ -53,6 +53,13 @@ def main(design="current"):
     out += ["## 5. Spread relative to naive CV (AUC, SD (all), all models pooled)\n",
             "| n | nested_cv / naive_cv | holdout / naive_cv |", "|---|---|---|"]
     out += [f"| {n} | {r.iloc[0]:.2f} | {r.iloc[1]:.2f} |" for n, r in ratio.iterrows()]
+    a = w[w.metric == "auc"]
+    out += ["\n## 6. Standard error of the share off by > 0.05 (AUC, all models pooled), clustered by seed\n",
+            "| n | estimator | % off by > 0.05 | SE |", "|---|---|---|---|"]
+    for n, sub in a.groupby("n"):
+        for e in EST:
+            x = (sub[e + "_gap"].abs() > 0.05) * 100.0
+            out += [f"| {n} | {e} | {x.mean():.1f} | {seed_sem(x, sub.seed):.1f} |"]
     print("\n".join(out))
 
 
