@@ -65,6 +65,10 @@ The three models differ in the number of settings that are tuned (\tref{tbl:mode
 
 : Models and tuned settings. LR tries all 5 values and XGBoost 8 random draws of 96 combinations; both select by ROC-AUC in 5-fold stratified CV. {#tbl:models .here .grouped}
 
+**Choice of the tuning settings.** The settings were fixed by design and were not optimised for these data. For LR, the L2 penalty, the scikit-learn default, is used: it shrinks coefficients without removing columns, and only its strength $C$ is tuned. Some penalty is needed because with 200 irrelevant columns there are more columns (223) than customers at $n=200$. The values of $C$ are spaced by factors of ten around the default of 1, with more room towards stronger penalties, which suit small samples with many irrelevant columns. For XGBoost, the five tuned settings control the size of each tree, the step size, the number of trees and the sampling of rows and columns. The library defaults are among the values tried. Eight random combinations are drawn to limit computing time, since each one is refitted in every inner and outer fold. Configurations are selected by ROC-AUC because it is the main metric of the study and needs no classification threshold. Average precision was not used for selection, as it is biased when a fold holds very few positives (\sref{sec:metrics-res}). Five folds leave about two positives per fold in the smallest samples. TabPFN is used without tuning, as its authors intend (Hollmann et al., 2025).
+
+These choices limit the results. An L1 penalty, which can remove irrelevant columns, a larger XGBoost search or selection by log loss might give different tuning effects and model rankings; none of these was tested.
+
 ## Estimators of performance {#sec:estimators}
 
 *Observed performance* is what a practitioner would compute from the $n$ training customers. Three estimators are compared, all with stratified folds:
