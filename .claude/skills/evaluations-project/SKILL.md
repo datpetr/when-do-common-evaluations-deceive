@@ -53,6 +53,7 @@ Do not create new top-level folders. Do not commit `.venv`, `__pycache__`, `conf
 - **Numbers.** Every number comes from a script's output or a current file in `doc/results/`, never from memory. Paper tables are typed by hand in the markdown, so after any change check the table, the text that quotes it, the abstract and the conclusion together.
 - **Claims** are about simulated churn rules with covariates from one dataset, n up to 1,000, plus a two-dataset real-data check. Do not generalise beyond that.
 - **The real-data reference score is noisy**; keep that stated.
+- **No first person in the paper.** No "we", "us" or "our": use the passive voice or name the subject ("the study").
 - **Own words.** Do not paste literature or lecture text. Cite only sources that exist and were checked.
 - Show proposed wording or a table in chat first, then edit with the Edit tool so Petr sees the change. Never cut Petr's text without showing the cut.
 

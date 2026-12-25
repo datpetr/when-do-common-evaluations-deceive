@@ -8,7 +8,7 @@ Several features of practical problems make the estimate unreliable. Samples are
 
 These errors are hard to study on real data, because the true performance of a model is unknown there: a hold-out score is only another variable estimate. They can be measured when the data-generating process is known. In a simulation, the exact performance of a fitted model on new data can be computed from the known probabilities, and the distance between an estimate and that value can be studied directly, for each estimator and each condition. Existing work does not cover this setting (\sref{sec:bg-gap}).
 
-We study this in a semi-synthetic simulation. The covariates are the 7043 real customers of the Telco churn data, and the outcome is simulated from a hand-written probability rule, so that the true probability of churn is known for every customer. True performance is computed on customers that the model never saw. We vary the sample size, the number of irrelevant columns, the positive rate and the shape of the rule, evaluate each model with cross-validation, nested CV and a hold-out split, and compare each estimate with the exact true value. A check on two real datasets, where the truth is replaced by a large reference set, shows which patterns survive outside the simulation. We address five research questions:
+This is studied here in a semi-synthetic simulation. The covariates are the 7043 real customers of the Telco churn data, and the outcome is simulated from a hand-written probability rule, so that the true probability of churn is known for every customer. True performance is computed on customers that the model never saw. The sample size, the number of irrelevant columns, the positive rate and the shape of the rule are varied, each model is evaluated with cross-validation, nested CV and a hold-out split, and each estimate is compared with the exact true value. A check on two real datasets, where the truth is replaced by a large reference set, shows which patterns survive outside the simulation. Five research questions are addressed:
 
 - **RQ1** How large is the gap (observed minus true performance) for each model and estimator, and how does it depend on the sample size, the number of irrelevant columns, the positive rate and the shape of the true rule?
 - **RQ2** How much of the gap is due to tuning on the scoring folds, and does it differ between a model with one tuned hyperparameter (LR), several (XGBoost) and none (TabPFN)?
@@ -32,7 +32,7 @@ The study covers binary classification with three models (LR, XGBoost, TabPFN), 
 
 ## Contributions and outline
 
-We make the following contributions:
+The study makes the following contributions:
 
 1. A simulation design with exactly known true performance: real covariates, hand-written churn rules with a fixed best possible AUC of 0.85, a truth pool (customers set aside to compute true performance) disjoint from the training customers, and 8640 replications for each of the three models (\sref{sec:methods}).
 2. A measurement of the gap for three estimators and six metrics, including the tuning effect (naive CV minus nested CV): about $+0.017$ to $+0.018$ AUC for LR and XGBoost and none for TabPFN, and a split of the gap into a training-size effect (the loss from training on less than all the data) and an estimator bias (the average error that remains), on all 108 conditions (Sections \ref{sec:gap} and \ref{sec:decomp}).
