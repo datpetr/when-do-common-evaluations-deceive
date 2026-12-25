@@ -325,12 +325,12 @@ and Cawley and Talbot (2010) described it as over-fitting in model
 selection. Nested CV, in which the whole tuning step is repeated inside
 each outer training part, is the recommended remedy (Varma and Simon,
 2006; Raschka, 2020; scikit-learn developers, n.d.). Wainer and Cawley
-(2021) qualify this on 115 binary datasets: nested CV is often overly
-conservative, and cheaper flat CV (here called naive CV) usually selects
-an algorithm of similar quality when the algorithms have few
-hyperparameters. The two effects work in opposite directions: training
-on a fraction of the data makes CV pessimistic, and selection makes it
-optimistic.
+(2021) qualify this on 115 binary datasets: nested CV is often more than
+is needed to select a classifier: cheaper flat CV (here called naive CV)
+usually selects an algorithm of similar quality when the algorithms have
+few hyperparameters. The two effects work in opposite directions:
+training on a fraction of the data makes CV pessimistic, and selection
+makes it optimistic.
 
 Variability is a separate problem. Dietterich (1998) and Nadeau and
 Bengio (2003) showed that naive tests on CV results are over-confident,
