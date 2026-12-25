@@ -67,4 +67,8 @@ The raw files are in `data/telco/` and `data/credit/`, with cleaned and encoded 
 
 ## Status
 
-The paper is a draft for the STAT499 final report. An archive with a DOI will be added with the final report.
+The paper is the STAT499 final report. The code and results are archived on Zenodo: [10.5281/zenodo.25626401](https://doi.org/10.5281/zenodo.25626401). The archive does not include the Telco data: download it from Kaggle and save it as `data/telco/raw.csv`.
+
+## Licence
+
+Code: MIT. Paper, figures and results: CC BY 4.0. See `LICENSE`. The datasets keep their own licences.

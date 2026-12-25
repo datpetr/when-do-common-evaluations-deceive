@@ -105,4 +105,4 @@ Done so far: three weight variants (24 conditions, seeds 0-39), a fitted-LR trut
 - [x] Abstract shortened to about 300 words
 - [x] Read the whole paper once more for style and typographic details (2026-12-13: typo and five wordings fixed, clipped axis label of Figure 2 fixed)
 - [ ] Confirm the author block, affiliation line and whether a title page or student ID is required for the draft report
-- [ ] Archive DOI (Zenodo or similar) for the final report
+- [ ] Archive DOI (Zenodo or similar) for the final report: 10.5281/zenodo.25626401 reserved and in the paper on 2026-12-25; tick once the record is published
