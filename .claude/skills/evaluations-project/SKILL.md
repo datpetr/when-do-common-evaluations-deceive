@@ -30,7 +30,7 @@ The study is complete and the paper is being revised for the final report. Chang
 | Written results | `doc/results/{main_results,side_checks,mechanisms,real_data}/` | Date in the file name. |
 | Old results | `doc/results/superseded/` | **Do not quote numbers from here.** |
 | Paper text | `paper/sections/*.md`, order and title block in `paper/structure.md` | Edit here, then rebuild. |
-| Paper figures | `paper/figures/` | Written by `scripts/figures.py` only. |
+| Paper figures | `paper/figures/` | Written by `scripts/figures.py`; `fig_apbias.pdf` by `scripts/ap_bias.py`, so running it changes a tracked file. |
 | Built paper | `paper/build/` | Written by `manage.py paper`; never edit. |
 | Submission bundle | `paper/submission/` | Written by `manage.py submit`, which deletes the folder first. |
 | Talks and meeting notes | `doc/presentation/<date>_<name>/` | |
