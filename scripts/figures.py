@@ -35,6 +35,14 @@ def line(ax, x, mean, key, label=None):
     ax.plot(x, mean, color=F.color[key], marker=F.marker[key], ms=F.marker_size, lw=F.line_width, label=label)
 
 
+HATCH = {"naive_cv": "", "nested_cv": "///", "holdout": "..."}  # bars and boxes: a pattern besides the colour
+
+
+def patches():
+    """Legend handles of bar and box charts, with the same patterns as the marks."""
+    return [plt.Rectangle((0, 0), 1, 1, facecolor=COLOR[e], edgecolor="black", lw=0.5, hatch=HATCH[e]) for e in EST]
+
+
 def gap_by_n(w, path):
     auc = w[w.metric == "auc"]
     fig, axes = plt.subplots(1, 3, figsize=(F.width, F.heights["gap"]), sharey=True)
@@ -46,7 +54,7 @@ def gap_by_n(w, path):
             # small horizontal offsets: for TabPFN naive and nested CV are identical and would otherwise hide each other
             line(ax, np.arange(3) + DODGE[e], mean, e)
         ax.axhline(0, color="0.4", lw=0.5)
-        ax.set_title(m, fontsize=F.title_size)
+        ax.set_title(NAME[m], fontsize=F.title_size)
         ax.set_xticks(range(3), NS)
         ax.set_xlabel("$n$")
     axes[0].set_ylabel("observed $-$ true AUC")
@@ -89,11 +97,11 @@ def spread_n200(w, path, n=F.spread_n, cut=F.cut):
                            whiskerprops={"lw": 0.7}, capprops={"lw": 0.7}, boxprops={"lw": 0.5})["boxes"]
         for box, e in zip(boxes, EST):
             box.set_facecolor(COLOR[e])
+            box.set_hatch(HATCH[e])
         ax.set_title(NAME[m], fontsize=F.title_size)
         ax.set_xticks([])
     axes[0].set_ylabel(f"observed $-$ true AUC ($n={n}$)")
-    handles = [plt.Rectangle((0, 0), 1, 1, color=COLOR[e]) for e in EST]
-    fig.legend(handles, [LABEL[e] for e in EST], loc="lower center", ncol=3, frameon=False)
+    fig.legend(patches(), [LABEL[e] for e in EST], loc="lower center", ncol=3, frameon=False)
     fig.tight_layout(rect=(0, 0.09, 1, 1), w_pad=0.6)
     fig.savefig(path)
     plt.close(fig)
@@ -197,13 +205,12 @@ def real_bars(frames, path, value, label):
     xs, w = np.arange(3), 0.26
     for j, e in enumerate(EST):
         vals = [value(a, e) for a in frames.values()]
-        ax.bar(xs + (j - 1) * w, vals, w, color=COLOR[e])
+        ax.bar(xs + (j - 1) * w, vals, w, color=COLOR[e], edgecolor="black", lw=0.5, hatch=HATCH[e])
         for x, v in zip(xs + (j - 1) * w, vals):
             ax.text(x, v + 1, f"{v:.0f}", ha="center", fontsize=F.font_size - 2)
     ax.set_xticks(xs, [F.label[k + "_short"] for k in frames])
     ax.set_ylabel(label)
-    handles = [plt.Rectangle((0, 0), 1, 1, color=COLOR[e]) for e in EST]
-    fig.legend(handles, [LABEL[e] for e in EST], loc="lower center", ncol=3, frameon=False)
+    fig.legend(patches(), [LABEL[e] for e in EST], loc="lower center", ncol=3, frameon=False)
     fig.tight_layout(rect=(0, 0.09, 1, 1))
     fig.savefig(path)
     plt.close(fig)

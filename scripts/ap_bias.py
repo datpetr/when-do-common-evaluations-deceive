@@ -77,7 +77,7 @@ def figure(df, path):
     style()
     fig, axes = plt.subplots(1, 2, figsize=(F.width, F.heights["tuning"]), sharey=True)
     for ax, (col, se, title) in zip(axes, [("AP bias", "SE (AP)", "average precision"), ("AUC bias", "SE (AUC)", "ROC-AUC")]):
-        for score, label, color, marker in [("true p", "true probability as score", F.color["naive_cv"], "o"), ("degraded", "weaker score (AUC 0.78)", F.color["nested_cv"], "s")]:
+        for score, label, color, marker in [("true p", "true probability as score", "black", "o"), ("degraded", "weaker score (AUC 0.78)", "0.55", "s")]:
             b = binned(df, score)
             x = np.arange(len(b))
             ax.plot(x, b[col], color=color, marker=marker, ms=F.marker_size, lw=F.line_width, label=label)

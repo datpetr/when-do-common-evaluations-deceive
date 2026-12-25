@@ -83,7 +83,7 @@ class Figures:
                               "real_gap": 1.9, "real_tuning": 1.75, "real_spread": 1.85})
     # three colours in every figure (blue, orange, green), for estimators and for models; the marker tells them apart: estimators o s ^, models D v P. Anything else is black or grey
     color: dict = _default({"naive_cv": "#2a78d6", "nested_cv": "#eb6834", "holdout": "#1baf7a",
-                            "LR": "#2a78d6", "XGB": "#eb6834", "TabPFN": "#1baf7a"})
+                            "LR": "#4a3aa7", "XGB": "#c98500", "TabPFN": "#d55181"})
     marker: dict = _default({"naive_cv": "o", "nested_cv": "s", "holdout": "^", "LR": "D", "XGB": "v", "TabPFN": "P"})
     label: dict = _default({"naive_cv": "naive CV", "nested_cv": "nested CV", "holdout": "hold-out",
                             "sim": "Simulation", "credit": "Taiwan credit", "telco": "Telco churn",

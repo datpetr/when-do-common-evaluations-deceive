@@ -57,17 +57,15 @@
 \def\@LN@column{1}
 \@writefile{toc}{\contentsline {subsection}{\numberline {3.8}Analysis}{10}{subsection.3.8}\protected@file@percent }
 \newlabel{sec:analysis}{{3.8}{10}{Analysis}{subsection.3.8}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {3.9}Computing environment}{10}{subsection.3.9}\protected@file@percent }
-\newlabel{sec:compute}{{3.9}{10}{Computing environment}{subsection.3.9}{}}
 \def\@LN@column{1}
 \@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces True AUC of the final models (mean over replications; best possible 0.85). Bold: highest in the column.}}{11}{table.caption.4}\protected@file@percent }
 \newlabel{tbl:true}{{4}{11}{True AUC of the final models (mean over replications; best possible 0.85). Bold: highest in the column}{table.caption.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.9}Computing environment}{11}{subsection.3.9}\protected@file@percent }
+\newlabel{sec:compute}{{3.9}{11}{Computing environment}{subsection.3.9}{}}
 \@writefile{toc}{\contentsline {section}{\numberline {4}Results}{11}{section.4}\protected@file@percent }
 \newlabel{sec:results}{{4}{11}{Results}{section.4}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {4.1}True performance of the models}{11}{subsection.4.1}\protected@file@percent }
 \newlabel{sec:true-perf}{{4.1}{11}{True performance of the models}{subsection.4.1}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.2}The gap between observed and true AUC}{11}{subsection.4.2}\protected@file@percent }
-\newlabel{sec:gap}{{4.2}{11}{The gap between observed and true AUC}{subsection.4.2}{}}
 \def\@LN@column{1}
 \@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces True AUC of the final models by number of irrelevant columns, one panel per sample size (mean over the other factors; the dashed line is the best possible AUC of 0.85). TabPFN stays flat, LR and XGBoost fall, and the fall is smaller at larger \(n\).}}{12}{figure.caption.5}\protected@file@percent }
 \newlabel{fig:trueperf}{{1}{12}{True AUC of the final models by number of irrelevant columns, one panel per sample size (mean over the other factors; the dashed line is the best possible AUC of 0.85). TabPFN stays flat, LR and XGBoost fall, and the fall is smaller at larger \(n\)}{figure.caption.5}{}}
@@ -75,6 +73,8 @@
 \newlabel{tbl:gap}{{5}{12}{Mean AUC gap (observed minus true), with standard errors clustered by seed in parentheses. Bold: most pessimistic in the row}{table.caption.6}{}}
 \@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Mean AUC gap (observed minus true) by sample size for each model and estimator, averaged over the other factors. TabPFN is not tuned, so its naive and nested CV coincide; the two are drawn side by side. Standard errors of the overall means are in Table~\ref {tbl:gap}.}}{12}{figure.caption.7}\protected@file@percent }
 \newlabel{fig:gap}{{2}{12}{Mean AUC gap (observed minus true) by sample size for each model and estimator, averaged over the other factors. TabPFN is not tuned, so its naive and nested CV coincide; the two are drawn side by side. Standard errors of the overall means are in \tref {tbl:gap}}{figure.caption.7}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.2}The gap between observed and true AUC}{12}{subsection.4.2}\protected@file@percent }
+\newlabel{sec:gap}{{4.2}{12}{The gap between observed and true AUC}{subsection.4.2}{}}
 \def\@LN@column{1}
 \@writefile{lot}{\contentsline {table}{\numberline {6}{\ignorespaces Mean AUC gap split into the training-size effect and the estimator bias (all 108 conditions; 2160 replications per model for LR and XGBoost, 324 for TabPFN on 3 seeds). Standard errors, clustered by seed, are 0.002 to 0.003 for the gap and the estimator bias of LR and XGBoost, 0.0001 to 0.0008 for their training-size effect, and about 0.005 for TabPFN (only three seeds). Bold: estimator biases of LR and XGBoost more than two standard errors from zero.}}{13}{table.caption.8}\protected@file@percent }
 \newlabel{tbl:split}{{6}{13}{Mean AUC gap split into the training-size effect and the estimator bias (all 108 conditions; 2160 replications per model for LR and XGBoost, 324 for TabPFN on 3 seeds). Standard errors, clustered by seed, are 0.002 to 0.003 for the gap and the estimator bias of LR and XGBoost, 0.0001 to 0.0008 for their training-size effect, and about 0.005 for TabPFN (only three seeds). Bold: estimator biases of LR and XGBoost more than two standard errors from zero}{table.caption.8}{}}
@@ -83,22 +83,22 @@
 \def\@LN@column{1}
 \@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces The total AUC gap (left) is the sum of the training-size effect (middle) and the estimator bias (right), shown by sample size and estimator (LR and XGBoost, all 108 conditions, seeds 0 to 19; standard errors are given under Table~\ref {tbl:split}). The hold-out bias is close to zero at every \(n\), nested CV has a negative bias, and the naive-CV bias is positive at \(n=200\).}}{14}{figure.caption.9}\protected@file@percent }
 \newlabel{fig:split}{{3}{14}{The total AUC gap (left) is the sum of the training-size effect (middle) and the estimator bias (right), shown by sample size and estimator (LR and XGBoost, all 108 conditions, seeds 0 to 19; standard errors are given under \tref {tbl:split}). The hold-out bias is close to zero at every \(n\), nested CV has a negative bias, and the naive-CV bias is positive at \(n=200\)}{figure.caption.9}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.4}How far a single estimate is from the truth}{14}{subsection.4.4}\protected@file@percent }
-\newlabel{sec:spread}{{4.4}{14}{How far a single estimate is from the truth}{subsection.4.4}{}}
 \def\@LN@column{1}
 \@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces Tuning effect (naive minus nested AUC) of LR and XGBoost by sample size and by positive rate, averaged over the other factors. TabPFN is not tuned, so its effect is zero and it is not drawn.}}{15}{figure.caption.10}\protected@file@percent }
 \newlabel{fig:tuning}{{4}{15}{Tuning effect (naive minus nested AUC) of LR and XGBoost by sample size and by positive rate, averaged over the other factors. TabPFN is not tuned, so its effect is zero and it is not drawn}{figure.caption.10}{}}
 \@writefile{lot}{\contentsline {table}{\numberline {7}{\ignorespaces Spread of the AUC gap by sample size and estimator (over all models and conditions together): mean, standard deviation, and share of estimates with an absolute gap above 0.05. Bold: highest SD and share at each \(n\).}}{15}{table.caption.11}\protected@file@percent }
 \newlabel{tbl:spread}{{7}{15}{Spread of the AUC gap by sample size and estimator (over all models and conditions together): mean, standard deviation, and share of estimates with an absolute gap above 0.05. Bold: highest SD and share at each \(n\)}{table.caption.11}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces AUC gap (observed minus true) of single estimates at \(n=200\), by model and estimator. Box: middle half of the estimates; line: median; white dot: mean; whiskers: 5th to 95th percentile; grey band: \(\pm 0.05\).}}{15}{figure.caption.12}\protected@file@percent }
-\newlabel{fig:spread}{{5}{15}{AUC gap (observed minus true) of single estimates at \(n=200\), by model and estimator. Box: middle half of the estimates; line: median; white dot: mean; whiskers: 5th to 95th percentile; grey band: \(\pm 0.05\)}{figure.caption.12}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.4}How far a single estimate is from the truth}{15}{subsection.4.4}\protected@file@percent }
+\newlabel{sec:spread}{{4.4}{15}{How far a single estimate is from the truth}{subsection.4.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.5}Choosing the wrong model}{15}{subsection.4.5}\protected@file@percent }
+\newlabel{sec:choice}{{4.5}{15}{Choosing the wrong model}{subsection.4.5}{}}
 \def\@LN@column{1}
+\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces AUC gap (observed minus true) of single estimates at \(n=200\), by model and estimator. Box: middle half of the estimates; line: median; white dot: mean; whiskers: 5th to 95th percentile; grey band: \(\pm 0.05\).}}{16}{figure.caption.12}\protected@file@percent }
+\newlabel{fig:spread}{{5}{16}{AUC gap (observed minus true) of single estimates at \(n=200\), by model and estimator. Box: middle half of the estimates; line: median; white dot: mean; whiskers: 5th to 95th percentile; grey band: \(\pm 0.05\)}{figure.caption.12}{}}
 \@writefile{lot}{\contentsline {table}{\numberline {8}{\ignorespaces Percentage of replications in which the estimator picks the wrong model, by AUC. In brackets: how often the first model of the pair is truly better. Bold: lowest in the row.}}{16}{table.caption.13}\protected@file@percent }
 \newlabel{tbl:choice}{{8}{16}{Percentage of replications in which the estimator picks the wrong model, by AUC. In brackets: how often the first model of the pair is truly better. Bold: lowest in the row}{table.caption.13}{}}
 \@writefile{lof}{\contentsline {figure}{\numberline {6}{\ignorespaces Share of replications in which the observed best of the three models is not the truly best one, by sample size (left) and by positive rate (right). Nested CV is wrong least often at every level.}}{16}{figure.caption.14}\protected@file@percent }
 \newlabel{fig:choice}{{6}{16}{Share of replications in which the observed best of the three models is not the truly best one, by sample size (left) and by positive rate (right). Nested CV is wrong least often at every level}{figure.caption.14}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.5}Choosing the wrong model}{16}{subsection.4.5}\protected@file@percent }
-\newlabel{sec:choice}{{4.5}{16}{Choosing the wrong model}{subsection.4.5}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {4.6}PR-AUC and the other metrics}{16}{subsection.4.6}\protected@file@percent }
 \newlabel{sec:metrics-res}{{4.6}{16}{PR-AUC and the other metrics}{subsection.4.6}{}}
 \def\@LN@column{1}
@@ -111,16 +111,16 @@
 \def\@LN@column{1}
 \@writefile{lot}{\contentsline {table}{\numberline {9}{\ignorespaces Largest change in a mean AUC gap and the number of gaps (of 8) that keep their sign under each check, compared with the main design on the same conditions (all conditions for the fitted-LR truth, the same 24 conditions and seeds 0 to 39 for the others).}}{18}{table.caption.17}\protected@file@percent }
 \newlabel{tbl:robust-change}{{9}{18}{Largest change in a mean AUC gap and the number of gaps (of 8) that keep their sign under each check, compared with the main design on the same conditions (all conditions for the fitted-LR truth, the same 24 conditions and seeds 0 to 39 for the others)}{table.caption.17}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {10}{\ignorespaces Which findings held under the four checks: other rule weights, a weaker signal, the fitted-LR truth and real data. Bold: findings that did not fully hold.}}{18}{table.caption.18}\protected@file@percent }
-\newlabel{tbl:robust-summary}{{10}{18}{Which findings held under the four checks: other rule weights, a weaker signal, the fitted-LR truth and real data. Bold: findings that did not fully hold}{table.caption.18}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.8}Real data}{18}{subsection.4.8}\protected@file@percent }
+\newlabel{sec:real}{{4.8}{18}{Real data}{subsection.4.8}{}}
 \def\@LN@column{1}
+\@writefile{lot}{\contentsline {table}{\numberline {10}{\ignorespaces Which findings held under the four checks: other rule weights, a weaker signal, the fitted-LR truth and real data. Bold: findings that did not fully hold.}}{19}{table.caption.18}\protected@file@percent }
+\newlabel{tbl:robust-summary}{{10}{19}{Which findings held under the four checks: other rule weights, a weaker signal, the fitted-LR truth and real data. Bold: findings that did not fully hold}{table.caption.18}{}}
 \@writefile{lot}{\contentsline {table}{\numberline {11}{\ignorespaces Main findings in the simulation and on the two real datasets (240 replications per model on each real dataset). The gaps are observed minus true (simulation) or minus reference score (real data). Bold: positive mean gaps, and the lowest rate of wrong choice for each dataset.}}{19}{table.caption.19}\protected@file@percent }
 \newlabel{tbl:real}{{11}{19}{Main findings in the simulation and on the two real datasets (240 replications per model on each real dataset). The gaps are observed minus true (simulation) or minus reference score (real data). Bold: positive mean gaps, and the lowest rate of wrong choice for each dataset}{table.caption.19}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {9}{\ignorespaces Share of AUC estimates more than 0.05 from the truth (simulation) or from the reference score (real data) at \(n=200\).}}{19}{figure.caption.20}\protected@file@percent }
-\newlabel{fig:real-misses}{{9}{19}{Share of AUC estimates more than 0.05 from the truth (simulation) or from the reference score (real data) at \(n=200\)}{figure.caption.20}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.8}Real data}{19}{subsection.4.8}\protected@file@percent }
-\newlabel{sec:real}{{4.8}{19}{Real data}{subsection.4.8}{}}
 \def\@LN@column{1}
+\@writefile{lof}{\contentsline {figure}{\numberline {9}{\ignorespaces Share of AUC estimates more than 0.05 from the truth (simulation) or from the reference score (real data) at \(n=200\).}}{20}{figure.caption.20}\protected@file@percent }
+\newlabel{fig:real-misses}{{9}{20}{Share of AUC estimates more than 0.05 from the truth (simulation) or from the reference score (real data) at \(n=200\)}{figure.caption.20}{}}
 \@writefile{lof}{\contentsline {figure}{\numberline {10}{\ignorespaces Mean AUC gap by sample size and estimator in the simulation and on the two real datasets, averaged over models. On the real datasets, differences smaller than the uncertainty of the reference score cannot be interpreted: about \(\pm 0.014\) (credit) and \(\pm 0.022\) (Telco) (1.96 standard errors of the reference AUC).}}{20}{figure.caption.21}\protected@file@percent }
 \newlabel{fig:real-gap}{{10}{20}{Mean AUC gap by sample size and estimator in the simulation and on the two real datasets, averaged over models. On the real datasets, differences smaller than the uncertainty of the reference score cannot be interpreted: about \(\pm 0.014\) (credit) and \(\pm 0.022\) (Telco) (1.96 standard errors of the reference AUC)}{figure.caption.21}{}}
 \@writefile{toc}{\contentsline {section}{\numberline {5}Discussion}{20}{section.5}\protected@file@percent }
@@ -135,9 +135,9 @@
 \def\@LN@column{1}
 \@writefile{lot}{\contentsline {table}{\numberline {12}{\ignorespaces The hypotheses of Section~\ref {sec:hyp} and what the results show.}}{24}{table.caption.22}\protected@file@percent }
 \newlabel{tbl:hyp}{{12}{24}{The hypotheses of \sref {sec:hyp} and what the results show}{table.caption.22}{}}
-\newlabel{data-availability}{{7}{24}{}{table.caption.22}{}}
-\@writefile{toc}{\contentsline {section}{Data availability}{24}{table.caption.22}\protected@file@percent }
 \def\@LN@column{1}
+\newlabel{data-availability}{{7}{25}{}{table.caption.22}{}}
+\@writefile{toc}{\contentsline {section}{Data availability}{25}{table.caption.22}\protected@file@percent }
 \newlabel{references}{{7}{25}{}{table.caption.22}{}}
 \@writefile{toc}{\contentsline {section}{References}{25}{table.caption.22}\protected@file@percent }
 \def\@LN@column{1}

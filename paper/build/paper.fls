@@ -436,10 +436,6 @@ INPUT /Users/master/Documents/private/projects/when-do-common-evaluations-deceiv
 INPUT /Users/master/Documents/private/projects/when-do-common-evaluations-deceive/paper/figures/fig_choice.pdf
 INPUT /Users/master/Documents/private/projects/when-do-common-evaluations-deceive/paper/figures/fig_choice.pdf
 INPUT /Users/master/Documents/private/projects/when-do-common-evaluations-deceive/paper/figures/fig_choice.pdf
-INPUT /Users/master/Documents/private/projects/when-do-common-evaluations-deceive/paper/figures/fig_prauc.pdf
-INPUT /Users/master/Documents/private/projects/when-do-common-evaluations-deceive/paper/figures/fig_prauc.pdf
-INPUT /Users/master/Documents/private/projects/when-do-common-evaluations-deceive/paper/figures/fig_prauc.pdf
-INPUT /Users/master/Documents/private/projects/when-do-common-evaluations-deceive/paper/figures/fig_prauc.pdf
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/vf/public/newtx/ntxmia.vf
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/public/newtx/txmiaX.tfm
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/public/newtx/txmiaSTbb.tfm
@@ -448,6 +444,10 @@ INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/public/newtx/ntx-Regular-tlf-
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/vf/public/newtx/ntxsy.vf
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/public/newtx/txsys.tfm
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/public/newtx/txex-bar.tfm
+INPUT /Users/master/Documents/private/projects/when-do-common-evaluations-deceive/paper/figures/fig_prauc.pdf
+INPUT /Users/master/Documents/private/projects/when-do-common-evaluations-deceive/paper/figures/fig_prauc.pdf
+INPUT /Users/master/Documents/private/projects/when-do-common-evaluations-deceive/paper/figures/fig_prauc.pdf
+INPUT /Users/master/Documents/private/projects/when-do-common-evaluations-deceive/paper/figures/fig_prauc.pdf
 INPUT /Users/master/Documents/private/projects/when-do-common-evaluations-deceive/paper/figures/fig_apbias.pdf
 INPUT /Users/master/Documents/private/projects/when-do-common-evaluations-deceive/paper/figures/fig_apbias.pdf
 INPUT /Users/master/Documents/private/projects/when-do-common-evaluations-deceive/paper/figures/fig_apbias.pdf
