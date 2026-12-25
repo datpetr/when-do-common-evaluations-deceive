@@ -68,7 +68,7 @@ The last column of \tref{tbl:split} gives the estimator bias. For the hold-out i
 
 ![The total AUC gap (left) is the sum of the training-size effect (middle) and the estimator bias (right), shown by sample size and estimator (LR and XGBoost, all 108 conditions, seeds 0 to 19; standard errors are given under \tref{tbl:split}). The hold-out bias is close to zero at every $n$, nested CV has a negative bias, and the naive-CV bias is positive at $n=200$.](figures/fig_split.pdf){#fig:split}
 
-The *tuning effect* is the naive-CV estimate minus the nested-CV estimate. It is $+0.018$ AUC for LR, $+0.017$ for XGBoost and zero for TabPFN, which is not tuned. In PR-AUC it is $+0.016$ for LR and $+0.011$ for XGBoost. It is three to four times as large at $n=200$ as at $n=1000$, and it is larger when positives are rare (\fref{fig:tuning}). LR tunes one setting and XGBoost five, yet their effects are almost the same (RQ2). In naive CV the tuning effect partly cancels the training-size effect, which is why naive CV looks almost unbiased for XGBoost (gap $-0.003$) while nested CV looks pessimistic (gap $-0.021$). The split agrees: the estimator bias of naive CV is higher than that of nested CV by 0.018 for LR and 0.015 for XGBoost, close to the tuning effect.
+The *tuning effect* is the naive-CV estimate minus the nested-CV estimate. It is $+0.018$ AUC for LR, $+0.017$ for XGBoost and zero for TabPFN, which is not tuned. In PR-AUC it is $+0.016$ for LR and $+0.011$ for XGBoost. It is three to four and a half times as large at $n=200$ as at $n=1000$, and it is larger when positives are rare (\fref{fig:tuning}). LR tunes one setting and XGBoost five, yet their effects are almost the same (RQ2). In naive CV the tuning effect partly cancels the training-size effect, which is why naive CV looks almost unbiased for XGBoost (gap $-0.003$) while nested CV looks pessimistic (gap $-0.021$). The split agrees: the estimator bias of naive CV is higher than that of nested CV by 0.018 for LR and 0.015 for XGBoost, close to the tuning effect.
 
 ![Tuning effect (naive minus nested AUC) of LR and XGBoost by sample size and by positive rate, averaged over the other factors. TabPFN is not tuned, so its effect is zero and it is not drawn.](figures/fig_tuning.pdf){#fig:tuning}
 
@@ -76,7 +76,7 @@ The *tuning effect* is the naive-CV estimate minus the nested-CV estimate. It is
 
 The average gap is small, but a single estimate can be far off (\tref{tbl:spread}, \fref{fig:spread}). At $n=200$, the standard deviation of the AUC gap is about 0.07 for naive and nested CV and 0.10 for the hold-out. This is much larger than the mean gap. The share of estimates that are off by more than 0.05 is 36% for naive CV, 40% for nested CV and 56% for the hold-out. More data helps: at $n=1000$ these shares are 5%, 7% and 14%.
 
-This spread is mostly random variation between replications, not a difference between conditions. The spread within one condition is already 80% to 85% of the total spread. The hold-out varies the most, 1.4 to 1.7 times as much as naive CV. Rare positives make every estimator much less precise: at a 5% rate and $n=200$, 62% to 75% of the estimates are off by more than 0.05 (RQ4).
+This spread is mostly random variation between replications, not a difference between conditions. The spread within one condition is already at least 94% of the total spread. The hold-out varies the most, 1.4 to 1.7 times as much as naive CV. Rare positives make every estimator much less precise: at a 5% rate and $n=200$, 62% to 75% of the estimates are off by more than 0.05 (RQ4).
 
 | $n$ | Estimator | Mean gap | SD | % off by $>0.05$ |
 |---|---|---|---|---|
@@ -151,7 +151,7 @@ A regression of the PR-AUC gap on the same factors (\sref{sec:analysis}) confirm
 | Tuning effect positive | held | held | held | held |
 | Nested CV wrong least often | held | held | held | held |
 | Hold-out PR-AUC optimistic | held | held | held | held |
-| Mean AUC gaps negative | held | held | held | **Telco only** |
+| Mean AUC gaps negative | **mostly** | **mostly** | held | **Telco only** |
 | Hold-out beats naive CV | held | held | **reversed** | **mixed** |
 | Often off by $>0.05$ | held | held | held | held |
 
@@ -182,6 +182,6 @@ A single estimate at $n=200$ is far from the reference: the standard deviation o
 
 Nested CV also picks the wrong model least often (32% on credit and 34% on Telco, against 46% and 65% for naive CV; \fref{fig:real-choice}). The hold-out PR-AUC gap is positive and falls with the sample size (credit $+0.038$ at $n=200$, $+0.023$ at $n=500$, $+0.011$ at $n=1000$; Telco $+0.024$, $+0.015$, $+0.004$).
 
-Two things differ. The mean AUC gaps are not mostly negative on credit: naive CV is optimistic for LR ($+0.011$) and XGBoost ($+0.008$), and nested CV is within 0.007 of zero, so the strong pessimism of nested CV in the simulation does not appear there. This is no larger than the uncertainty of the reference score, so we cannot say whether it is a real difference. On Telco, whose covariates are those of the simulation, the signs agree: all nine mean gaps are negative or zero and nested CV is the most pessimistic for LR and XGBoost (\fref{fig:real-gap}). The rate of wrong model choice is higher on real data, 60% to 81% at $n=200$ on credit, partly because the three models are closer to each other there and the reference ranking is itself uncertain.
+Two things differ. Not all mean AUC gaps are negative on credit: naive CV is optimistic for LR ($+0.011$) and XGBoost ($+0.008$), and nested CV is within 0.007 of zero, so the strong pessimism of nested CV in the simulation does not appear there. This is no larger than the uncertainty of the reference score, so we cannot say whether it is a real difference. On Telco, whose covariates are those of the simulation, the signs agree: all nine mean gaps are negative or zero and nested CV is the most pessimistic for LR and XGBoost (\fref{fig:real-gap}). The rate of wrong model choice is higher on real data, 60% to 81% at $n=200$ on credit, partly because the three models are closer to each other there and the reference ranking is itself uncertain.
 
 ![Mean AUC gap by sample size and estimator in the simulation and on the two real datasets, averaged over models. On the real datasets, differences smaller than the uncertainty of the reference score cannot be interpreted: about $\pm0.014$ (credit) and $\pm0.022$ (Telco) (1.96 standard errors of the reference AUC).](figures/fig_real_gap.pdf){#fig:real-gap}

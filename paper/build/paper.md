@@ -171,7 +171,7 @@ For both CV estimators, the out-of-fold predictions of all $n$ customers are poo
 
 The *true performance* of a model is that of the final model, fitted on all $n$ training customers with the same tuning, on the customers of the truth pool. Each truth customer enters twice, as a positive with weight $p(x)$ and as a negative with weight $1-p(x)$. Every metric is therefore the exact expectation under the known $p(x)$ over the truth pool, and no sampled labels are involved.
 
-We compute six metrics: ROC-AUC, PR-AUC (average precision), the Brier score, the log loss, F1 and accuracy. F1 and accuracy use the positive rate of the training sample as the threshold. ROC-AUC, PR-AUC, the Brier score and the log loss are primary; F1 and accuracy depend on a threshold and vary a lot when positives are few, so they are secondary. The *gap* of an estimate is *observed minus true*: for a metric $M$, replication $r$ and estimator $e$,
+We compute six metrics: ROC-AUC, PR-AUC (average precision), the Brier score, the log loss, F1 and accuracy. F1 and accuracy use the positive rate of the training sample as the threshold. ROC-AUC, PR-AUC, the Brier score and the log loss are primary; F1 and accuracy depend on a threshold, so they are secondary. The *gap* of an estimate is *observed minus true*: for a metric $M$, replication $r$ and estimator $e$,
 
 $$g_{r,e}=\hat{M}_{r,e}-M_r,$$
 
@@ -266,7 +266,7 @@ The last column of \tref{tbl:split} gives the estimator bias. For the hold-out i
 
 ![The total AUC gap (left) is the sum of the training-size effect (middle) and the estimator bias (right), shown by sample size and estimator (LR and XGBoost, all 108 conditions, seeds 0 to 19; standard errors are given under \tref{tbl:split}). The hold-out bias is close to zero at every $n$, nested CV has a negative bias, and the naive-CV bias is positive at $n=200$.](figures/fig_split.pdf){#fig:split}
 
-The *tuning effect* is the naive-CV estimate minus the nested-CV estimate. It is $+0.018$ AUC for LR, $+0.017$ for XGBoost and zero for TabPFN, which is not tuned. In PR-AUC it is $+0.016$ for LR and $+0.011$ for XGBoost. It is three to four times as large at $n=200$ as at $n=1000$, and it is larger when positives are rare (\fref{fig:tuning}). LR tunes one setting and XGBoost five, yet their effects are almost the same (RQ2). In naive CV the tuning effect partly cancels the training-size effect, which is why naive CV looks almost unbiased for XGBoost (gap $-0.003$) while nested CV looks pessimistic (gap $-0.021$). The split agrees: the estimator bias of naive CV is higher than that of nested CV by 0.018 for LR and 0.015 for XGBoost, close to the tuning effect.
+The *tuning effect* is the naive-CV estimate minus the nested-CV estimate. It is $+0.018$ AUC for LR, $+0.017$ for XGBoost and zero for TabPFN, which is not tuned. In PR-AUC it is $+0.016$ for LR and $+0.011$ for XGBoost. It is three to four and a half times as large at $n=200$ as at $n=1000$, and it is larger when positives are rare (\fref{fig:tuning}). LR tunes one setting and XGBoost five, yet their effects are almost the same (RQ2). In naive CV the tuning effect partly cancels the training-size effect, which is why naive CV looks almost unbiased for XGBoost (gap $-0.003$) while nested CV looks pessimistic (gap $-0.021$). The split agrees: the estimator bias of naive CV is higher than that of nested CV by 0.018 for LR and 0.015 for XGBoost, close to the tuning effect.
 
 ![Tuning effect (naive minus nested AUC) of LR and XGBoost by sample size and by positive rate, averaged over the other factors. TabPFN is not tuned, so its effect is zero and it is not drawn.](figures/fig_tuning.pdf){#fig:tuning}
 
@@ -274,7 +274,7 @@ The *tuning effect* is the naive-CV estimate minus the nested-CV estimate. It is
 
 The average gap is small, but a single estimate can be far off (\tref{tbl:spread}, \fref{fig:spread}). At $n=200$, the standard deviation of the AUC gap is about 0.07 for naive and nested CV and 0.10 for the hold-out. This is much larger than the mean gap. The share of estimates that are off by more than 0.05 is 36% for naive CV, 40% for nested CV and 56% for the hold-out. More data helps: at $n=1000$ these shares are 5%, 7% and 14%.
 
-This spread is mostly random variation between replications, not a difference between conditions. The spread within one condition is already 80% to 85% of the total spread. The hold-out varies the most, 1.4 to 1.7 times as much as naive CV. Rare positives make every estimator much less precise: at a 5% rate and $n=200$, 62% to 75% of the estimates are off by more than 0.05 (RQ4).
+This spread is mostly random variation between replications, not a difference between conditions. The spread within one condition is already at least 94% of the total spread. The hold-out varies the most, 1.4 to 1.7 times as much as naive CV. Rare positives make every estimator much less precise: at a 5% rate and $n=200$, 62% to 75% of the estimates are off by more than 0.05 (RQ4).
 
 | $n$ | Estimator | Mean gap | SD | % off by $>0.05$ |
 |---|---|---|---|---|
@@ -349,7 +349,7 @@ A regression of the PR-AUC gap on the same factors (\sref{sec:analysis}) confirm
 | Tuning effect positive | held | held | held | held |
 | Nested CV wrong least often | held | held | held | held |
 | Hold-out PR-AUC optimistic | held | held | held | held |
-| Mean AUC gaps negative | held | held | held | **Telco only** |
+| Mean AUC gaps negative | **mostly** | **mostly** | held | **Telco only** |
 | Hold-out beats naive CV | held | held | **reversed** | **mixed** |
 | Often off by $>0.05$ | held | held | held | held |
 
@@ -380,7 +380,7 @@ A single estimate at $n=200$ is far from the reference: the standard deviation o
 
 Nested CV also picks the wrong model least often (32% on credit and 34% on Telco, against 46% and 65% for naive CV; \fref{fig:real-choice}). The hold-out PR-AUC gap is positive and falls with the sample size (credit $+0.038$ at $n=200$, $+0.023$ at $n=500$, $+0.011$ at $n=1000$; Telco $+0.024$, $+0.015$, $+0.004$).
 
-Two things differ. The mean AUC gaps are not mostly negative on credit: naive CV is optimistic for LR ($+0.011$) and XGBoost ($+0.008$), and nested CV is within 0.007 of zero, so the strong pessimism of nested CV in the simulation does not appear there. This is no larger than the uncertainty of the reference score, so we cannot say whether it is a real difference. On Telco, whose covariates are those of the simulation, the signs agree: all nine mean gaps are negative or zero and nested CV is the most pessimistic for LR and XGBoost (\fref{fig:real-gap}). The rate of wrong model choice is higher on real data, 60% to 81% at $n=200$ on credit, partly because the three models are closer to each other there and the reference ranking is itself uncertain.
+Two things differ. Not all mean AUC gaps are negative on credit: naive CV is optimistic for LR ($+0.011$) and XGBoost ($+0.008$), and nested CV is within 0.007 of zero, so the strong pessimism of nested CV in the simulation does not appear there. This is no larger than the uncertainty of the reference score, so we cannot say whether it is a real difference. On Telco, whose covariates are those of the simulation, the signs agree: all nine mean gaps are negative or zero and nested CV is the most pessimistic for LR and XGBoost (\fref{fig:real-gap}). The rate of wrong model choice is higher on real data, 60% to 81% at $n=200$ on credit, partly because the three models are closer to each other there and the reference ranking is itself uncertain.
 
 ![Mean AUC gap by sample size and estimator in the simulation and on the two real datasets, averaged over models. On the real datasets, differences smaller than the uncertainty of the reference score cannot be interpreted: about $\pm0.014$ (credit) and $\pm0.022$ (Telco) (1.96 standard errors of the reference AUC).](figures/fig_real_gap.pdf){#fig:real-gap}
 
@@ -397,7 +397,7 @@ Two things differ. The mean AUC gaps are not mostly negative on credit: naive CV
 
 **Tuning and the number of hyperparameters.** The tuning effect is clearly positive for the tuned models and zero for the untuned TabPFN. LR and XGBoost, however, show almost the same tuning effect although XGBoost has five tuned settings and LR one. The two searches evaluate a similar number of candidates (5 and 8), so the study separates tuned from untuned models, but not the number of hyperparameters from the size of the search (RQ2).
 
-**Metrics under imbalance.** PR-AUC is optimistic for the hold-out at low positive rates, and the effect is largest at $n=200$, where the hold-out contains only a handful of positives. The reason is that average precision computed from few positives is biased upwards: with a score of known quality the bias is as large as the observed gap, whereas the ROC-AUC shows none (\fref{fig:apbias}). The probability metrics show the same pessimism as ROC-AUC, and F1 and accuracy have small gaps but vary a lot when positives are few (RQ3).
+**Metrics under imbalance.** PR-AUC is optimistic for the hold-out at low positive rates, and the effect is largest at $n=200$, where the hold-out contains only a handful of positives. The reason is that average precision computed from few positives is biased upwards: with a score of known quality the bias is as large as the observed gap, whereas the ROC-AUC shows none (\fref{fig:apbias}). The probability metrics show the same pessimism as ROC-AUC, and F1 and accuracy have small gaps (RQ3).
 
 **Do the patterns appear on real data?** Partly (RQ5, \sref{sec:real}). The findings that reappear (the tuning effect, the spread of single estimates, the advantage of nested CV in model choice and the hold-out PR-AUC optimism) depend on the mechanism (selection on the scoring folds, few observations, few positives) and not on the particular rule. The levels of the mean gaps do not carry over, and the reference score is too uncertain to interpret them, so the real-data check supports the direction of the findings, not their size. The magnitudes found in the simulation hold for the simulated rules only.
 
@@ -427,7 +427,7 @@ Naive cross-validation, which tunes on the scoring folds, scored 0.017 to 0.018 
 |----|----------------------------------|----------|
 | H1 | Naive CV was not optimistic on average: its mean gap was $-0.0033$ to $-0.0166$, and all nine mean gaps were negative. The hold-out was pessimistic ($-0.0105$ to $-0.0164$). Gaps were larger with smaller samples, more irrelevant columns and rarer positives, but the effect of sample size was not clear for naive CV. | Partly |
 | H2 | The tuning effect was positive for LR ($+0.018$) and XGBoost ($+0.017$) and zero for TabPFN. It was not larger for XGBoost. | Partly |
-| H3 | The hold-out overstated PR-AUC, by $+0.100$ at $n=200$ and a 5% positive rate, and ROC-AUC showed no such bias. The gaps of F1 and accuracy were small (below 0.015). The spread of PR-AUC was not compared with that of ROC-AUC. | Partly |
+| H3 | The hold-out overstated PR-AUC, by $+0.100$ at $n=200$ and a 5% positive rate, and ROC-AUC showed no such bias. The gaps of F1 and accuracy were small (below 0.015), and at $n=200$ and a 5% positive rate they varied less than ROC-AUC. The spread of PR-AUC was not compared with that of ROC-AUC. | Partly |
 | H4 | At $n=200$, 36% (naive CV), 40% (nested CV) and 56% (hold-out) of the estimates were off by more than 0.05. The standard deviation of the gap was 0.10 for the hold-out and 0.07 for CV. Nested CV picked the wrong best model least often (25%, against 39% and 36%). | Yes |
 | H5 | The tuning effect, the large spread of single estimates and the advantage of nested CV in model choice reappeared. The mean gaps did not: naive CV was optimistic for LR and XGBoost on the credit data. | Partly |
 

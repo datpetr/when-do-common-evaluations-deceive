@@ -79,7 +79,7 @@ For both CV estimators, the out-of-fold predictions of all $n$ customers are poo
 
 The *true performance* of a model is that of the final model, fitted on all $n$ training customers with the same tuning, on the customers of the truth pool. Each truth customer enters twice, as a positive with weight $p(x)$ and as a negative with weight $1-p(x)$. Every metric is therefore the exact expectation under the known $p(x)$ over the truth pool, and no sampled labels are involved.
 
-We compute six metrics: ROC-AUC, PR-AUC (average precision), the Brier score, the log loss, F1 and accuracy. F1 and accuracy use the positive rate of the training sample as the threshold. ROC-AUC, PR-AUC, the Brier score and the log loss are primary; F1 and accuracy depend on a threshold and vary a lot when positives are few, so they are secondary. The *gap* of an estimate is *observed minus true*: for a metric $M$, replication $r$ and estimator $e$,
+We compute six metrics: ROC-AUC, PR-AUC (average precision), the Brier score, the log loss, F1 and accuracy. F1 and accuracy use the positive rate of the training sample as the threshold. ROC-AUC, PR-AUC, the Brier score and the log loss are primary; F1 and accuracy depend on a threshold, so they are secondary. The *gap* of an estimate is *observed minus true*: for a metric $M$, replication $r$ and estimator $e$,
 
 $$g_{r,e}=\hat{M}_{r,e}-M_r,$$
 

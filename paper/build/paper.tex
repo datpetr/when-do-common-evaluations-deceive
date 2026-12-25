@@ -25,7 +25,7 @@
 \usepackage{titlesec}
 \usepackage[colorlinks=true,linkcolor=blue!60!black,urlcolor=blue!60!black,citecolor=blue!60!black]{hyperref}
 
-\graphicspath{{/home/master/Documents/private/projects/when-do-common-evaluations-deceive/paper/}}
+\graphicspath{{/Users/master/Documents/private/projects/when-do-common-evaluations-deceive/paper/}}
 \newcommand{\sref}[1]{Section~\ref{#1}}
 \newcommand{\tref}[1]{Table~\ref{#1}}
 \newcommand{\fref}[1]{Figure~\ref{#1}}
@@ -613,9 +613,9 @@ We compute six metrics: ROC-AUC, PR-AUC (average precision), the Brier
 score, the log loss, F1 and accuracy. F1 and accuracy use the positive
 rate of the training sample as the threshold. ROC-AUC, PR-AUC, the Brier
 score and the log loss are primary; F1 and accuracy depend on a
-threshold and vary a lot when positives are few, so they are secondary.
-The \emph{gap} of an estimate is \emph{observed minus true}: for a
-metric \(M\), replication \(r\) and estimator \(e\),
+threshold, so they are secondary. The \emph{gap} of an estimate is
+\emph{observed minus true}: for a metric \(M\), replication \(r\) and
+estimator \(e\),
 
 \[g_{r,e}=\hat{M}_{r,e}-M_r,\]
 
@@ -760,7 +760,11 @@ TabPFN & \textbf{0.828} & \textbf{0.807} & \textbf{0.842} & \textbf{0.829} & \te
 
 \begin{figure}
 \centering
-\pandocbounded{\includegraphics[keepaspectratio,alt={True AUC of the final models by number of irrelevant columns, one panel per sample size (mean over the other factors; the dashed line is the best possible AUC of 0.85). TabPFN stays flat, LR and XGBoost fall, and the fall is smaller at larger n.}]{figures/fig_trueperf.pdf}}
+\pandocbounded{\includegraphics[keepaspectratio,alt={True AUC of the
+final models by number of irrelevant columns, one panel per sample size
+(mean over the other factors; the dashed line is the best possible AUC
+of 0.85). TabPFN stays flat, LR and XGBoost fall, and the fall is
+smaller at larger n.}]{figures/fig_trueperf.pdf}}
 \caption{True AUC of the final models by number of irrelevant columns,
 one panel per sample size (mean over the other factors; the dashed line
 is the best possible AUC of 0.85). TabPFN stays flat, LR and XGBoost
@@ -793,7 +797,11 @@ TabPFN & \(\mathbf{-0.0166}\) (0.0012) & \(\mathbf{-0.0166}\) (0.0012) & \(-0.01
 
 \begin{figure}
 \centering
-\pandocbounded{\includegraphics[keepaspectratio,alt={Mean AUC gap (observed minus true) by sample size for each model and estimator, averaged over the other factors. TabPFN is not tuned, so its naive and nested CV coincide; the two are drawn side by side. Standard errors of the overall means are in .}]{figures/fig_gap.pdf}}
+\pandocbounded{\includegraphics[keepaspectratio,alt={Mean AUC gap
+(observed minus true) by sample size for each model and estimator,
+averaged over the other factors. TabPFN is not tuned, so its naive and
+nested CV coincide; the two are drawn side by side. Standard errors of
+the overall means are in .}]{figures/fig_gap.pdf}}
 \caption{Mean AUC gap (observed minus true) by sample size for each
 model and estimator, averaged over the other factors. TabPFN is not
 tuned, so its naive and nested CV coincide; the two are drawn side by
@@ -914,7 +922,13 @@ positive for all three models, from \(+0.032\) to \(+0.043\)
 
 \begin{figure}
 \centering
-\pandocbounded{\includegraphics[keepaspectratio,alt={The total AUC gap (left) is the sum of the training-size effect (middle) and the estimator bias (right), shown by sample size and estimator (LR and XGBoost, all 108 conditions, seeds 0 to 19; standard errors are given under ). The hold-out bias is close to zero at every n, nested CV has a negative bias, and the naive-CV bias is positive at n=200.}]{figures/fig_split.pdf}}
+\pandocbounded{\includegraphics[keepaspectratio,alt={The total AUC gap
+(left) is the sum of the training-size effect (middle) and the estimator
+bias (right), shown by sample size and estimator (LR and XGBoost, all
+108 conditions, seeds 0 to 19; standard errors are given under ). The
+hold-out bias is close to zero at every n, nested CV has a negative
+bias, and the naive-CV bias is positive at
+n=200.}]{figures/fig_split.pdf}}
 \caption{The total AUC gap (left) is the sum of the training-size effect
 (middle) and the estimator bias (right), shown by sample size and
 estimator (LR and XGBoost, all 108 conditions, seeds 0 to 19; standard
@@ -926,8 +940,8 @@ bias is positive at \(n=200\).}\label{fig:split}
 The \emph{tuning effect} is the naive-CV estimate minus the nested-CV
 estimate. It is \(+0.018\) AUC for LR, \(+0.017\) for XGBoost and zero
 for TabPFN, which is not tuned. In PR-AUC it is \(+0.016\) for LR and
-\(+0.011\) for XGBoost. It is three to four times as large at \(n=200\)
-as at \(n=1000\), and it is larger when positives are rare
+\(+0.011\) for XGBoost. It is three to four and a half times as large at
+\(n=200\) as at \(n=1000\), and it is larger when positives are rare
 (\fref{fig:tuning}). LR tunes one setting and XGBoost five, yet their
 effects are almost the same (RQ2). In naive CV the tuning effect partly
 cancels the training-size effect, which is why naive CV looks almost
@@ -938,7 +952,10 @@ close to the tuning effect.
 
 \begin{figure}
 \centering
-\pandocbounded{\includegraphics[keepaspectratio,alt={Tuning effect (naive minus nested AUC) of LR and XGBoost by sample size and by positive rate, averaged over the other factors. TabPFN is not tuned, so its effect is zero and it is not drawn.}]{figures/fig_tuning.pdf}}
+\pandocbounded{\includegraphics[keepaspectratio,alt={Tuning effect
+(naive minus nested AUC) of LR and XGBoost by sample size and by
+positive rate, averaged over the other factors. TabPFN is not tuned, so
+its effect is zero and it is not drawn.}]{figures/fig_tuning.pdf}}
 \caption{Tuning effect (naive minus nested AUC) of LR and XGBoost by
 sample size and by positive rate, averaged over the other factors.
 TabPFN is not tuned, so its effect is zero and it is not
@@ -958,7 +975,7 @@ these shares are 5\%, 7\% and 14\%.
 
 This spread is mostly random variation between replications, not a
 difference between conditions. The spread within one condition is
-already 80\% to 85\% of the total spread. The hold-out varies the most,
+already at least 94\% of the total spread. The hold-out varies the most,
 1.4 to 1.7 times as much as naive CV. Rare positives make every
 estimator much less precise: at a 5\% rate and \(n=200\), 62\% to 75\%
 of the estimates are off by more than 0.05 (RQ4).
@@ -986,7 +1003,11 @@ of the estimates are off by more than 0.05 (RQ4).
 
 \begin{figure}
 \centering
-\pandocbounded{\includegraphics[keepaspectratio,alt={AUC gap (observed minus true) of single estimates at n=200, by model and estimator. Box: middle half of the estimates; line: median; white dot: mean; whiskers: 5th to 95th percentile; grey band: \textbackslash pm0.05.}]{figures/fig_spread.pdf}}
+\pandocbounded{\includegraphics[keepaspectratio,alt={AUC gap (observed
+minus true) of single estimates at n=200, by model and estimator. Box:
+middle half of the estimates; line: median; white dot: mean; whiskers:
+5th to 95th percentile; grey band: \textbackslash
+pm0.05.}]{figures/fig_spread.pdf}}
 \caption{AUC gap (observed minus true) of single estimates at \(n=200\),
 by model and estimator. Box: middle half of the estimates; line: median;
 white dot: mean; whiskers: 5th to 95th percentile; grey band:
@@ -1026,7 +1047,11 @@ XGBoost vs LR (64.8\%) & \textbf{30.9} & 31.4 & 34.8 \\
 
 \begin{figure}
 \centering
-\pandocbounded{\includegraphics[keepaspectratio,alt={Share of replications in which the observed best of the three models is not the truly best one, by sample size (left) and by positive rate (right). Nested CV is wrong least often at every level.}]{figures/fig_choice.pdf}}
+\pandocbounded{\includegraphics[keepaspectratio,alt={Share of
+replications in which the observed best of the three models is not the
+truly best one, by sample size (left) and by positive rate (right).
+Nested CV is wrong least often at every
+level.}]{figures/fig_choice.pdf}}
 \caption{Share of replications in which the observed best of the three
 models is not the truly best one, by sample size (left) and by positive
 rate (right). Nested CV is wrong least often at every
@@ -1046,7 +1071,10 @@ three models behave alike (RQ3).
 
 \begin{figure}
 \centering
-\pandocbounded{\includegraphics[keepaspectratio,alt={Mean PR-AUC gap by sample size, one panel per positive rate (averaged over models). The gap of the hold-out is positive and large where positives are rare, and it falls as n grows.}]{figures/fig_prauc.pdf}}
+\pandocbounded{\includegraphics[keepaspectratio,alt={Mean PR-AUC gap by
+sample size, one panel per positive rate (averaged over models). The gap
+of the hold-out is positive and large where positives are rare, and it
+falls as n grows.}]{figures/fig_prauc.pdf}}
 \caption{Mean PR-AUC gap by sample size, one panel per positive rate
 (averaged over models). The gap of the hold-out is positive and large
 where positives are rare, and it falls as \(n\) grows.}\label{fig:prauc}
@@ -1066,7 +1094,11 @@ bias is smaller.
 
 \begin{figure}
 \centering
-\pandocbounded{\includegraphics[keepaspectratio,alt={Bias (sample minus population value) of the average precision (left) and of the ROC-AUC (right) of an evaluation set, by the number of positives in the set, for two scores: the true probability and a weaker score with a population AUC of 0.78.}]{figures/fig_apbias.pdf}}
+\pandocbounded{\includegraphics[keepaspectratio,alt={Bias (sample minus
+population value) of the average precision (left) and of the ROC-AUC
+(right) of an evaluation set, by the number of positives in the set, for
+two scores: the true probability and a weaker score with a population
+AUC of 0.78.}]{figures/fig_apbias.pdf}}
 \caption{Bias (sample minus population value) of the average precision
 (left) and of the ROC-AUC (right) of an evaluation set, by the number of
 positives in the set, for two scores: the true probability and a weaker
@@ -1158,7 +1190,7 @@ Finding & Weights & Weak signal & Fitted truth & Real data \\
 Tuning effect positive & held & held & held & held \\
 Nested CV wrong least often & held & held & held & held \\
 Hold-out PR-AUC optimistic & held & held & held & held \\
-Mean AUC gaps negative & held & held & held & \textbf{Telco only} \\
+Mean AUC gaps negative & \textbf{mostly} & \textbf{mostly} & held & \textbf{Telco only} \\
 Hold-out beats naive CV & held & held & \textbf{reversed} & \textbf{mixed} \\
 Often off by \(>0.05\) & held & held & held & held \\
 \bottomrule
@@ -1211,7 +1243,9 @@ estimators and 13\% for the hold-out.
 
 \begin{figure}
 \centering
-\pandocbounded{\includegraphics[keepaspectratio,alt={Share of AUC estimates more than 0.05 from the truth (simulation) or from the reference score (real data) at n=200.}]{figures/fig_real_misses.pdf}}
+\pandocbounded{\includegraphics[keepaspectratio,alt={Share of AUC
+estimates more than 0.05 from the truth (simulation) or from the
+reference score (real data) at n=200.}]{figures/fig_real_misses.pdf}}
 \caption{Share of AUC estimates more than 0.05 from the truth
 (simulation) or from the reference score (real data) at
 \(n=200\).}\label{fig:real-misses}
@@ -1224,8 +1258,8 @@ with the sample size (credit \(+0.038\) at \(n=200\), \(+0.023\) at
 \(n=500\), \(+0.011\) at \(n=1000\); Telco \(+0.024\), \(+0.015\),
 \(+0.004\)).
 
-Two things differ. The mean AUC gaps are not mostly negative on credit:
-naive CV is optimistic for LR (\(+0.011\)) and XGBoost (\(+0.008\)), and
+Two things differ. Not all mean AUC gaps are negative on credit: naive
+CV is optimistic for LR (\(+0.011\)) and XGBoost (\(+0.008\)), and
 nested CV is within 0.007 of zero, so the strong pessimism of nested CV
 in the simulation does not appear there. This is no larger than the
 uncertainty of the reference score, so we cannot say whether it is a
@@ -1238,7 +1272,13 @@ other there and the reference ranking is itself uncertain.
 
 \begin{figure}
 \centering
-\pandocbounded{\includegraphics[keepaspectratio,alt={Mean AUC gap by sample size and estimator in the simulation and on the two real datasets, averaged over models. On the real datasets, differences smaller than the uncertainty of the reference score cannot be interpreted: about \textbackslash pm0.014 (credit) and \textbackslash pm0.022 (Telco) (1.96 standard errors of the reference AUC).}]{figures/fig_real_gap.pdf}}
+\pandocbounded{\includegraphics[keepaspectratio,alt={Mean AUC gap by
+sample size and estimator in the simulation and on the two real
+datasets, averaged over models. On the real datasets, differences
+smaller than the uncertainty of the reference score cannot be
+interpreted: about \textbackslash pm0.014 (credit) and \textbackslash
+pm0.022 (Telco) (1.96 standard errors of the reference
+AUC).}]{figures/fig_real_gap.pdf}}
 \caption{Mean AUC gap by sample size and estimator in the simulation and
 on the two real datasets, averaged over models. On the real datasets,
 differences smaller than the uncertainty of the reference score cannot
@@ -1312,8 +1352,8 @@ hold-out contains only a handful of positives. The reason is that
 average precision computed from few positives is biased upwards: with a
 score of known quality the bias is as large as the observed gap, whereas
 the ROC-AUC shows none (\fref{fig:apbias}). The probability metrics show
-the same pessimism as ROC-AUC, and F1 and accuracy have small gaps but
-vary a lot when positives are few (RQ3).
+the same pessimism as ROC-AUC, and F1 and accuracy have small gaps
+(RQ3).
 
 \textbf{Do the patterns appear on real data?} Partly (RQ5,
 \sref{sec:real}). The findings that reappear (the tuning effect, the
@@ -1471,7 +1511,7 @@ was not larger for XGBoost than for LR.
 \midrule
 H1 & Naive CV was not optimistic on average: its mean gap was \(-0.0033\) to \(-0.0166\), and all nine mean gaps were negative. The hold-out was pessimistic (\(-0.0105\) to \(-0.0164\)). Gaps were larger with smaller samples, more irrelevant columns and rarer positives, but the effect of sample size was not clear for naive CV. & Partly \\
 H2 & The tuning effect was positive for LR (\(+0.018\)) and XGBoost (\(+0.017\)) and zero for TabPFN. It was not larger for XGBoost. & Partly \\
-H3 & The hold-out overstated PR-AUC, by \(+0.100\) at \(n=200\) and a 5\% positive rate, and ROC-AUC showed no such bias. The gaps of F1 and accuracy were small (below 0.015). The spread of PR-AUC was not compared with that of ROC-AUC. & Partly \\
+H3 & The hold-out overstated PR-AUC, by \(+0.100\) at \(n=200\) and a 5\% positive rate, and ROC-AUC showed no such bias. The gaps of F1 and accuracy were small (below 0.015), and at \(n=200\) and a 5\% positive rate they varied less than ROC-AUC. The spread of PR-AUC was not compared with that of ROC-AUC. & Partly \\
 H4 & At \(n=200\), 36\% (naive CV), 40\% (nested CV) and 56\% (hold-out) of the estimates were off by more than 0.05. The standard deviation of the gap was 0.10 for the hold-out and 0.07 for CV. Nested CV picked the wrong best model least often (25\%, against 39\% and 36\%). & Yes \\
 H5 & The tuning effect, the large spread of single estimates and the advantage of nested CV in model choice reappeared. The mean gaps did not: naive CV was optimistic for LR and XGBoost on the credit data. & Partly \\
 \bottomrule
@@ -1727,7 +1767,9 @@ CV) of LR and XGBoost in the simulation and on the two real datasets
 
 \begin{figure}
 \centering
-\pandocbounded{\includegraphics[keepaspectratio,alt={Tuning effect (naive minus nested AUC) of LR and XGBoost by sample size, in the simulation and on the two real datasets.}]{figures/fig_real_tuning.pdf}}
+\pandocbounded{\includegraphics[keepaspectratio,alt={Tuning effect
+(naive minus nested AUC) of LR and XGBoost by sample size, in the
+simulation and on the two real datasets.}]{figures/fig_real_tuning.pdf}}
 \caption{Tuning effect (naive minus nested AUC) of LR and XGBoost by
 sample size, in the simulation and on the two real
 datasets.}\label{fig:real-tuning}
@@ -1744,7 +1786,10 @@ best model in the simulation and on the two real datasets
 
 \begin{figure}
 \centering
-\pandocbounded{\includegraphics[keepaspectratio,alt={Share of replications in which the observed best of the three models is not the best by the truth or the reference score, over all sample sizes.}]{figures/fig_real_choice.pdf}}
+\pandocbounded{\includegraphics[keepaspectratio,alt={Share of
+replications in which the observed best of the three models is not the
+best by the truth or the reference score, over all sample
+sizes.}]{figures/fig_real_choice.pdf}}
 \caption{Share of replications in which the observed best of the three
 models is not the best by the truth or the reference score, over all
 sample sizes.}\label{fig:real-choice}

@@ -10,7 +10,7 @@ Naive cross-validation, which tunes on the scoring folds, scored 0.017 to 0.018 
 |----|----------------------------------|----------|
 | H1 | Naive CV was not optimistic on average: its mean gap was $-0.0033$ to $-0.0166$, and all nine mean gaps were negative. The hold-out was pessimistic ($-0.0105$ to $-0.0164$). Gaps were larger with smaller samples, more irrelevant columns and rarer positives, but the effect of sample size was not clear for naive CV. | Partly |
 | H2 | The tuning effect was positive for LR ($+0.018$) and XGBoost ($+0.017$) and zero for TabPFN. It was not larger for XGBoost. | Partly |
-| H3 | The hold-out overstated PR-AUC, by $+0.100$ at $n=200$ and a 5% positive rate, and ROC-AUC showed no such bias. The gaps of F1 and accuracy were small (below 0.015). The spread of PR-AUC was not compared with that of ROC-AUC. | Partly |
+| H3 | The hold-out overstated PR-AUC, by $+0.100$ at $n=200$ and a 5% positive rate, and ROC-AUC showed no such bias. The gaps of F1 and accuracy were small (below 0.015), and at $n=200$ and a 5% positive rate they varied less than ROC-AUC. The spread of PR-AUC was not compared with that of ROC-AUC. | Partly |
 | H4 | At $n=200$, 36% (naive CV), 40% (nested CV) and 56% (hold-out) of the estimates were off by more than 0.05. The standard deviation of the gap was 0.10 for the hold-out and 0.07 for CV. Nested CV picked the wrong best model least often (25%, against 39% and 36%). | Yes |
 | H5 | The tuning effect, the large spread of single estimates and the advantage of nested CV in model choice reappeared. The mean gaps did not: naive CV was optimistic for LR and XGBoost on the credit data. | Partly |
 
