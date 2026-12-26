@@ -82,9 +82,9 @@ This appendix gives the detailed tables and two figures behind the results in th
 | TabPFN is truly best (%) | 83.4 | 82.6 | 82.8 | 85.8 | 73.6 |
 | Tuning effect, AUC, LR | $+0.026$ | $+0.025$ | $+0.026$ | $+0.026$ | $+0.022$ |
 | Tuning effect, AUC, XGBoost | $+0.021$ | $+0.020$ | $+0.021$ | $+0.020$ | $+0.027$ |
-| Wrong best model, naive CV (%) | 50.0 | 49.6 | 51.9 | 47.8 | 52.1 |
-| Wrong best model, nested CV (%) | 35.1 | 35.0 | 37.2 | 31.3 | 43.5 |
-| Wrong best model, hold-out (%) | 43.9 | 42.7 | 43.6 | 40.8 | 48.0 |
+| Wrong winner picked, naive CV (%) | 50.0 | 49.6 | 51.9 | 47.8 | 52.1 |
+| Wrong winner picked, nested CV (%) | 35.1 | 35.0 | 37.2 | 31.3 | 43.5 |
+| Wrong winner picked, hold-out (%) | 43.9 | 42.7 | 43.6 | 40.8 | 48.0 |
 | Hold-out PR-AUC gap, 5% rate | $+0.064$ | $+0.070$ | $+0.063$ | $+0.063$ | $+0.063$ |
 | Off by $>0.05$, $n=200$, naive CV (%) | 44.1 | 40.8 | 41.0 | 40.6 | 53.7 |
 | Off by $>0.05$, $n=200$, nested CV (%) | 46.7 | 45.5 | 42.6 | 43.3 | 54.7 |
@@ -100,6 +100,6 @@ This appendix gives the detailed tables and two figures behind the results in th
 
 ## A.6 Real data: choice of the wrong model {-}
 
-\fref{fig:real-choice} compares how often each estimator picks the wrong best model in the simulation and on the two real datasets (\sref{sec:real}).
+\fref{fig:real-choice} compares how often each estimator picks the wrong winner in the simulation and on the two real datasets (\sref{sec:real}).
 
 ![Share of replications in which the observed best of the three models is not the best by the truth or the reference score, over all sample sizes.](figures/fig_real_choice.pdf){#fig:real-choice}

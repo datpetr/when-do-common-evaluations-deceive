@@ -121,10 +121,9 @@ CV for the tuned models. A large part of the shortfall of nested CV came
 from pooling the predictions of the folds before the AUC was computed.
 Second, a single estimate is often far off: with 200 customers, 36\% to
 56\% of the estimates were wrong by more than 0.05 AUC. Third, nested CV
-picked the wrong best model least often (25\%, against 39\% for naive CV
-and 36\% for the hold-out), mainly in comparisons with the untuned
-TabPFN. With 5\% positives, the hold-out overstated PR-AUC by 0.03 to
-0.10.
+picked the wrong winner least often (25\%, against 39\% for naive CV and
+36\% for the hold-out), mainly in comparisons with the untuned TabPFN.
+With 5\% positives, the hold-out overstated PR-AUC by 0.03 to 0.10.
 
 These patterns reappeared on two real datasets, with some sign
 differences. The results rest on simulated rules and a limited real-data
@@ -1060,7 +1059,7 @@ white dot: mean; whiskers: 5th to 95th percentile; grey band:
 
 \subsection{Choosing the wrong model}\label{sec:choice}
 
-Nested CV picks the wrong best model least often. The three models are
+Nested CV picks the wrong winner least often. The three models are
 ranked with each estimator, and the winner is compared with the truly
 best model. The winner is wrong in 25\% of the replications with nested
 CV, 36\% with the hold-out and 39\% with naive CV (\tref{tbl:choice}).
@@ -1075,16 +1074,18 @@ against 31\% to 38\% for the hold-out) (RQ4).
 
 \begin{table}[tp]
 \centering\scriptsize\setlength{\tabcolsep}{2pt}
-\caption{Percentage of replications in which the estimator picks the wrong model, by AUC. In brackets after a pair: how often the first model is truly better. In brackets after a value: its standard error, clustered by seed. Bold: lowest in the row.}
+\caption{How often each estimator chooses wrongly by AUC, in percent of replications (standard errors, clustered by seed, in parentheses). Lower is better. The truly better model is TabPFN over LR in 95.8\% of replications, TabPFN over XGBoost in 92.6\% and XGBoost over LR in 64.8\%. Bold: clearly the lowest in the row.}
 \label{tbl:choice}
-\begin{tabular}{lrrr}
+\begin{tabular}{llll}
 \toprule
-Comparison & Naive CV & Nested CV & Hold-out \\
+Wrong choice (\%) & Naive CV & Nested CV & Hold-out \\
 \midrule
-Wrong best model & 38.9 (0.8) & \textbf{25.3} (0.8) & 35.7 (0.8) \\
-TabPFN vs LR (95.8\%) & 20.7 (0.5) & \textbf{10.1} (0.4) & 17.7 (0.5) \\
-TabPFN vs XGBoost (92.6\%) & 27.7 (1.1) & \textbf{18.4} (0.9) & 25.1 (0.9) \\
-XGBoost vs LR (64.8\%) & \textbf{30.9} (0.6) & 31.4 (0.7) & 34.8 (0.7) \\
+\emph{All three models} &  &  &  \\
+Wrong winner picked & 38.9 (0.8) & \textbf{25.3} (0.8) & 35.7 (0.8) \\
+\emph{Two models: wrong order} &  &  &  \\
+TabPFN vs LR & 20.7 (0.5) & \textbf{10.1} (0.4) & 17.7 (0.5) \\
+TabPFN vs XGBoost & 27.7 (1.1) & \textbf{18.4} (0.9) & 25.1 (0.9) \\
+XGBoost vs LR & 30.9 (0.6) & 31.4 (0.7) & 34.8 (0.7) \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -1112,7 +1113,7 @@ the effect of this choice, seeds 0 to 9 were rerun for all three models
 mean of the five fold AUCs (\tref{tbl:pooled}). Fold-wise averaging
 moved the mean gap of nested CV from \(-0.024\) to \(-0.006\) for LR,
 from \(-0.019\) to \(-0.010\) for XGBoost and from \(-0.015\) to
-\(-0.006\) for TabPFN. Nested CV still picked the wrong best model least
+\(-0.006\) for TabPFN. Nested CV still picked the wrong winner least
 often (23.7\%, against 34.0\% for naive CV and 38.8\% for the hold-out),
 but its advantage over naive CV fell from 15.0 to 10.3 percentage
 points.
@@ -1130,9 +1131,9 @@ Nested CV gap, XGBoost & \(-0.019\) (0.003) & \(-0.010\) (0.003) \\
 Nested CV gap, TabPFN & \(-0.015\) (0.005) & \(-0.006\) (0.005) \\
 Tuning effect, LR & \(+0.019\) (0.001) & \(+0.006\) (0.0003) \\
 Tuning effect, XGBoost & \(+0.017\) (0.001) & \(+0.013\) (0.001) \\
-Wrong best model, nested CV (\%) & 24.5 (2.2) & 23.7 (2.3) \\
-Wrong best model, naive CV (\%) & 39.6 (2.0) & 34.0 (2.5) \\
-Wrong best model, hold-out (\%) & 38.8 (2.1) & 38.8 (2.1) \\
+Wrong winner picked, nested CV (\%) & 24.5 (2.2) & 23.7 (2.3) \\
+Wrong winner picked, naive CV (\%) & 39.6 (2.0) & 34.0 (2.5) \\
+Wrong winner picked, hold-out (\%) & 38.8 (2.1) & 38.8 (2.1) \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -1208,15 +1209,15 @@ As expected, LR is then truly best more often (13\% of the replications,
 against 4\% in the main design). The main findings still held: the nine
 mean AUC gaps range from \(-0.002\) to \(-0.026\) (main design
 \(-0.003\) to \(-0.026\)), the tuning effect is \(+0.018\) for LR and
-\(+0.019\) for XGBoost, and nested CV picks the wrong best model in 24\%
-of the replications (main design 25\%). Naive CV and the hold-out swap
+\(+0.019\) for XGBoost, and nested CV picks the wrong winner in 24\% of
+the replications (main design 25\%). Naive CV and the hold-out swap
 places in model choice, so these two should not be ranked against each
 other; both remain clearly worse than nested CV.
 
 \textbf{Alternative weights.} The weights of the rule were changed in
 three ways and 24 conditions were repeated, each compared with the main
 design on the same conditions (\tref{tbl:variants}). The findings held:
-nested CV picks the wrong best model in 31\% to 37\% of the replications
+nested CV picks the wrong winner in 31\% to 37\% of the replications
 (35\% in the main design), the tuning effect stays between \(+0.020\)
 and \(+0.026\), and at \(n=200\) the share of estimates off by more than
 0.05 is 41\% to 46\% for the CV estimators and 58\% to 62\% for the
@@ -1230,9 +1231,9 @@ the mean gaps hardly change, but a single estimate becomes less
 reliable: at \(n=200\) the share of estimates off by more than 0.05
 rises from 44\% to 54\% for naive CV, from 47\% to 55\% for nested CV
 and from 62\% to 67\% for the hold-out. Model choice is also harder:
-nested CV picks the wrong best model in 44\% of the replications instead
-of 35\%. Naive CV for XGBoost turns positive (\(+0.009\)), in line with
-the unstable sign of naive CV noted above.
+nested CV picks the wrong winner in 44\% of the replications instead of
+35\%. Naive CV for XGBoost turns positive (\(+0.009\)), in line with the
+unstable sign of naive CV noted above.
 
 \tref{tbl:robust-change} shows how far each check moves the eight mean
 AUC gaps (three models, with nested CV counted once for TabPFN), and
@@ -1291,7 +1292,7 @@ Tuning effect at \(n=200\) (LR / XGBoost) & \(+0.033\) / \(+0.028\) & \(+0.019\)
 Tuning effect at \(n=1000\) & \(+0.008\) / \(+0.008\) & \(+0.004\) / \(+0.006\) & \(+0.007\) / \(+0.002\) \\
 SD of the AUC gap at \(n=200\) (naive / nested / hold-out) & 0.072 / 0.074 / 0.102 & 0.059 / 0.059 / 0.087 & 0.038 / 0.040 / 0.069 \\
 Off by more than 0.05 at \(n=200\) (\%) & 36 / 40 / 56 & 39 / 39 / 53 & 21 / 30 / 46 \\
-Wrong best model, all \(n\) (\%) & 38.9 / \textbf{25.3} / 35.7 & 45.8 / \textbf{32.1} / 47.7 & 65.0 / \textbf{34.2} / 56.7 \\
+Wrong winner picked, all \(n\) (\%) & 38.9 / \textbf{25.3} / 35.7 & 45.8 / \textbf{32.1} / 47.7 & 65.0 / \textbf{34.2} / 56.7 \\
 \bottomrule
 \end{tabular}
 \end{table*}
@@ -1575,7 +1576,7 @@ and 56\% for the hold-out. At \(n=1000\) the share is still 5\% to 14\%.
 Naive cross-validation, which tunes on the scoring folds, scored 0.017
 to 0.018 AUC higher than nested cross-validation for LR and XGBoost; for
 the untuned TabPFN the two give the same value. This favors tuned models
-in comparisons, and naive cross-validation named the wrong best model in
+in comparisons, and naive cross-validation named the wrong winner in
 39\% of the replications, the hold-out in 36\% and nested
 cross-validation in 25\%; the advantage of nested CV did not extend to
 the choice between the two tuned models. Scoring the models actually
@@ -1609,7 +1610,7 @@ was not larger for XGBoost than for LR.
 H1 & Naive CV was not optimistic on average: its mean gap was \(-0.0033\) to \(-0.0166\), and all nine mean gaps were negative. The hold-out was pessimistic (\(-0.0105\) to \(-0.0164\)). Gaps were larger with smaller samples, more irrelevant columns and rarer positives, but the effect of sample size was not clear for naive CV. & Partly \\
 H2 & The tuning effect was positive for LR (\(+0.018\)) and XGBoost (\(+0.017\)) and zero for TabPFN. It was not larger for XGBoost. & Partly \\
 H3 & The hold-out overstated PR-AUC, by \(+0.100\) at \(n=200\) and a 5\% positive rate, and ROC-AUC showed no such bias. The gaps of F1 and accuracy were small (below 0.015), and at \(n=200\) and a 5\% positive rate they varied less than ROC-AUC. The spread of PR-AUC was not compared with that of ROC-AUC. & Partly \\
-H4 & At \(n=200\), 36\% (naive CV), 40\% (nested CV) and 56\% (hold-out) of the estimates were off by more than 0.05. The standard deviation of the gap was 0.10 for the hold-out and 0.07 for CV. Nested CV picked the wrong best model least often (25\%, against 39\% and 36\%). & Yes \\
+H4 & At \(n=200\), 36\% (naive CV), 40\% (nested CV) and 56\% (hold-out) of the estimates were off by more than 0.05. The standard deviation of the gap was 0.10 for the hold-out and 0.07 for CV. Nested CV picked the wrong winner least often (25\%, against 39\% and 36\%). & Yes \\
 H5 & The tuning effect, the large spread of single estimates and the advantage of nested CV in model choice reappeared. The mean gaps did not: naive CV was optimistic for LR and XGBoost on the credit data. & Partly \\
 \bottomrule
 \end{tabular}
@@ -1875,9 +1876,9 @@ Finding & Main & Equal & Reversed & Sparse & Weak \\
 TabPFN is truly best (\%) & 83.4 & 82.6 & 82.8 & 85.8 & 73.6 \\
 Tuning effect, AUC, LR & \(+0.026\) & \(+0.025\) & \(+0.026\) & \(+0.026\) & \(+0.022\) \\
 Tuning effect, AUC, XGBoost & \(+0.021\) & \(+0.020\) & \(+0.021\) & \(+0.020\) & \(+0.027\) \\
-Wrong best model, naive CV (\%) & 50.0 & 49.6 & 51.9 & 47.8 & 52.1 \\
-Wrong best model, nested CV (\%) & 35.1 & 35.0 & 37.2 & 31.3 & 43.5 \\
-Wrong best model, hold-out (\%) & 43.9 & 42.7 & 43.6 & 40.8 & 48.0 \\
+Wrong winner picked, naive CV (\%) & 50.0 & 49.6 & 51.9 & 47.8 & 52.1 \\
+Wrong winner picked, nested CV (\%) & 35.1 & 35.0 & 37.2 & 31.3 & 43.5 \\
+Wrong winner picked, hold-out (\%) & 43.9 & 42.7 & 43.6 & 40.8 & 48.0 \\
 Hold-out PR-AUC gap, 5\% rate & \(+0.064\) & \(+0.070\) & \(+0.063\) & \(+0.063\) & \(+0.063\) \\
 Off by \(>0.05\), \(n=200\), naive CV (\%) & 44.1 & 40.8 & 41.0 & 40.6 & 53.7 \\
 Off by \(>0.05\), \(n=200\), nested CV (\%) & 46.7 & 45.5 & 42.6 & 43.3 & 54.7 \\
@@ -1910,8 +1911,7 @@ model}\label{a.6-real-data-choice-of-the-wrong-model}
 model}
 
 \fref{fig:real-choice} compares how often each estimator picks the wrong
-best model in the simulation and on the two real datasets
-(\sref{sec:real}).
+winner in the simulation and on the two real datasets (\sref{sec:real}).
 
 \begin{figure}
 \centering
