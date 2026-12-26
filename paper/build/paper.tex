@@ -1384,6 +1384,15 @@ wrongly in about 31\% to 35\% of the replications under all three
 estimators, which agrees with Wainer and Cawley (2021). The advantage of
 nested CV therefore depends on which candidates are compared (RQ4).
 
+\textbf{How large the lead of TabPFN is.} TabPFN had the highest true
+AUC, but its mean lead was modest (about 0.03) and was small without
+irrelevant columns (about 0.01) (\sref{sec:true-perf}). At small samples
+this lead is smaller than the random error of an estimated difference,
+so a single evaluation often fails to show it. The lead also has a
+price: a single fit of TabPFN needs more computing power than a fit of
+LR or XGBoost and was run on a GPU, although TabPFN took less total time
+in this study because it needs no tuning (\sref{sec:compute}).
+
 \textbf{Why TabPFN is best, and what that does not show.} TabPFN has the
 highest true AUC (0.828, against 0.800 for XGBoost and 0.798 for LR)
 and, unlike the other two, does not lose accuracy as irrelevant columns
