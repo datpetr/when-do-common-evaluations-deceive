@@ -733,8 +733,8 @@ measure the bias of average precision and AUC by the number of
 positives, and one compares the pooled and the fold-wise AUC of plain LR
 in 5-fold CV (\sref{sec:metrics-res}, \sref{sec:validity}). The analysis
 is descriptive, and no significance tests are reported; a difference is
-called clear, or printed in bold, when it is more than two standard
-errors from zero.
+called clear when it is more than two standard errors from zero. The
+meaning of bold is given in each table caption.
 
 \subsection{Computing environment}\label{sec:compute}
 
@@ -1481,9 +1481,6 @@ what TabPFN was pretrained on, so its lead may be partly a property of
 the simulation and may be smaller on real data. Its assumption,
 similarity to the pretraining prior, is implicit and hard to verify, in
 contrast to the linearity of LR, which is strong but explicit.
-Computationally it costs more per fit but needs no tuning, so in this
-study, with tables of at most 1000 rows, its total cost per replication
-was lower than that of tuned LR and XGBoost (\sref{sec:compute}).
 
 \textbf{A single estimate is a weak guide at small sample sizes.} The
 mean gaps are small, but the estimates scatter widely around them. The
@@ -1562,7 +1559,7 @@ AUC; for other metrics the selected configuration is not optimized for
 the metric. Finally, pooling the predictions of five fold models lowers
 the pooled AUC compared with the average of the five fold AUCs: for
 plain LR without tuning (1080 samples) by \(0.0044\) (standard error
-0.0002), by 0.007 at \(n=200\) and 0.0065 at a 5\% positive rate, In the
+0.0002), by 0.007 at \(n=200\) and 0.0065 at a 5\% positive rate. In the
 rerun with tuning (\sref{sec:pooled}), the loss for nested CV was larger
 and accounted for much of its pessimism, so the sizes of the CV gaps and
 of the tuning effect depend on the pooled AUC.
