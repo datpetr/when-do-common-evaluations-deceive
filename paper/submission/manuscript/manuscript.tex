@@ -1094,15 +1094,17 @@ level.}\label{fig:choice}
 \subsection{Pooled and fold-wise AUC}\label{sec:pooled}
 
 The main results pool the out-of-fold predictions of the five folds and
-compute one AUC. To measure the effect of this choice, seeds 0 to 9 were
-rerun for all three models (1080 replications per model), and the pooled
-AUC was compared with the mean of the five fold AUCs
-(\tref{tbl:pooled}). Fold-wise averaging moved the mean gap of nested CV
-from \(-0.024\) to \(-0.006\) for LR, from \(-0.019\) to \(-0.010\) for
-XGBoost and from \(-0.015\) to \(-0.006\) for TabPFN. Nested CV still
-picked the wrong best model least often (23.7\%, against 34.0\% for
-naive CV and 38.8\% for the hold-out), but its advantage over naive CV
-fell from 15.0 to 10.3 percentage points.
+compute one AUC. Pooling predictions across folds is known to bias the
+estimated AUC (Forman and Scholz, 2010; Airola et al., 2011). To measure
+the effect of this choice, seeds 0 to 9 were rerun for all three models
+(1080 replications per model), and the pooled AUC was compared with the
+mean of the five fold AUCs (\tref{tbl:pooled}). Fold-wise averaging
+moved the mean gap of nested CV from \(-0.024\) to \(-0.006\) for LR,
+from \(-0.019\) to \(-0.010\) for XGBoost and from \(-0.015\) to
+\(-0.006\) for TabPFN. Nested CV still picked the wrong best model least
+often (23.7\%, against 34.0\% for naive CV and 38.8\% for the hold-out),
+but its advantage over naive CV fell from 15.0 to 10.3 percentage
+points.
 
 \begin{table}[tp]
 \centering\footnotesize\setlength{\tabcolsep}{3pt}
@@ -1619,6 +1621,11 @@ Taiwan credit default data from the UCI Machine Learning Repository
 
 \begingroup\small\raggedright\setlength{\leftskip}{1.1em}\setlength{\parindent}{-1.1em}\setlength{\parskip}{2pt}\makeatletter\@afterindenttrue\makeatother
 
+A. Airola, T. Pahikkala, W. Waegeman, B. De Baets, and T. Salakoski. An
+experimental comparison of cross-validation techniques for estimating
+the area under the ROC curve. \emph{Computational Statistics \& Data
+Analysis}, 55(4):1828--1844, 2011. doi: 10.1016/j.csda.2010.11.018.
+
 S. Arlot and A. Celisse. A survey of cross-validation procedures for
 model selection. \emph{Statistics Surveys}, 4:40--79, 2010. doi:
 10.1214/09-SS054.
@@ -1644,6 +1651,11 @@ Licence CC BY 4.0; obtained through OpenML (data id 42477).
 T. G. Dietterich. Approximate statistical tests for comparing supervised
 classification learning algorithms. \emph{Neural Computation},
 10:1895--1923, 1998.
+
+G. Forman and M. Scholz. Apples-to-apples in cross-validation studies:
+pitfalls in classifier performance measurement. \emph{ACM SIGKDD
+Explorations Newsletter}, 12(1):49--57, 2010. doi:
+10.1145/1882471.1882479.
 
 L. Grinsztajn, E. Oyallon, and G. Varoquaux. Why do tree-based models
 still outperform deep learning on typical tabular data? In

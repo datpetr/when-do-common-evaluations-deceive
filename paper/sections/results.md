@@ -113,7 +113,7 @@ Rare positives make wrong choices more frequent (\fref{fig:choice}), and a large
 
 ## Pooled and fold-wise AUC {#sec:pooled}
 
-The main results pool the out-of-fold predictions of the five folds and compute one AUC. To measure the effect of this choice, seeds 0 to 9 were rerun for all three models (1080 replications per model), and the pooled AUC was compared with the mean of the five fold AUCs (\tref{tbl:pooled}). Fold-wise averaging moved the mean gap of nested CV from $-0.024$ to $-0.006$ for LR, from $-0.019$ to $-0.010$ for XGBoost and from $-0.015$ to $-0.006$ for TabPFN. Nested CV still picked the wrong best model least often (23.7%, against 34.0% for naive CV and 38.8% for the hold-out), but its advantage over naive CV fell from 15.0 to 10.3 percentage points.
+The main results pool the out-of-fold predictions of the five folds and compute one AUC. Pooling predictions across folds is known to bias the estimated AUC (Forman and Scholz, 2010; Airola et al., 2011). To measure the effect of this choice, seeds 0 to 9 were rerun for all three models (1080 replications per model), and the pooled AUC was compared with the mean of the five fold AUCs (\tref{tbl:pooled}). Fold-wise averaging moved the mean gap of nested CV from $-0.024$ to $-0.006$ for LR, from $-0.019$ to $-0.010$ for XGBoost and from $-0.015$ to $-0.006$ for TabPFN. Nested CV still picked the wrong best model least often (23.7%, against 34.0% for naive CV and 38.8% for the hold-out), but its advantage over naive CV fell from 15.0 to 10.3 percentage points.
 
 | Quantity | Pooled AUC | Fold-wise AUC |
 |---|---|---|

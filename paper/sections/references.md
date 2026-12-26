@@ -4,6 +4,8 @@
 \begingroup\small\raggedright\setlength{\leftskip}{1.1em}\setlength{\parindent}{-1.1em}\setlength{\parskip}{2pt}\makeatletter\@afterindenttrue\makeatother
 ```
 
+A. Airola, T. Pahikkala, W. Waegeman, B. De Baets, and T. Salakoski. An experimental comparison of cross-validation techniques for estimating the area under the ROC curve. *Computational Statistics & Data Analysis*, 55(4):1828–1844, 2011. doi: 10.1016/j.csda.2010.11.018.
+
 S. Arlot and A. Celisse. A survey of cross-validation procedures for model selection. *Statistics Surveys*, 4:40–79, 2010. doi: 10.1214/09-SS054.
 
 S. Bates, T. Hastie, and R. Tibshirani. Cross-validation: what does it estimate and how well does it do it? *Journal of the American Statistical Association*, 119(546):1434–1445, 2024. doi: 10.1080/01621459.2023.2197686. arXiv:2104.00673.
@@ -15,6 +17,8 @@ T. Chen and C. Guestrin. XGBoost: a scalable tree boosting system. In *Proceedin
 Default of Credit Card Clients. UCI Machine Learning Repository, n.d. URL <https://archive.ics.uci.edu/dataset/350/default+of+credit+card+clients>. Licence CC BY 4.0; obtained through OpenML (data id 42477).
 
 T. G. Dietterich. Approximate statistical tests for comparing supervised classification learning algorithms. *Neural Computation*, 10:1895–1923, 1998.
+
+G. Forman and M. Scholz. Apples-to-apples in cross-validation studies: pitfalls in classifier performance measurement. *ACM SIGKDD Explorations Newsletter*, 12(1):49–57, 2010. doi: 10.1145/1882471.1882479.
 
 L. Grinsztajn, E. Oyallon, and G. Varoquaux. Why do tree-based models still outperform deep learning on typical tabular data? In *Advances in Neural Information Processing Systems*, volume 35, 2022.
 
