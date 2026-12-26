@@ -153,25 +153,27 @@
 \@writefile{toc}{\contentsline {subsection}{A.1 Regression of the gap on the factors}{28}{section*.24}\protected@file@percent }
 \@writefile{lot}{\contentsline {table}{\numberline {A1}{\ignorespaces Regression of the AUC gap on the factors (OLS, standard errors clustered by seed in parentheses). The intercept is the gap of LR under the additive rule at \(n=500\), a 25\% rate and no irrelevant columns; where the gap is negative, a positive coefficient means less pessimism.}}{28}{table.caption.25}\protected@file@percent }
 \newlabel{tbl:reg}{{A1}{28}{Regression of the AUC gap on the factors (OLS, standard errors clustered by seed in parentheses). The intercept is the gap of LR under the additive rule at \(n=500\), a 25\% rate and no irrelevant columns; where the gap is negative, a positive coefficient means less pessimism}{table.caption.25}{}}
-\newlabel{a.2-paired-differences-between-the-estimators}{{7}{28}{}{table.caption.25}{}}
-\@writefile{toc}{\contentsline {subsection}{A.2 Paired differences between the estimators}{28}{table.caption.25}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {A2}{\ignorespaces Paired differences between the estimators in the AUC gap, per replication (mean, standard error clustered by seed in parentheses; 8640 replications per model).}}{28}{table.caption.26}\protected@file@percent }
-\newlabel{tbl:paired}{{A2}{28}{Paired differences between the estimators in the AUC gap, per replication (mean, standard error clustered by seed in parentheses; 8640 replications per model)}{table.caption.26}{}}
-\newlabel{a.3-gap-by-sample-size-and-positive-rate}{{7}{28}{}{table.caption.26}{}}
-\@writefile{toc}{\contentsline {subsection}{A.3 Gap by sample size and positive rate}{28}{table.caption.26}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {A3}{\ignorespaces Mean AUC gap (observed minus true) by sample size and positive rate, for each model and estimator, averaged over the irrelevant columns and the three rules (960 replications per entry and model). For TabPFN, naive and nested CV coincide. Bold: the two cells quoted in Section~\ref {sec:gap}.}}{28}{table.caption.27}\protected@file@percent }
-\newlabel{tbl:bycond}{{A3}{28}{Mean AUC gap (observed minus true) by sample size and positive rate, for each model and estimator, averaged over the irrelevant columns and the three rules (960 replications per entry and model). For TabPFN, naive and nested CV coincide. Bold: the two cells quoted in \sref {sec:gap}}{table.caption.27}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {A2}{\ignorespaces Regression of the PR-AUC gap on the factors (OLS, standard errors clustered by seed in parentheses). The terms and the reference condition are those of Table~\ref {tbl:reg}. A positive gap means that the estimate is optimistic.}}{28}{table.caption.26}\protected@file@percent }
+\newlabel{tbl:regpr}{{A2}{28}{Regression of the PR-AUC gap on the factors (OLS, standard errors clustered by seed in parentheses). The terms and the reference condition are those of \tref {tbl:reg}. A positive gap means that the estimate is optimistic}{table.caption.26}{}}
+\newlabel{a.2-paired-differences-between-the-estimators}{{7}{28}{}{table.caption.26}{}}
+\@writefile{toc}{\contentsline {subsection}{A.2 Paired differences between the estimators}{28}{table.caption.26}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {A3}{\ignorespaces Paired differences between the estimators in the AUC gap, per replication (mean, standard error clustered by seed in parentheses; 8640 replications per model).}}{28}{table.caption.27}\protected@file@percent }
+\newlabel{tbl:paired}{{A3}{28}{Paired differences between the estimators in the AUC gap, per replication (mean, standard error clustered by seed in parentheses; 8640 replications per model)}{table.caption.27}{}}
+\newlabel{a.3-gap-by-sample-size-and-positive-rate}{{7}{28}{}{table.caption.27}{}}
+\@writefile{toc}{\contentsline {subsection}{A.3 Gap by sample size and positive rate}{28}{table.caption.27}\protected@file@percent }
 \def\@LN@column{1}
-\newlabel{a.4-weight-variants-and-weaker-signal}{{7}{29}{}{table.caption.27}{}}
-\@writefile{toc}{\contentsline {subsection}{A.4 Weight variants and weaker signal}{29}{table.caption.27}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {A4}{\ignorespaces The three weight variants and the weaker signal (best possible AUC 0.75) against the main design, on the same 24 conditions and seeds 0 to 39 (960 replications per model and column).}}{29}{table.caption.28}\protected@file@percent }
-\newlabel{tbl:variants}{{A4}{29}{The three weight variants and the weaker signal (best possible AUC 0.75) against the main design, on the same 24 conditions and seeds 0 to 39 (960 replications per model and column)}{table.caption.28}{}}
-\newlabel{a.5-real-data-tuning-effect}{{7}{29}{}{table.caption.28}{}}
-\@writefile{toc}{\contentsline {subsection}{A.5 Real data: tuning effect}{29}{table.caption.28}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {A1}{\ignorespaces Tuning effect (naive minus nested AUC) of LR and XGBoost by sample size, in the simulation and on the two real datasets.}}{29}{figure.caption.29}\protected@file@percent }
-\newlabel{fig:real-tuning}{{A1}{29}{Tuning effect (naive minus nested AUC) of LR and XGBoost by sample size, in the simulation and on the two real datasets}{figure.caption.29}{}}
-\newlabel{a.6-real-data-choice-of-the-wrong-model}{{7}{29}{}{figure.caption.29}{}}
-\@writefile{toc}{\contentsline {subsection}{A.6 Real data: choice of the wrong model}{29}{figure.caption.29}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {A2}{\ignorespaces Share of replications in which the observed best of the three models is not the best by the truth or the reference score, over all sample sizes.}}{29}{figure.caption.30}\protected@file@percent }
-\newlabel{fig:real-choice}{{A2}{29}{Share of replications in which the observed best of the three models is not the best by the truth or the reference score, over all sample sizes}{figure.caption.30}{}}
-\gdef \@abspage@last{29}
+\@writefile{lot}{\contentsline {table}{\numberline {A4}{\ignorespaces Mean AUC gap (observed minus true) by sample size and positive rate, for each model and estimator, averaged over the irrelevant columns and the three rules (960 replications per entry and model). For TabPFN, naive and nested CV coincide. Bold: the two cells quoted in Section~\ref {sec:gap}.}}{29}{table.caption.28}\protected@file@percent }
+\newlabel{tbl:bycond}{{A4}{29}{Mean AUC gap (observed minus true) by sample size and positive rate, for each model and estimator, averaged over the irrelevant columns and the three rules (960 replications per entry and model). For TabPFN, naive and nested CV coincide. Bold: the two cells quoted in \sref {sec:gap}}{table.caption.28}{}}
+\newlabel{a.4-weight-variants-and-weaker-signal}{{7}{29}{}{table.caption.28}{}}
+\@writefile{toc}{\contentsline {subsection}{A.4 Weight variants and weaker signal}{29}{table.caption.28}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {A5}{\ignorespaces The three weight variants and the weaker signal (best possible AUC 0.75) against the main design, on the same 24 conditions and seeds 0 to 39 (960 replications per model and column).}}{29}{table.caption.29}\protected@file@percent }
+\newlabel{tbl:variants}{{A5}{29}{The three weight variants and the weaker signal (best possible AUC 0.75) against the main design, on the same 24 conditions and seeds 0 to 39 (960 replications per model and column)}{table.caption.29}{}}
+\newlabel{a.5-real-data-tuning-effect}{{7}{29}{}{table.caption.29}{}}
+\@writefile{toc}{\contentsline {subsection}{A.5 Real data: tuning effect}{29}{table.caption.29}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {A1}{\ignorespaces Tuning effect (naive minus nested AUC) of LR and XGBoost by sample size, in the simulation and on the two real datasets.}}{29}{figure.caption.30}\protected@file@percent }
+\newlabel{fig:real-tuning}{{A1}{29}{Tuning effect (naive minus nested AUC) of LR and XGBoost by sample size, in the simulation and on the two real datasets}{figure.caption.30}{}}
+\newlabel{a.6-real-data-choice-of-the-wrong-model}{{7}{29}{}{figure.caption.30}{}}
+\@writefile{toc}{\contentsline {subsection}{A.6 Real data: choice of the wrong model}{29}{figure.caption.30}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {A2}{\ignorespaces Share of replications in which the observed best of the three models is not the best by the truth or the reference score, over all sample sizes.}}{30}{figure.caption.31}\protected@file@percent }
+\newlabel{fig:real-choice}{{A2}{30}{Share of replications in which the observed best of the three models is not the best by the truth or the reference score, over all sample sizes}{figure.caption.31}{}}
+\gdef \@abspage@last{30}

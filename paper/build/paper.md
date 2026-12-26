@@ -139,7 +139,7 @@ Four factors are varied (\tref{tbl:factors}), which gives $3\times 4\times 3\tim
 
 In a replication, $n$ distinct customers are drawn without replacement from the training pool, and their labels are drawn from the rule. $k$ independent standard normal columns are then appended as *irrelevant columns*. The seed fixes the customers and the labels, and the irrelevant columns are drawn afterwards, so the four values of $k$ for one seed share the same customers and labels. Within a replication every model sees the same training data, the same folds and the same hold-out split.
 
-The number of positives of a sample is random, with one exception. Five-fold cross-validation needs about two positives per fold, so a sample must have at least 10. At $n=200$ and a 5% positive rate the number of positives has mean 10.0 and standard deviation about 3, so 45% of the random draws would fall below 10 (at $n=500$ and 5% the share is 0.02%, and in every other condition it is below 0.01%). Skipping those draws would keep only samples with 12.4 positives on average, a positive rate of 6.2% instead of 5%, because the samples would be selected on their outcome; this inflates metrics that depend on the positive rate, such as PR-AUC, which is computed against the truth at the population rate. In a condition where a random draw would fall below 10 positives in more than 1% of the cases, the number of positives is therefore fixed at its expected value, the nearest integer to $n$ times the rate, by repeating the draw on the same random stream until that count is reached. This samples the natural distribution of the data given the count. Only $n=200$ at 5% qualifies, with exactly 10 positives (5.0%) in every sample. In every other condition the draw is unchanged, and no replication is skipped, so all 8640 planned replications are available for each model.
+The number of positives of a sample is random, with one exception. Five-fold cross-validation needs about two positives per fold, so a sample must have at least 10. The folds used for tuning are smaller: at $n=200$ and a 5% rate, each outer training part of nested CV holds 8 positives and the training part of the hold-out holds 7, so some inner folds hold only one positive. At $n=200$ and a 5% positive rate the number of positives has mean 10.0 and standard deviation about 3, so 45% of the random draws would fall below 10 (at $n=500$ and 5% the share is 0.02%, and in every other condition it is below 0.01%). Skipping those draws would keep only samples with 12.4 positives on average, a positive rate of 6.2% instead of 5%, because the samples would be selected on their outcome; this inflates metrics that depend on the positive rate, such as PR-AUC, which is computed against the truth at the population rate. In a condition where a random draw would fall below 10 positives in more than 1% of the cases, the number of positives is therefore fixed at its expected value, the nearest integer to $n$ times the rate, by repeating the draw on the same random stream until that count is reached. This samples the natural distribution of the data given the count. Only $n=200$ at 5% qualifies, with exactly 10 positives (5.0%) in every sample. In every other condition the draw is unchanged, and no replication is skipped, so all 8640 planned replications are available for each model.
 
 ## Models and tuning {#sec:models}
 
@@ -342,7 +342,7 @@ A likely cause is that average precision is biased upwards when the evaluation s
 
 The probability metrics show mostly positive gaps, that is observed scores worse than the true ones, as ROC-AUC does. The Brier-score gaps lie between $+0.000$ and $+0.004$ and the log-loss gaps between $-0.001$ and $+0.015$, with the hold-out the most pessimistic. The gaps of F1 and accuracy are small, below 0.015 in absolute value for every model and estimator.
 
-A regression of the PR-AUC gap on the same factors (\sref{sec:analysis}) confirms that the optimism comes mainly from the hold-out and from rare positives: the hold-out gap is about 0.04 higher at a 5% rate than at 25%, and it falls as the sample grows.
+A regression of the PR-AUC gap on the same factors (\sref{sec:analysis}, \tref{tbl:regpr}) confirms that the optimism comes mainly from the hold-out and from rare positives: the hold-out gap is about 0.04 higher at a 5% rate than at 25%, and it falls as the sample grows.
 
 ## Robustness {#sec:robust}
 
@@ -529,11 +529,11 @@ I.-C. Yeh and C. Lien. The comparisons of data mining techniques for the predict
 
 # Appendix: supplementary tables and figures {-}
 
-This appendix gives the detailed tables and two figures behind the results in the main text. Its tables and figures are numbered A1 to A4 and A1 to A2.
+This appendix gives the detailed tables and two figures behind the results in the main text. Its tables and figures are numbered A1 to A5 and A1 to A2.
 
 ## A.1 Regression of the gap on the factors {-}
 
-\tref{tbl:reg} gives the coefficients behind the effects of the sample size, the irrelevant columns, the positive rate and the rule on the AUC gap (\sref{sec:gap}).
+\tref{tbl:reg} gives the coefficients behind the effects of the sample size, the irrelevant columns, the positive rate and the rule on the AUC gap (\sref{sec:gap}), and \tref{tbl:regpr} those for the PR-AUC gap (\sref{sec:metrics-res}).
 
 | Term | Naive CV | Nested CV | Hold-out |
 |-------------|-----------|-----------|-----------|
@@ -547,6 +547,19 @@ This appendix gives the detailed tables and two figures behind the results in th
 | $\log(\mathrm{rate}/0.25)$ | $+0.0034$ (0.0011) | $+0.0111$ (0.0011) | $+0.0044$ (0.0016) |
 
 : Regression of the AUC gap on the factors (OLS, standard errors clustered by seed in parentheses). The intercept is the gap of LR under the additive rule at $n=500$, a 25% rate and no irrelevant columns; where the gap is negative, a positive coefficient means less pessimism. {#tbl:reg .tight .here}
+
+| Term | Naive CV | Nested CV | Hold-out |
+|-------------|-----------|-----------|-----------|
+| Intercept | $+0.0021$ (0.0021) | $-0.0145$ (0.0020) | $+0.0172$ (0.0030) |
+| TabPFN (vs LR) | $-0.0109$ (0.0008) | $+0.0052$ (0.0008) | $+0.0031$ (0.0011) |
+| XGBoost (vs LR) | $+0.0038$ (0.0010) | $+0.0088$ (0.0008) | $-0.0029$ (0.0014) |
+| Rule: interaction (vs additive) | $+0.0013$ (0.0012) | $+0.0018$ (0.0011) | $+0.0030$ (0.0023) |
+| Rule: if-then (vs additive) | $+0.0010$ (0.0018) | $+0.0023$ (0.0017) | $+0.0045$ (0.0029) |
+| $\log(n/500)$ | $-0.0075$ (0.0024) | $-0.0003$ (0.0024) | $-0.0196$ (0.0032) |
+| Irrelevant columns / 100 | $-0.0009$ (0.0006) | $+0.0001$ (0.0006) | $-0.0048$ (0.0010) |
+| $\log(\mathrm{rate}/0.25)$ | $-0.0103$ (0.0013) | $-0.0099$ (0.0013) | $-0.0267$ (0.0018) |
+
+: Regression of the PR-AUC gap on the factors (OLS, standard errors clustered by seed in parentheses). The terms and the reference condition are those of \tref{tbl:reg}. A positive gap means that the estimate is optimistic. {#tbl:regpr .tight .here}
 
 ## A.2 Paired differences between the estimators {-}
 

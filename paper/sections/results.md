@@ -140,7 +140,7 @@ A likely cause is that average precision is biased upwards when the evaluation s
 
 The probability metrics show mostly positive gaps, that is observed scores worse than the true ones, as ROC-AUC does. The Brier-score gaps lie between $+0.000$ and $+0.004$ and the log-loss gaps between $-0.001$ and $+0.015$, with the hold-out the most pessimistic. The gaps of F1 and accuracy are small, below 0.015 in absolute value for every model and estimator.
 
-A regression of the PR-AUC gap on the same factors (\sref{sec:analysis}) confirms that the optimism comes mainly from the hold-out and from rare positives: the hold-out gap is about 0.04 higher at a 5% rate than at 25%, and it falls as the sample grows.
+A regression of the PR-AUC gap on the same factors (\sref{sec:analysis}, \tref{tbl:regpr}) confirms that the optimism comes mainly from the hold-out and from rare positives: the hold-out gap is about 0.04 higher at a 5% rate than at 25%, and it falls as the sample grows.
 
 ## Robustness {#sec:robust}
 

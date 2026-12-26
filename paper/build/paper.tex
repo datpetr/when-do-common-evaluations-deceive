@@ -526,7 +526,10 @@ the same hold-out split.
 
 The number of positives of a sample is random, with one exception.
 Five-fold cross-validation needs about two positives per fold, so a
-sample must have at least 10. At \(n=200\) and a 5\% positive rate the
+sample must have at least 10. The folds used for tuning are smaller: at
+\(n=200\) and a 5\% rate, each outer training part of nested CV holds 8
+positives and the training part of the hold-out holds 7, so some inner
+folds hold only one positive. At \(n=200\) and a 5\% positive rate the
 number of positives has mean 10.0 and standard deviation about 3, so
 45\% of the random draws would fall below 10 (at \(n=500\) and 5\% the
 share is 0.02\%, and in every other condition it is below 0.01\%).
@@ -1180,10 +1183,10 @@ lie between \(+0.000\) and \(+0.004\) and the log-loss gaps between
 gaps of F1 and accuracy are small, below 0.015 in absolute value for
 every model and estimator.
 
-A regression of the PR-AUC gap on the same factors (\sref{sec:analysis})
-confirms that the optimism comes mainly from the hold-out and from rare
-positives: the hold-out gap is about 0.04 higher at a 5\% rate than at
-25\%, and it falls as the sample grows.
+A regression of the PR-AUC gap on the same factors (\sref{sec:analysis},
+\tref{tbl:regpr}) confirms that the optimism comes mainly from the
+hold-out and from rare positives: the hold-out gap is about 0.04 higher
+at a 5\% rate than at 25\%, and it falls as the sample grows.
 
 \subsection{Robustness}\label{sec:robust}
 
@@ -1731,7 +1734,7 @@ figures}\label{appendix-supplementary-tables-and-figures}
 figures}
 
 This appendix gives the detailed tables and two figures behind the
-results in the main text. Its tables and figures are numbered A1 to A4
+results in the main text. Its tables and figures are numbered A1 to A5
 and A1 to A2.
 
 \subsection*{A.1 Regression of the gap on the
@@ -1741,7 +1744,8 @@ factors}
 
 \tref{tbl:reg} gives the coefficients behind the effects of the sample
 size, the irrelevant columns, the positive rate and the rule on the AUC
-gap (\sref{sec:gap}).
+gap (\sref{sec:gap}), and \tref{tbl:regpr} those for the PR-AUC gap
+(\sref{sec:metrics-res}).
 
 \begin{table}[!htbp]
 \centering\scriptsize\setlength{\tabcolsep}{2pt}
@@ -1759,6 +1763,26 @@ Rule: if-then (vs additive) & \(+0.0004\) (0.0015) & \(+0.0016\) (0.0015) & \(+0
 \(\log(n/500)\) & \(+0.0017\) (0.0019) & \(+0.0112\) (0.0019) & \(+0.0054\) (0.0024) \\
 Irrelevant columns / 100 & \(-0.0019\) (0.0005) & \(-0.0018\) (0.0005) & \(-0.0048\) (0.0008) \\
 \(\log(\mathrm{rate}/0.25)\) & \(+0.0034\) (0.0011) & \(+0.0111\) (0.0011) & \(+0.0044\) (0.0016) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htbp]
+\centering\scriptsize\setlength{\tabcolsep}{2pt}
+\caption{Regression of the PR-AUC gap on the factors (OLS, standard errors clustered by seed in parentheses). The terms and the reference condition are those of \tref{tbl:reg}. A positive gap means that the estimate is optimistic.}
+\label{tbl:regpr}
+\begin{tabular}{>{\raggedright\arraybackslash}p{\dimexpr 0.2826\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.2391\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.2391\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.2391\linewidth-2\tabcolsep\relax}}
+\toprule
+Term & Naive CV & Nested CV & Hold-out \\
+\midrule
+Intercept & \(+0.0021\) (0.0021) & \(-0.0145\) (0.0020) & \(+0.0172\) (0.0030) \\
+TabPFN (vs LR) & \(-0.0109\) (0.0008) & \(+0.0052\) (0.0008) & \(+0.0031\) (0.0011) \\
+XGBoost (vs LR) & \(+0.0038\) (0.0010) & \(+0.0088\) (0.0008) & \(-0.0029\) (0.0014) \\
+Rule: interaction (vs additive) & \(+0.0013\) (0.0012) & \(+0.0018\) (0.0011) & \(+0.0030\) (0.0023) \\
+Rule: if-then (vs additive) & \(+0.0010\) (0.0018) & \(+0.0023\) (0.0017) & \(+0.0045\) (0.0029) \\
+\(\log(n/500)\) & \(-0.0075\) (0.0024) & \(-0.0003\) (0.0024) & \(-0.0196\) (0.0032) \\
+Irrelevant columns / 100 & \(-0.0009\) (0.0006) & \(+0.0001\) (0.0006) & \(-0.0048\) (0.0010) \\
+\(\log(\mathrm{rate}/0.25)\) & \(-0.0103\) (0.0013) & \(-0.0099\) (0.0013) & \(-0.0267\) (0.0018) \\
 \bottomrule
 \end{tabular}
 \end{table}

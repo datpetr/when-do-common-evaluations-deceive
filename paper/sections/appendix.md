@@ -11,11 +11,11 @@
 
 # Appendix: supplementary tables and figures {-}
 
-This appendix gives the detailed tables and two figures behind the results in the main text. Its tables and figures are numbered A1 to A4 and A1 to A2.
+This appendix gives the detailed tables and two figures behind the results in the main text. Its tables and figures are numbered A1 to A5 and A1 to A2.
 
 ## A.1 Regression of the gap on the factors {-}
 
-\tref{tbl:reg} gives the coefficients behind the effects of the sample size, the irrelevant columns, the positive rate and the rule on the AUC gap (\sref{sec:gap}).
+\tref{tbl:reg} gives the coefficients behind the effects of the sample size, the irrelevant columns, the positive rate and the rule on the AUC gap (\sref{sec:gap}), and \tref{tbl:regpr} those for the PR-AUC gap (\sref{sec:metrics-res}).
 
 | Term | Naive CV | Nested CV | Hold-out |
 |-------------|-----------|-----------|-----------|
@@ -29,6 +29,19 @@ This appendix gives the detailed tables and two figures behind the results in th
 | $\log(\mathrm{rate}/0.25)$ | $+0.0034$ (0.0011) | $+0.0111$ (0.0011) | $+0.0044$ (0.0016) |
 
 : Regression of the AUC gap on the factors (OLS, standard errors clustered by seed in parentheses). The intercept is the gap of LR under the additive rule at $n=500$, a 25% rate and no irrelevant columns; where the gap is negative, a positive coefficient means less pessimism. {#tbl:reg .tight .here}
+
+| Term | Naive CV | Nested CV | Hold-out |
+|-------------|-----------|-----------|-----------|
+| Intercept | $+0.0021$ (0.0021) | $-0.0145$ (0.0020) | $+0.0172$ (0.0030) |
+| TabPFN (vs LR) | $-0.0109$ (0.0008) | $+0.0052$ (0.0008) | $+0.0031$ (0.0011) |
+| XGBoost (vs LR) | $+0.0038$ (0.0010) | $+0.0088$ (0.0008) | $-0.0029$ (0.0014) |
+| Rule: interaction (vs additive) | $+0.0013$ (0.0012) | $+0.0018$ (0.0011) | $+0.0030$ (0.0023) |
+| Rule: if-then (vs additive) | $+0.0010$ (0.0018) | $+0.0023$ (0.0017) | $+0.0045$ (0.0029) |
+| $\log(n/500)$ | $-0.0075$ (0.0024) | $-0.0003$ (0.0024) | $-0.0196$ (0.0032) |
+| Irrelevant columns / 100 | $-0.0009$ (0.0006) | $+0.0001$ (0.0006) | $-0.0048$ (0.0010) |
+| $\log(\mathrm{rate}/0.25)$ | $-0.0103$ (0.0013) | $-0.0099$ (0.0013) | $-0.0267$ (0.0018) |
+
+: Regression of the PR-AUC gap on the factors (OLS, standard errors clustered by seed in parentheses). The terms and the reference condition are those of \tref{tbl:reg}. A positive gap means that the estimate is optimistic. {#tbl:regpr .tight .here}
 
 ## A.2 Paired differences between the estimators {-}
 
