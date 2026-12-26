@@ -1,6 +1,6 @@
 # Fdb version 4
-["pdflatex"] 1798285830.69764 "/Users/master/Documents/private/projects/when-do-common-evaluations-deceive/paper/build/paper.tex" "paper/build/paper.pdf" "paper" 1798285831.3644 0
-  "/Users/master/Documents/private/projects/when-do-common-evaluations-deceive/paper/build/paper.tex" 1798285830.6322 102815 ee69ca4fc4ac41b03f654da752157229 ""
+["pdflatex"] 1798286377.15713 "/Users/master/Documents/private/projects/when-do-common-evaluations-deceive/paper/build/paper.tex" "paper/build/paper.pdf" "paper" 1798286377.78782 0
+  "/Users/master/Documents/private/projects/when-do-common-evaluations-deceive/paper/build/paper.tex" 1798286377.09621 103023 2bb4e32995f322e21fb75242b15a92fd ""
   "/usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/base/8r.enc" 1165713224 4850 80dc9bab7f31fb78a000ccfed0e27cab ""
   "/usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/newtx/ntx-ec-tlf.enc" 1698694482 2914 fdbc4a54b9bc76f4551b5303f2737d33 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/newtx/ntx-ot1-tlf.enc" 1422827479 2083 60e36f8eac802fcaf19eabe2633b406e ""
@@ -170,9 +170,9 @@
   "/usr/local/texlive/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map" 1791652494 5573038 b99aad5e4898a9034e953632f940512b ""
   "/usr/local/texlive/2026/texmf-var/web2c/pdftex/pdflatex.fmt" 1791652413 3636774 d01fed11be9ce42f88d6bf9b275c7bd2 ""
   "/usr/local/texlive/2026/texmf.cnf" 1774209515 577 648cd9f92f9c0eac486f4c71c85cfbbe ""
-  "paper/build/paper.aux" 1798285831.28903 26925 08f577e45d30c68fcac64831cffe19bd "pdflatex"
-  "paper/build/paper.out" 1798285831.29006 7369 bd84477c9bd18c99d8b4078cc42a1a08 "pdflatex"
-  "paper/build/paper.tex" 1798285830.6322 102815 ee69ca4fc4ac41b03f654da752157229 ""
+  "paper/build/paper.aux" 1798286377.71708 26925 08f577e45d30c68fcac64831cffe19bd "pdflatex"
+  "paper/build/paper.out" 1798286377.71809 7369 bd84477c9bd18c99d8b4078cc42a1a08 "pdflatex"
+  "paper/build/paper.tex" 1798286377.09621 103023 2bb4e32995f322e21fb75242b15a92fd ""
   "paper/figures/fig_apbias.pdf" 1798264781.53834 33569 f57be910072be4521207b50e5ec2bf0b ""
   "paper/figures/fig_choice.pdf" 1798283859.62419 30734 95763a2fc4fa08906eded2fc01def9c9 ""
   "paper/figures/fig_gap.pdf" 1798283858.6947 43281 f53c83a35c5105660416390c95999b26 ""

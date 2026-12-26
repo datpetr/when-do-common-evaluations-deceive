@@ -60,6 +60,9 @@ def main(design="current"):
         for e in EST:
             x = (sub[e + "_gap"].abs() > 0.05) * 100.0
             out += [f"| {n} | {e} | {x.mean():.1f} | {seed_sem(x, sub.seed):.1f} |"]
+    for i, (metric, title) in enumerate([("auc", "AUC"), ("prauc", "PR-AUC")], start=7):
+        rows, cols = block(w, metric, (0.05,), ["n", "rate"])
+        out += [f"\n## {i}. {title}, all models pooled, by n and positive rate\n", md(rows, cols, 3)]
     print("\n".join(out))
 
 
