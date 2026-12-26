@@ -22,6 +22,15 @@ function Table(tbl)
     for _, row in ipairs(body.body) do table.insert(body_rows, row) end
   end
 
+  -- a body row with only its first cell filled heads a panel (subtable)
+  local function is_panel(row)
+    for i, cell in ipairs(row.cells) do
+      local empty = pandoc.utils.stringify(cell.contents) == ''
+      if (i == 1) == empty then return false end
+    end
+    return true
+  end
+
   -- column specification: paragraph columns when pandoc found long cells, otherwise l / r by content
   local has_width, total = false, 0
   for _, spec in ipairs(tbl.colspecs) do
@@ -31,8 +40,10 @@ function Table(tbl)
   local maxlen = 0
   for _, rows in ipairs({head_rows, body_rows}) do
     for _, row in ipairs(rows) do
-      for _, cell in ipairs(row.cells) do
-        maxlen = math.max(maxlen, #pandoc.utils.stringify(cell.contents))
+      if not is_panel(row) then
+        for _, cell in ipairs(row.cells) do
+          maxlen = math.max(maxlen, #pandoc.utils.stringify(cell.contents))
+        end
       end
     end
   end
@@ -45,7 +56,7 @@ function Table(tbl)
     else
       local numeric = i > 1 and #body_rows > 0
       for _, row in ipairs(body_rows) do
-        if not is_numeric(pandoc.utils.stringify(row.cells[i].contents)) then numeric = false; break end
+        if not is_panel(row) and not is_numeric(pandoc.utils.stringify(row.cells[i].contents)) then numeric = false; break end
       end
       if spec[1] == 'AlignLeft' then numeric = false end  -- an explicit :--- in the markdown wins
       table.insert(cols, numeric and 'r' or 'l')
@@ -75,7 +86,12 @@ function Table(tbl)
   local grouped = tbl.attr.classes:includes('grouped')
   for i, row in ipairs(body_rows) do
     if grouped and i > 1 and pandoc.utils.stringify(row.cells[1].contents) ~= '' then table.insert(out, '\\addlinespace[5pt]') end
-    table.insert(out, line(row))
+    if is_panel(row) then
+      if i > 1 then table.insert(out, '\\midrule') end
+      table.insert(out, '\\multicolumn{' .. ncol .. '}{l}{\\textit{' .. render(row.cells[1].contents) .. '}} \\\\')
+    else
+      table.insert(out, line(row))
+    end
   end
   table.insert(out, '\\bottomrule')
   table.insert(out, '\\end{tabular}')

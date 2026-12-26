@@ -49,11 +49,11 @@ This appendix gives the detailed tables and two figures behind the results in th
 
 | Difference | LR | XGBoost | TabPFN |
 |---|---|---|---|
-| Naive CV $-$ nested CV | $+0.0181$ (0.0004) | $+0.0172$ (0.0003) | $0$ |
-| Hold-out $-$ naive CV | $-0.0049$ (0.0011) | $-0.0131$ (0.0011) | $+0.0061$ (0.0012) |
-| Hold-out $-$ nested CV | $+0.0133$ (0.0011) | $+0.0041$ (0.0011) | $+0.0061$ (0.0012) |
+| Naive CV $-$ nested CV | $+0.0181$ | $+0.0172$ | $0$ |
+| Hold-out $-$ naive CV | $-0.0049$ | $-0.0131$ | $+0.0061$ |
+| Hold-out $-$ nested CV | $+0.0133$ | $+0.0041$ | $+0.0061$ |
 
-: Paired differences between the estimators in the AUC gap, per replication (mean, standard error clustered by seed in parentheses; 8640 replications per model). {#tbl:paired .tight .here}
+: Paired differences between the estimators in the AUC gap, per replication (mean over 8640 replications per model; standard errors, clustered by seed, are at most 0.0012). {#tbl:paired .tight .here}
 
 ## A.3 Gap by sample size and positive rate {-}
 
@@ -79,16 +79,21 @@ This appendix gives the detailed tables and two figures behind the results in th
 
 | Finding | Main | Equal | Reversed | Sparse | Weak |
 |----------------------|----------|----------|----------|----------|----------|
-| TabPFN is truly best (%) | 83.4 | 82.6 | 82.8 | 85.8 | 73.6 |
-| Tuning effect, AUC, LR | $+0.026$ | $+0.025$ | $+0.026$ | $+0.026$ | $+0.022$ |
-| Tuning effect, AUC, XGBoost | $+0.021$ | $+0.020$ | $+0.021$ | $+0.020$ | $+0.027$ |
-| Wrong winner picked, naive CV (%) | 50.0 | 49.6 | 51.9 | 47.8 | 52.1 |
-| Wrong winner picked, nested CV (%) | 35.1 | 35.0 | 37.2 | 31.3 | 43.5 |
-| Wrong winner picked, hold-out (%) | 43.9 | 42.7 | 43.6 | 40.8 | 48.0 |
-| Hold-out PR-AUC gap, 5% rate | $+0.064$ | $+0.070$ | $+0.063$ | $+0.063$ | $+0.063$ |
-| Off by $>0.05$, $n=200$, naive CV (%) | 44.1 | 40.8 | 41.0 | 40.6 | 53.7 |
-| Off by $>0.05$, $n=200$, nested CV (%) | 46.7 | 45.5 | 42.6 | 43.3 | 54.7 |
-| Off by $>0.05$, $n=200$, hold-out (%) | 61.9 | 59.7 | 58.1 | 62.3 | 67.3 |
+| Truly best model (%) |  |  |  |  |  |
+| TabPFN | 83.4 | 82.6 | 82.8 | 85.8 | 73.6 |
+| Tuning effect, AUC |  |  |  |  |  |
+| LR | $+0.026$ | $+0.025$ | $+0.026$ | $+0.026$ | $+0.022$ |
+| XGBoost | $+0.021$ | $+0.020$ | $+0.021$ | $+0.020$ | $+0.027$ |
+| Wrong choice among 3 models (%) |  |  |  |  |  |
+| Naive CV | 50.0 | 49.6 | 51.9 | 47.8 | 52.1 |
+| Nested CV | 35.1 | 35.0 | 37.2 | 31.3 | 43.5 |
+| Hold-out | 43.9 | 42.7 | 43.6 | 40.8 | 48.0 |
+| Hold-out PR-AUC gap |  |  |  |  |  |
+| 5% positive rate | $+0.064$ | $+0.070$ | $+0.063$ | $+0.063$ | $+0.063$ |
+| Off by $>0.05$ at $n=200$ (%) |  |  |  |  |  |
+| Naive CV | 44.1 | 40.8 | 41.0 | 40.6 | 53.7 |
+| Nested CV | 46.7 | 45.5 | 42.6 | 43.3 | 54.7 |
+| Hold-out | 61.9 | 59.7 | 58.1 | 62.3 | 67.3 |
 
 : The three weight variants and the weaker signal (best possible AUC 0.75) against the main design, on the same 24 conditions and seeds 0 to 39 (960 replications per model and column). {#tbl:variants .tight .here}
 
