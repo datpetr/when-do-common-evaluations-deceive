@@ -22,17 +22,18 @@ def style():
     plt.rcParams.update({"font.family": "serif", "font.serif": ["Times New Roman", "Times", "DejaVu Serif"], "font.size": F.font_size,
                          "axes.linewidth": 0.5, "xtick.major.width": 0.5, "ytick.major.width": 0.5, "axes.spines.top": False,
                          "axes.spines.right": False, "pdf.fonttype": 42, "mathtext.fontset": "stix",
-                         "xtick.labelsize": F.font_size - 1, "ytick.labelsize": F.font_size - 1, "legend.fontsize": F.font_size - 1})
+                         "axes.grid": True, "axes.grid.axis": "y", "grid.color": "0.92", "grid.linewidth": 0.5, "axes.axisbelow": True,
+                         "hatch.linewidth": 0.5, "xtick.labelsize": F.font_size - 1, "ytick.labelsize": F.font_size - 1, "legend.fontsize": F.font_size - 1})
 
 
 def legend(fig, keys=EST, names=LABEL):
-    handles = [plt.Line2D([], [], color=F.color[k], marker=F.marker[k], ms=F.marker_size + 0.5, lw=F.line_width, label=names[k]) for k in keys]
-    fig.legend(handles=handles, loc="lower center", ncol=len(keys), frameon=False)
+    handles = [plt.Line2D([], [], color=F.color[k], marker=F.marker[k], ms=F.marker_size + 0.5, lw=F.line_width, ls=F.linestyle[k], label=names[k]) for k in keys]
+    fig.legend(handles=handles, loc="lower center", ncol=len(keys), frameon=False, handlelength=2.8)
 
 
 def line(ax, x, mean, key, label=None):
     """One series in the colour and marker of its estimator or model. No interval bars: standard errors are in the tables."""
-    ax.plot(x, mean, color=F.color[key], marker=F.marker[key], ms=F.marker_size, lw=F.line_width, label=label)
+    ax.plot(x, mean, color=F.color[key], marker=F.marker[key], ms=F.marker_size, lw=F.line_width, ls=F.linestyle[key], label=label)
 
 
 HATCH = {"naive_cv": "", "nested_cv": "///", "holdout": "..."}  # bars and boxes: a pattern besides the colour

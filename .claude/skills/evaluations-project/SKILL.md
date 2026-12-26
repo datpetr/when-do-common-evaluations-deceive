@@ -60,7 +60,7 @@ Do not create new top-level folders. Do not commit `.venv`, `__pycache__`, `conf
 ### Figures and tables
 
 - One question per chart; categories on x, measured value on y; no overlapping or cut-off labels.
-- Colours, markers, sizes and labels come from `[figures]` in the config. Draw at column width (3.45 in); colour is never the only signal.
+- Colours, markers, sizes and labels come from `[figures]` in the config. Draw at column width (3.45 in); colour is never the only signal. Colour marks estimators only (blue naive CV, orange-red nested CV, green hold-out; none stressed); models and everything else are black or grey.
 - Every title, axis, heading and tick label makes sense without the text.
 - Tables: each row names itself; bold only as the caption explains.
 - After a change, rebuild and look at the pages.
