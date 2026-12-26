@@ -461,6 +461,13 @@ drawn from the resulting probability:
 
 \[p(x)=\operatorname{expit}(s\cdot\mathrm{score}(x)+b),\qquad y\sim\text{Bernoulli}(p(x)).\]
 
+The logistic function is the usual link for binary outcomes and lets the
+points be read on the log-odds scale. A probit link has a very similar
+shape and would be expected to change little. The complementary log-log
+link is asymmetric and might give different results, especially at low
+positive rates. Neither was tested. Because LR uses the same link, this
+choice may favor LR slightly.
+
 Two constants are set once per condition by bisection on the whole Telco
 pool: the \emph{shift} \(b\) gives the target mean of \(p(x)\), which is
 the \emph{positive rate}, and the \emph{strength} \(s\) multiplies all

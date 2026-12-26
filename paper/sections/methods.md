@@ -26,6 +26,8 @@ The score is passed through the logistic function, and the label is drawn from t
 
 $$p(x)=\operatorname{expit}(s\cdot\mathrm{score}(x)+b),\qquad y\sim\text{Bernoulli}(p(x)).$$
 
+The logistic function is the usual link for binary outcomes and lets the points be read on the log-odds scale. A probit link has a very similar shape and would be expected to change little. The complementary log-log link is asymmetric and might give different results, especially at low positive rates. Neither was tested. Because LR uses the same link, this choice may favor LR slightly.
+
 Two constants are set once per condition by bisection on the whole Telco pool: the *shift* $b$ gives the target mean of $p(x)$, which is the *positive rate*, and the *strength* $s$ multiplies all points until the best possible AUC, the AUC of $p(x)$ itself, which no model can exceed, equals 0.85. The best possible AUC is therefore the same in every condition, so differences between conditions do not come from signal strength. The code stops with an error if the target rate and the best possible AUC are not reached within 0.001.
 
 Three versions of the rule are used. In the *additive* version the points just add up. The *interaction* version adds 0.8 points for month-to-month contracts with short tenure and 0.8 points for fiber optic with high charges. The *if-then* version is a small table with points 2.0 for a month-to-month contract with short tenure, 1.0 for a month-to-month contract with fiber optic or no tech support, 0.5 for any other month-to-month contract, 0.5 for fiber optic without tech support under another contract, and 0 for everyone else. The other 17 of the 23 real columns, and the irrelevant columns introduced below, carry no signal in any version.
