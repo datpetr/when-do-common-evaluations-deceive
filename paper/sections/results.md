@@ -109,7 +109,7 @@ Rare positives make wrong choices more frequent (\fref{fig:choice}), and a large
 
 : How often each estimator chooses wrongly by AUC, in percent of replications: the winner among all three models (first row), or the order of two models (other rows). Lower is better. The truly better model is TabPFN over LR in 95.8% of replications, TabPFN over XGBoost in 92.6% and XGBoost over LR in 64.8%. Bold: clearly the lowest in the row. All standard errors (clustered by seed) are at most 1.1 percentage points. {#tbl:choice .tight}
 
-![Share of replications in which the observed best of the three models is not the truly best one, by sample size (left) and by positive rate (right). Nested CV is wrong least often at every level.](figures/fig_choice.pdf){#fig:choice}
+![How often the best of the 3 models is missed, by sample size (left) and by positive rate (right). Lower is better. Nested CV is wrong least often at every level.](figures/fig_choice.pdf){#fig:choice}
 
 ## Pooled and fold-wise AUC {#sec:pooled}
 
