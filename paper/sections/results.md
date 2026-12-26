@@ -184,26 +184,54 @@ A regression of the PR-AUC gap on the same factors (\sref{sec:analysis}, \tref{t
 
 \tref{tbl:robust-change} shows how far each check moves the eight mean AUC gaps (three models, with nested CV counted once for TabPFN), and \tref{tbl:robust-summary} summarizes which findings held under each check. The signs agree except where the gap is close to zero: naive CV for XGBoost under the equal weights, the reversed weights and the weaker signal, and naive CV for LR under the reversed weights.
 
-| Finding | Simulation | Credit | Telco |
+| Estimator | LR | XGBoost | TabPFN |
 |---|---|---|---|
-| Mean AUC gap (LR / XGBoost / TabPFN) |  |  |  |
-| Naive CV | $-0.008$ / $-0.003$ / $-0.017$ | $\mathbf{+0.011}$ / $\mathbf{+0.008}$ / $-0.007$ | $-0.001$ / $-0.005$ / $-0.009$ |
-| Nested CV | $-0.026$ / $-0.021$ / $-0.017$ | $-0.001$ / $-0.004$ / $-0.007$ | $-0.017$ / $-0.012$ / $-0.009$ |
-| Hold-out | $-0.013$ / $-0.016$ / $-0.011$ | $\mathbf{+0.007}$ / $-0.004$ / $-0.005$ | $0.000$ / $-0.007$ / $-0.005$ |
-| Tuning effect (LR / XGBoost) |  |  |  |
-| $n=200$ | $+0.033$ / $+0.028$ | $+0.019$ / $+0.024$ | $+0.027$ / $+0.015$ |
-| $n=1000$ | $+0.008$ / $+0.008$ | $+0.004$ / $+0.006$ | $+0.007$ / $+0.002$ |
-| Single estimates at $n=200$ (naive / nested / hold-out) |  |  |  |
-| SD of the AUC gap | 0.072 / 0.074 / 0.102 | 0.059 / 0.059 / 0.087 | 0.038 / 0.040 / 0.069 |
-| Off by more than 0.05 (%) | 36 / 40 / 56 | 39 / 39 / 53 | 21 / 30 / 46 |
-| Wrong choice, all $n$ (naive / nested / hold-out) |  |  |  |
-| Best of 3 models (%) | 38.9 / **25.3** / 35.7 | 45.8 / **32.1** / 47.7 | 65.0 / **34.2** / 56.7 |
+| Simulation |  |  |  |
+| Naive CV | $-0.008$ | $-0.003$ | $-0.017$ |
+| Nested CV | $-0.026$ | $-0.021$ | $-0.017$ |
+| Hold-out | $-0.013$ | $-0.016$ | $-0.011$ |
+| Credit |  |  |  |
+| Naive CV | $\mathbf{+0.011}$ | $\mathbf{+0.008}$ | $-0.007$ |
+| Nested CV | $-0.001$ | $-0.004$ | $-0.007$ |
+| Hold-out | $\mathbf{+0.007}$ | $-0.004$ | $-0.005$ |
+| Telco |  |  |  |
+| Naive CV | $-0.001$ | $-0.005$ | $-0.009$ |
+| Nested CV | $-0.017$ | $-0.012$ | $-0.009$ |
+| Hold-out | $0.000$ | $-0.007$ | $-0.005$ |
 
-: Main findings in the simulation and on the two real datasets (240 replications per model on each real dataset). The gaps are observed minus true (simulation) or minus reference score (real data). Bold: positive mean gaps, and the lowest rate of wrong choice for each dataset. {#tbl:real .wide}
+: Mean AUC gap in the simulation and on the two real datasets (240 replications per model on each real dataset): observed minus true (simulation) or minus reference score (real data). Bold: positive gaps. {#tbl:real-gap .tight}
+
+| Model and $n$ | Simulation | Credit | Telco |
+|---|---|---|---|
+| LR |  |  |  |
+| $n=200$ | $+0.033$ | $+0.019$ | $+0.027$ |
+| $n=1000$ | $+0.008$ | $+0.004$ | $+0.007$ |
+| XGBoost |  |  |  |
+| $n=200$ | $+0.028$ | $+0.024$ | $+0.015$ |
+| $n=1000$ | $+0.008$ | $+0.006$ | $+0.002$ |
+
+: Tuning effect (naive minus nested AUC) by model and sample size. {#tbl:real-tuning .tight}
+
+| Estimator | Simulation | Credit | Telco |
+|---|---|---|---|
+| SD of the AUC gap, $n=200$ |  |  |  |
+| Naive CV | 0.072 | 0.059 | 0.038 |
+| Nested CV | 0.074 | 0.059 | 0.040 |
+| Hold-out | 0.102 | 0.087 | 0.069 |
+| Off by more than 0.05, $n=200$ (%) |  |  |  |
+| Naive CV | 36 | 39 | 21 |
+| Nested CV | 40 | 39 | 30 |
+| Hold-out | 56 | 53 | 46 |
+| Wrong choice among 3 models, all $n$ (%) |  |  |  |
+| Naive CV | 38.9 | 45.8 | 65.0 |
+| Nested CV | **25.3** | **32.1** | **34.2** |
+| Hold-out | 35.7 | 47.7 | 56.7 |
+
+: Reliability of single estimates and of model choice. Bold: lowest rate of wrong choice for each dataset. {#tbl:real-single .tight}
 
 ## Real data {#sec:real}
 
-Most findings reappear on real data, but the values of the mean gaps do not. The real-data check (RQ5) uses the same models, estimators and metrics on the Taiwan credit default data (30,000 clients, 22.1% defaults) and, as a secondary check, on the Telco churn data (\sref{sec:real-methods}). The true performance is replaced by the reference score of the final model on a held-out 30% of the rows, which is itself uncertain: its standard error is about 0.007 AUC for credit and 0.011 for Telco. A mean gap of that size cannot be interpreted on its own, and the check is one of direction, not a replication of the simulation numbers (\tref{tbl:real}).
+Most findings reappear on real data, but the values of the mean gaps do not. The real-data check (RQ5) uses the same models, estimators and metrics on the Taiwan credit default data (30,000 clients, 22.1% defaults) and, as a secondary check, on the Telco churn data (\sref{sec:real-methods}). The true performance is replaced by the reference score of the final model on a held-out 30% of the rows, which is itself uncertain: its standard error is about 0.007 AUC for credit and 0.011 for Telco. A mean gap of that size cannot be interpreted on its own, and the check is one of direction, not a replication of the simulation numbers (\tref{tbl:real-gap}, \tref{tbl:real-tuning} and \tref{tbl:real-single}).
 
 Several patterns of the simulation appear on both datasets. The tuning effect is positive for LR and XGBoost at every sample size and shrinks with $n$ (credit $+0.019$ and $+0.024$ at $n=200$, $+0.004$ and $+0.006$ at $n=1000$; \fref{fig:real-tuning}).
 
