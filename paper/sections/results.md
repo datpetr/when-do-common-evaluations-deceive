@@ -62,7 +62,7 @@ Training on less data always lowers the true AUC, by 0.005 to 0.016 on average (
 - **Naive CV:** it explains most of the gap for LR. For XGBoost it is larger than the gap itself, because a positive estimator bias cancels part of it.
 - **Nested CV:** it explains only a quarter of the gap for LR and half of it for XGBoost.
 
-So the own bias of nested CV accounts for about three quarters of its gap for LR and about half for XGBoost. This bias is largest when positives are rare ($-0.025$ at a 5% rate against $-0.006$ at 50%, LR and XGBoost together). The reason has not been tested.
+So the own bias of nested CV accounts for about three quarters of its gap for LR and about half for XGBoost. This bias is largest when positives are rare ($-0.025$ at a 5% rate against $-0.006$ at 50%, LR and XGBoost together). Much of it comes from pooling predictions of five separately fitted models, which need not be on the same scale (\sref{sec:pooled}).
 
 The last column of \tref{tbl:split} gives the estimator bias. For the hold-out it is close to zero for LR and XGBoost at every sample size, so the hold-out is pessimistic only because its model is trained on 70% of the data; its single estimates still vary a lot (\sref{sec:spread}). For naive CV the bias is close to zero for LR but positive for XGBoost ($+0.007$), because the models were tuned on the scoring folds. For the two together it is $+0.013$ at $n=200$ (standard error 0.005), $-0.006$ at $n=500$ and $+0.002$ at $n=1000$, which is why the gap of naive CV can be positive at small $n$ (\fref{fig:split}). For TabPFN, with only three seeds, neither bias is clearly different from zero: $-0.002$ for CV (standard error 0.004) and $+0.006$ for the hold-out (standard error 0.006). For PR-AUC, the hold-out bias is positive for all three models, from $+0.032$ to $+0.043$ (\sref{sec:metrics-res}).
 
@@ -110,6 +110,23 @@ Rare positives make wrong choices more frequent (\fref{fig:choice}), and a large
 : Percentage of replications in which the estimator picks the wrong model, by AUC. In brackets after a pair: how often the first model is truly better. In brackets after a value: its standard error, clustered by seed. Bold: lowest in the row. {#tbl:choice .tight}
 
 ![Share of replications in which the observed best of the three models is not the truly best one, by sample size (left) and by positive rate (right). Nested CV is wrong least often at every level.](figures/fig_choice.pdf){#fig:choice}
+
+## Pooled and fold-wise AUC {#sec:pooled}
+
+The main results pool the out-of-fold predictions of the five folds and compute one AUC. To measure the effect of this choice, seeds 0 to 9 were rerun for all three models (1080 replications per model), and the pooled AUC was compared with the mean of the five fold AUCs (\tref{tbl:pooled}). Fold-wise averaging moved the mean gap of nested CV from $-0.024$ to $-0.006$ for LR, from $-0.019$ to $-0.010$ for XGBoost and from $-0.015$ to $-0.006$ for TabPFN. Nested CV still picked the wrong best model least often (23.7%, against 34.0% for naive CV and 38.8% for the hold-out), but its advantage over naive CV fell from 15.0 to 10.3 percentage points.
+
+| Quantity | Pooled AUC | Fold-wise AUC |
+|---|---|---|
+| Nested CV gap, LR | $-0.024$ (0.003) | $-0.006$ (0.004) |
+| Nested CV gap, XGBoost | $-0.019$ (0.003) | $-0.010$ (0.003) |
+| Nested CV gap, TabPFN | $-0.015$ (0.005) | $-0.006$ (0.005) |
+| Tuning effect, LR | $+0.019$ (0.001) | $+0.006$ (0.0003) |
+| Tuning effect, XGBoost | $+0.017$ (0.001) | $+0.013$ (0.001) |
+| Wrong best model, nested CV (%) | 24.5 (2.2) | 23.7 (2.3) |
+| Wrong best model, naive CV (%) | 39.6 (2.0) | 34.0 (2.5) |
+| Wrong best model, hold-out (%) | 38.8 (2.1) | 38.8 (2.1) |
+
+: Pooled against fold-wise AUC on seeds 0 to 9 (1080 replications per model), with standard errors clustered by seed in parentheses. The hold-out has no folds, so its value is the same in both columns. {#tbl:pooled}
 
 ## PR-AUC and the other metrics {#sec:metrics-res}
 

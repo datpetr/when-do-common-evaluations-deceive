@@ -116,12 +116,14 @@ hold-out.
 
 First, the average error is small: observed AUC was 0.003 to 0.026 below
 the true AUC, although naive CV scored 0.017 to 0.018 higher than nested
-CV for the tuned models. Second, a single estimate is often far off:
-with 200 customers, 36\% to 56\% of the estimates were wrong by more
-than 0.05 AUC. Third, nested CV picked the wrong best model least often
-(25\%, against 39\% for naive CV and 36\% for the hold-out), mainly in
-comparisons with the untuned TabPFN. With 5\% positives, the hold-out
-overstated PR-AUC by 0.03 to 0.10.
+CV for the tuned models. A large part of the shortfall of nested CV came
+from pooling the predictions of the folds before the AUC was computed.
+Second, a single estimate is often far off: with 200 customers, 36\% to
+56\% of the estimates were wrong by more than 0.05 AUC. Third, nested CV
+picked the wrong best model least often (25\%, against 39\% for naive CV
+and 36\% for the hold-out), mainly in comparisons with the untuned
+TabPFN. With 5\% positives, the hold-out overstated PR-AUC by 0.03 to
+0.10.
 
 These patterns reappeared on two real datasets, with some sign
 differences. The results rest on simulated rules and a limited real-data
@@ -932,7 +934,9 @@ estimator. Compare the columns \emph{Gap} and \emph{Training size} in
 So the own bias of nested CV accounts for about three quarters of its
 gap for LR and about half for XGBoost. This bias is largest when
 positives are rare (\(-0.025\) at a 5\% rate against \(-0.006\) at 50\%,
-LR and XGBoost together). The reason has not been tested.
+LR and XGBoost together). Much of it comes from pooling predictions of
+five separately fitted models, which need not be on the same scale
+(\sref{sec:pooled}).
 
 The last column of \tref{tbl:split} gives the estimator bias. For the
 hold-out it is close to zero for LR and XGBoost at every sample size, so
@@ -1086,6 +1090,39 @@ models is not the truly best one, by sample size (left) and by positive
 rate (right). Nested CV is wrong least often at every
 level.}\label{fig:choice}
 \end{figure}
+
+\subsection{Pooled and fold-wise AUC}\label{sec:pooled}
+
+The main results pool the out-of-fold predictions of the five folds and
+compute one AUC. To measure the effect of this choice, seeds 0 to 9 were
+rerun for all three models (1080 replications per model), and the pooled
+AUC was compared with the mean of the five fold AUCs
+(\tref{tbl:pooled}). Fold-wise averaging moved the mean gap of nested CV
+from \(-0.024\) to \(-0.006\) for LR, from \(-0.019\) to \(-0.010\) for
+XGBoost and from \(-0.015\) to \(-0.006\) for TabPFN. Nested CV still
+picked the wrong best model least often (23.7\%, against 34.0\% for
+naive CV and 38.8\% for the hold-out), but its advantage over naive CV
+fell from 15.0 to 10.3 percentage points.
+
+\begin{table}[tp]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Pooled against fold-wise AUC on seeds 0 to 9 (1080 replications per model), with standard errors clustered by seed in parentheses. The hold-out has no folds, so its value is the same in both columns.}
+\label{tbl:pooled}
+\begin{tabular}{lrr}
+\toprule
+Quantity & Pooled AUC & Fold-wise AUC \\
+\midrule
+Nested CV gap, LR & \(-0.024\) (0.003) & \(-0.006\) (0.004) \\
+Nested CV gap, XGBoost & \(-0.019\) (0.003) & \(-0.010\) (0.003) \\
+Nested CV gap, TabPFN & \(-0.015\) (0.005) & \(-0.006\) (0.005) \\
+Tuning effect, LR & \(+0.019\) (0.001) & \(+0.006\) (0.0003) \\
+Tuning effect, XGBoost & \(+0.017\) (0.001) & \(+0.013\) (0.001) \\
+Wrong best model, nested CV (\%) & 24.5 (2.2) & 23.7 (2.3) \\
+Wrong best model, naive CV (\%) & 39.6 (2.0) & 34.0 (2.5) \\
+Wrong best model, hold-out (\%) & 38.8 (2.1) & 38.8 (2.1) \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \subsection{PR-AUC and the other metrics}\label{sec:metrics-res}
 
@@ -1320,14 +1357,15 @@ be interpreted: about \(\pm0.014\) (credit) and \(\pm0.022\) (Telco)
 \textbf{Evaluation errs in both directions.} The familiar statement that
 cross-validation is optimistic is incomplete. Training on less data than
 the final model makes an estimate pessimistic, tuning on the scoring
-folds raises it, and for LR and XGBoost nested CV has a negative bias of
-its own (\sref{sec:decomp}). The hold-out shows no detectable bias for
-the model it scores, but its single estimates vary a lot. Under
-imbalance, PR-AUC errs in the other direction and is overstated,
-particularly by the hold-out. The direction of the error therefore
-depends on the metric, on the estimator and on the conditions: for tuned
-XGBoost with naive CV even the sign changes with the sample size and the
-positive rate (RQ1, RQ2).
+folds raises it, and pooling the predictions of the folds lowers the AUC
+further, most for nested CV with LR (\sref{sec:decomp},
+\sref{sec:pooled}). The hold-out shows no detectable bias for the model
+it scores, but its single estimates vary a lot. Under imbalance, PR-AUC
+errs in the other direction and is overstated, particularly by the
+hold-out. The direction of the error therefore depends on the metric, on
+the estimator and on the conditions: for tuned XGBoost with naive CV
+even the sign changes with the sample size and the positive rate (RQ1,
+RQ2).
 
 \textbf{Nested CV and the choice of a model.} Nested CV was the most
 pessimistic estimator of AUC for LR and XGBoost, yet it picked the wrong
@@ -1435,9 +1473,10 @@ AUC; for other metrics the selected configuration is not optimized for
 the metric. Finally, pooling the predictions of five fold models lowers
 the pooled AUC compared with the average of the five fold AUCs: for
 plain LR without tuning (1080 samples) by \(0.0044\) (standard error
-0.0002), by 0.007 at \(n=200\) and 0.0065 at a 5\% positive rate, so
-pooling explains a small part of the pessimism of CV, and it may
-contribute to the differences between CV and the hold-out.
+0.0002), by 0.007 at \(n=200\) and 0.0065 at a 5\% positive rate, In the
+rerun with tuning (\sref{sec:pooled}), the loss for nested CV was larger
+and accounted for much of its pessimism, so the sizes of the CV gaps and
+of the tuning effect depend on the pooled AUC.
 
 \textbf{Internal validity.} All results come from one version of the
 code and one set of package versions, with TabPFN at its default
@@ -1521,13 +1560,16 @@ the choice between the two tuned models. Scoring the models actually
 trained showed that training on less data lowers the true AUC by 0.005
 to 0.016. For LR and XGBoost, this loss is about as large as the whole
 gap of the hold-out, or larger, but only a quarter to a half of the gap
-of nested CV, and the hold-out shows no detectable estimator bias.
-PR-AUC was overstated under imbalance, mostly by the hold-out and at
-small samples. The main conclusions held under alternative weightings of
-the rule and under a truth based on a fitted logistic regression. On two
-real datasets the tuning effect, the large spread of single estimates
-and the advantage of nested CV in model choice reappeared, whereas the
-values of the mean gaps did not carry over.
+of nested CV, and the hold-out shows no detectable estimator bias. When
+the AUC was averaged over folds instead, the gap of nested CV fell to
+about the size of this loss for LR and XGBoost, and about two thirds of
+the tuning effect of LR disappeared. PR-AUC was overstated under
+imbalance, mostly by the hold-out and at small samples. The main
+conclusions held under alternative weightings of the rule and under a
+truth based on a fitted logistic regression. On two real datasets the
+tuning effect, the large spread of single estimates and the advantage of
+nested CV in model choice reappeared, whereas the values of the mean
+gaps did not carry over.
 
 \tref{tbl:hyp} compares the hypotheses of \sref{sec:hyp} with the
 results. One was supported and four only partly. The main reasons are
