@@ -13,7 +13,7 @@ from sklearn.metrics import roc_auc_score
 from config import CFG
 
 ROOT = Path(__file__).parents[1]
-DESCRIPTION = "Pooled versus fold-wise AUC of naive and nested CV for LR and XGBoost (args: seeds, default 10)"
+DESCRIPTION = "Pooled versus fold-wise AUC of naive and nested CV for LR and XGBoost (args: seeds, default 10 | tabpfn)"
 
 
 def one(boundary, rate, n, n_noise, seed):
@@ -39,7 +39,39 @@ def one(boundary, rate, n, n_noise, seed):
     return rows
 
 
+def tabpfn(seeds=10):
+    """The same samples and folds for TabPFN, which has nothing to tune (naive CV = nested CV). One process (GPU); appends as it goes, so a rerun resumes."""
+    sys.path[:0] = [str(ROOT / "src/2_simulation"), str(ROOT / "src/1_preprocessing")]
+    from run import folds
+    from sim import Generator
+    from tabpfn import TabPFNClassifier
+    out = ROOT / "data/results/mechanisms/pooled_nested_tabpfn.csv"
+    cols = ["boundary", "rate", "n", "n_noise", "seed", "model", "estimator", "pooled", "foldwise", "settings"]
+    done = set(map(tuple, pd.read_csv(out)[cols[:5]].values)) if out.exists() else set()
+    d = CFG.design
+    jobs = list(product(d.boundary, d.rate, d.n, d.n_noise, range(seeds)))
+    gens = {}
+    for i, job in enumerate(jobs, 1):
+        boundary, rate, n, n_noise, seed = job
+        if job in done:
+            continue
+        gen = gens.setdefault((boundary, rate), Generator(boundary, rate))
+        X, y, _ = gen.draw(n, n_noise, rng=np.random.default_rng(seed), replace=False, n_pos=gen.fixed_count(n, d.min_pos, d.max_skip))
+        if y.sum() >= d.min_pos:
+            oof, fold_auc = np.zeros(n), []
+            for tr, te in folds(seed).split(X, y):
+                oof[te] = TabPFNClassifier(random_state=seed).fit(X.iloc[tr], y[tr]).predict_proba(X.iloc[te])[:, 1]
+                fold_auc.append(roc_auc_score(y[te], oof[te]))
+            row = [*job, "TabPFN", "naive_cv", roc_auc_score(y, oof), np.mean(fold_auc), 1]
+            pd.DataFrame([row], columns=cols).to_csv(out, mode="a", header=not out.exists(), index=False)
+        if i % 20 == 0:
+            print(f"{i}/{len(jobs)}", flush=True)
+    print("done", flush=True)
+
+
 def run(args):
+    if args[:1] == ["tabpfn"]:
+        return tabpfn()
     seeds = int(args[0]) if args else 10
     d = CFG.design
     jobs = product(d.boundary, d.rate, d.n, d.n_noise, range(seeds))

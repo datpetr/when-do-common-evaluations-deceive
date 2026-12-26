@@ -51,3 +51,31 @@ XGB vs LR wrong foldwise_naive_cv 31.0
 XGB vs LR wrong foldwise_nested_cv 29.7
 XGB vs LR wrong holdout 33.4
 ```
+
+## TabPFN added: model choice between all three (seeds 0-9)
+
+TabPFN reproduces the stored main results exactly. TabPFN has no tuning, so its nested CV equals its naive CV. Values are % wrong (SE clustered by seed).
+
+```
+TabPFN estimator rows: {'naive_cv': 1080}
+reproduce TabPFN naive_cv median 0.000000 max 0.0000
+reproduce TabPFN nested_cv median 0.000000 max 0.0000
+TabPFN gaps
+  pooled                             -0.0150 (0.0046)
+  fold-wise                          -0.0058 (0.0045)
+  pooling effect                     -0.0092 (0.0004)
+  hold-out                           -0.0103 (0.0046)
+TabPFN truly best % 88.8
+('pooled', 'naive_cv') | 3 models 39.6 (2.0) | TabPFN-LR 20.2 (1.1) | TabPFN-XGB 29.4 (3.0) | XGB-LR 31.7 (2.3)
+     chosen: {'LR': 16.0, 'XGB': 25.9, 'TabPFN': 58.1}
+('pooled', 'nested_cv') | 3 models 24.5 (2.2) | TabPFN-LR 10.0 (0.9) | TabPFN-XGB 17.2 (2.4) | XGB-LR 31.4 (2.1)
+     chosen: {'LR': 6.8, 'XGB': 15.7, 'TabPFN': 77.5}
+('foldwise', 'naive_cv') | 3 models 34.0 (2.5) | TabPFN-LR 17.4 (1.3) | TabPFN-XGB 23.9 (3.2) | XGB-LR 31.0 (2.3)
+     chosen: {'LR': 13.5, 'XGB': 21.5, 'TabPFN': 65.0}
+('foldwise', 'nested_cv') | 3 models 23.7 (2.3) | TabPFN-LR 11.6 (0.9) | TabPFN-XGB 15.4 (2.6) | XGB-LR 29.7 (2.0)
+     chosen: {'LR': 9.8, 'XGB': 13.5, 'TabPFN': 76.7}
+('holdout', '') | 3 models 38.8 (2.1) | TabPFN-LR 19.7 (1.3) | TabPFN-XGB 26.0 (2.4) | XGB-LR 33.4 (1.8)
+     chosen: {'LR': 14.9, 'XGB': 22.6, 'TabPFN': 62.5}
+pooled nested - naive wrong: -15.0 (0.9) ; nested - holdout: -14.3 (2.1)
+foldwise nested - naive wrong: -10.3 (0.8) ; nested - holdout: -15.1 (1.7)
+```
