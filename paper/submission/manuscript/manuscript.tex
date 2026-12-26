@@ -1074,18 +1074,16 @@ against 31\% to 38\% for the hold-out) (RQ4).
 
 \begin{table}[tp]
 \centering\scriptsize\setlength{\tabcolsep}{2pt}
-\caption{How often each estimator chooses wrongly by AUC, in percent of replications (standard errors, clustered by seed, in parentheses). Lower is better. The truly better model is TabPFN over LR in 95.8\% of replications, TabPFN over XGBoost in 92.6\% and XGBoost over LR in 64.8\%. Bold: clearly the lowest in the row.}
+\caption{How often each estimator chooses wrongly by AUC, in percent of replications: the winner among all three models (first row), or the order of two models (other rows). Lower is better. The truly better model is TabPFN over LR in 95.8\% of replications, TabPFN over XGBoost in 92.6\% and XGBoost over LR in 64.8\%. Bold: clearly the lowest in the row. All standard errors (clustered by seed) are at most 1.1 percentage points.}
 \label{tbl:choice}
-\begin{tabular}{llll}
+\begin{tabular}{lrrr}
 \toprule
-Wrong choice (\%) & Naive CV & Nested CV & Hold-out \\
+Wrong choice & Naive CV & Nested CV & Hold-out \\
 \midrule
-\emph{All three models} &  &  &  \\
-Wrong winner picked & 38.9 (0.8) & \textbf{25.3} (0.8) & 35.7 (0.8) \\
-\emph{Two models: wrong order} &  &  &  \\
-TabPFN vs LR & 20.7 (0.5) & \textbf{10.1} (0.4) & 17.7 (0.5) \\
-TabPFN vs XGBoost & 27.7 (1.1) & \textbf{18.4} (0.9) & 25.1 (0.9) \\
-XGBoost vs LR & 30.9 (0.6) & 31.4 (0.7) & 34.8 (0.7) \\
+Best of 3 models & 38.9\% & \textbf{25.3\%} & 35.7\% \\
+TabPFN vs LR & 20.7\% & \textbf{10.1\%} & 17.7\% \\
+TabPFN vs XGBoost & 27.7\% & \textbf{18.4\%} & 25.1\% \\
+XGBoost vs LR & 30.9\% & 31.4\% & 34.8\% \\
 \bottomrule
 \end{tabular}
 \end{table}

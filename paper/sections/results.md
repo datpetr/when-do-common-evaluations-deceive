@@ -100,16 +100,14 @@ Nested CV picks the wrong winner least often. The three models are ranked with e
 
 Rare positives make wrong choices more frequent (\fref{fig:choice}), and a larger sample does not always help: naive CV is wrong less often at $n=500$ than at $n=1000$. The order of the estimators does not depend on the shape of the rule: nested CV is wrong least often (24% to 26% under the three rules) and naive CV most often (38% to 41%, against 31% to 38% for the hold-out) (RQ4).
 
-| Wrong choice (%) | Naive CV | Nested CV | Hold-out |
+| Wrong choice | Naive CV | Nested CV | Hold-out |
 |---|---|---|---|
-| *All three models* | | | |
-| Wrong winner picked | 38.9 (0.8) | **25.3** (0.8) | 35.7 (0.8) |
-| *Two models: wrong order* | | | |
-| TabPFN vs LR | 20.7 (0.5) | **10.1** (0.4) | 17.7 (0.5) |
-| TabPFN vs XGBoost | 27.7 (1.1) | **18.4** (0.9) | 25.1 (0.9) |
-| XGBoost vs LR | 30.9 (0.6) | 31.4 (0.7) | 34.8 (0.7) |
+| Best of 3 models | 38.9% | **25.3%** | 35.7% |
+| TabPFN vs LR | 20.7% | **10.1%** | 17.7% |
+| TabPFN vs XGBoost | 27.7% | **18.4%** | 25.1% |
+| XGBoost vs LR | 30.9% | 31.4% | 34.8% |
 
-: How often each estimator chooses wrongly by AUC, in percent of replications (standard errors, clustered by seed, in parentheses). Lower is better. The truly better model is TabPFN over LR in 95.8% of replications, TabPFN over XGBoost in 92.6% and XGBoost over LR in 64.8%. Bold: clearly the lowest in the row. {#tbl:choice .tight}
+: How often each estimator chooses wrongly by AUC, in percent of replications: the winner among all three models (first row), or the order of two models (other rows). Lower is better. The truly better model is TabPFN over LR in 95.8% of replications, TabPFN over XGBoost in 92.6% and XGBoost over LR in 64.8%. Bold: clearly the lowest in the row. All standard errors (clustered by seed) are at most 1.1 percentage points. {#tbl:choice .tight}
 
 ![Share of replications in which the observed best of the three models is not the truly best one, by sample size (left) and by positive rate (right). Nested CV is wrong least often at every level.](figures/fig_choice.pdf){#fig:choice}
 
