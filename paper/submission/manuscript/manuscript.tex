@@ -149,6 +149,17 @@ tuned on the same data, it is rarely examined how reliable such a result
 is. This paper examines whether the results reported for binary
 classification can be trusted.
 
+This study was motivated by an earlier course project, in which crashes
+reported for vehicles with automated driving systems were analyzed and
+the circumstances associated with reported injury were examined. Injury
+was rarely observed: it was recorded in 178 of 1,716 modelling rows, or
+about 10\%. With so few positive cases, it was unclear how far results
+obtained from such data could be relied on. A more general question was
+thereby raised: under which conditions is a reliable result given by the
+evaluation of a binary classifier on imbalanced data? Because the true
+performance cannot be observed for real outcomes such as these, the
+question is examined here with simulated labels.
+
 A classifier is evaluated before it is used. The number that is
 reported, whether the accuracy, the area under the ROC curve (AUC) or
 another metric, is not the performance of the model on future data but
