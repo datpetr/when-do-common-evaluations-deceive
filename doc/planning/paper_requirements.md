@@ -63,6 +63,7 @@ Done so far: three weight variants (24 conditions, seeds 0-39), a fitted-LR trut
 - [x] Figures for the sensitivity and robustness results (Figure 10), the true AUC by model and noise (Figure 1), the size split (Figure 3), the PR-AUC gap (Figure 8) and the bias of average precision (Figure 9)
 
 ## Other
+- [x] Editable Word version of the final report, asked for by the instructor: `paper/build/paper.docx` (`uv run manage.py word`, 2026-12-30)
 - [x] Update the proposal-level documents to the new generator (2026-12-13: `data_preparation_and_generation.md` rewritten, `simulation_plan.md` marked as superseded)
 - [ ] Rotate the TabPFN key (it was shared in a chat)
 - [x] Push the local commits (pushed up to 8f1239d on 2026-11-22; later commits are local until pushed)
